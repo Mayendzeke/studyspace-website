@@ -65,3 +65,21 @@ test("website logo animation respects reduced-motion preferences", () => {
   assert.match(script, /prefers-reduced-motion/);
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
 });
+
+test("homepage explains the separate central assessment engine and the complete student service set", () => {
+  assert.match(html, /central assessment engine/);
+  assert.match(html, /separate from MIΛ chat/);
+  for (const service of ["Interactive subject labs", "Study materials &amp; flashcards", "Classroom &amp; homework support", "Messages &amp; learner community", "Study Space Monitor"]) {
+    assert.ok(html.includes(service), "Missing service description: " + service);
+  }
+  assert.match(html, /id="services"/);
+  assert.match(html, /href="#services"/);
+});
+
+test("service cards use responsive glass styling and respect reduced motion", () => {
+  assert.match(css, /\.service-suite-grid/);
+  assert.match(css, /\.service-card:hover/);
+  assert.match(css, /@media\(max-width:640px\)/);
+  assert.match(css, /prefers-reduced-motion:reduce/);
+  assert.match(script, /\.service-card/);
+});
