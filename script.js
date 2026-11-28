@@ -53,7 +53,7 @@
     document.addEventListener("pointerleave", () => glow.style.opacity = "0");
   }
 
-  document.querySelectorAll(".feature-card,.contact-link,.button").forEach(el => {
+  document.querySelectorAll(".feature-card,.service-card,.contact-link,.button").forEach(el => {
     el.addEventListener("pointermove", event => {
       if (event.pointerType === "touch" || reducedMotion) return;
       const rect = el.getBoundingClientRect();
@@ -93,7 +93,7 @@
   updateProgress();
 
   if (!reducedMotion && window.matchMedia("(hover:hover) and (pointer:fine)").matches) {
-    document.querySelectorAll(".feature-card,.price-card,.testimonial-card").forEach(card => {
+    document.querySelectorAll(".feature-card,.service-card,.price-card,.testimonial-card").forEach(card => {
       card.addEventListener("pointermove", event => {
         if (event.pointerType === "touch") return;
         const bounds = card.getBoundingClientRect();
