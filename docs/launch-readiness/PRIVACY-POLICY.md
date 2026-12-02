@@ -51,11 +51,11 @@ We use information only for purposes connected to operating the education servic
 
 We do not sell personal information. We do not use children's learning information for behavioural advertising.
 
-## 4A. Lawful bases
+## 5. Lawful bases
 
 Depending on the feature and context, processing may be necessary to provide the service requested or perform an agreement; comply with a legal obligation; protect users and the platform through proportionate security and fraud-prevention interests; or meet a consent requirement. Where consent is the required basis, it must be freely given, specific, informed and withdrawable. Optional cookie/marketing consent is not the legal basis for core account, learning or payment processing. The exact lawful basis for each data category must be recorded in the internal data map and reviewed for children's data.
 
-## 5. MIΛ and AI processing
+## 6. MIΛ and AI processing
 
 When a learner submits a question, prompt, image, file or other content to MIΛ, the content and relevant educational context may be sent to the AI model provider configured for that feature (currently described in the in-app Terms as Cloudflare Workers AI using the Gemma model for learner-facing MIΛ, subject to production verification). The provider may process the request on systems outside Eswatini.
 
@@ -63,7 +63,7 @@ AI output can be incomplete, biased or wrong. MIΛ is a study aid, not a replace
 
 Before launch, Study Space must verify the exact AI provider/model, data-processing terms, retention/training settings, region, subprocessors and whether uploaded files are retained by the provider. If the provider changes, this notice and the internal provider register must be updated.
 
-## 6. Service providers and disclosures
+## 7. Service providers and disclosures
 
 We may share the minimum information needed with service providers that operate the platform, including:
 
@@ -76,17 +76,17 @@ We may share the minimum information needed with service providers that operate 
 
 We do not authorise service providers to use learner information for their own advertising. Provider names, purposes, locations, retention settings and contracts must be recorded in the internal Third-Party Services Register. We may disclose information where required by law, to protect users or the service, or in connection with a lawful business transfer.
 
-## 7. International transfers
+## 8. International transfers
 
 Some providers may store or process information outside Eswatini. Before enabling a provider or changing hosting regions, Study Space must assess the destination, contractual safeguards, security controls and applicable transfer requirements under the Eswatini Data Protection Act, 2022 and any other law that applies.
 
-## 8. Storage, security and access
+## 9. Storage, security and access
 
 We use access controls and technical measures intended to protect information, including authenticated access, administrator MFA, role-based permissions, database access policies, encrypted connections and provider security features. No internet service can guarantee absolute security. If a personal-data breach occurs, we will assess it, document the response and notify the competent authority and affected individuals where required by applicable law.
 
 The Monitor must be restricted to the owner/authorised administrators. Service-role keys, private credentials and secrets must never be included in browser code, public repositories or downloadable documents. Production database tables and storage buckets must be checked for least-privilege Row Level Security (RLS), and backups must be protected.
 
-## 9. Retention
+## 10. Retention
 
 We retain information only for as long as needed for the stated purpose, account operation, safeguarding, dispute handling, security, legal obligations and legitimate recordkeeping. Exact periods must be approved and configured before launch:
 
@@ -103,7 +103,7 @@ We retain information only for as long as needed for the stated purpose, account
 
 These are proposed operational targets, not a statement of periods already configured. Backups and provider-side copies may take additional time to expire.
 
-## 10. Your rights and choices
+## 11. Your rights and choices
 
 Subject to applicable law, you or an authorised guardian may ask us to:
 
@@ -120,15 +120,15 @@ Subject to applicable law, you or an authorised guardian may ask us to:
 
 Contact **ayandaagustozwane@gmail.com** or WhatsApp **+268 7994 0955**. We may request proportionate information to verify identity or guardian authority. We aim to acknowledge requests within 5 business days. The Eswatini Data Protection Authority's public guidance states that access and erasure requests should be responded to within 30 days and rectification within one calendar month; the applicable statutory calculation and exceptions must be confirmed with local counsel. If we cannot comply, we will explain why. See https://www.edpa.org.sz/RegulatoryFrameworks.html.
 
-## 11. Cookies, local storage and similar technologies
+## 12. Cookies, local storage and similar technologies
 
 The apps may use essential browser storage for authentication/session continuity, security, offline/PWA operation, local learning data and interface preferences. The public website may load external fonts and images. Non-essential analytics or advertising technologies must remain disabled until the required consent has been obtained. See the separate Cookie & Local Storage Policy.
 
-## 12. Email and marketing
+## 13. Email and marketing
 
 Operational messages (such as account security, guardian verification, payment status and service changes) are necessary service communications. Promotional email or WhatsApp marketing is optional, must not be bundled with account creation or guardian consent, and must include a working unsubscribe/opt-out method. Do not launch marketing email until a sender, suppression list and unsubscribe workflow have been tested.
 
-## 13. Changes and contact
+## 14. Changes and contact
 
 We may update this policy when the service, providers or legal requirements change. We will publish the new version and highlight material changes. The version and effective date shown above identify the current notice.
 
