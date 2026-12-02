@@ -125,7 +125,7 @@
 
 /* Privacy-first cookie preference controls. Optional tags must subscribe to this saved choice before loading. */
 (() => {
-  const key = "studyspace-cookie-preferences-v1";
+  const key = "studyspace-website-cookie-preferences-v1";
   const version = "1.0";
   const read = () => { try { const value = JSON.parse(localStorage.getItem(key) || "null"); return value && value.version === version ? value : null; } catch { return null; } };
   let root;
