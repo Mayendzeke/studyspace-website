@@ -1,8 +1,8 @@
 # Study Space Terms of Service
 
-**Status:** Draft for legal review · **Version:** 2.0-draft · **Effective:** [DATE]
+**Status:** Proposed future revision for legal review — not currently effective · **Version:** 2.0-draft · **Effective:** Not set
 
-**Compatibility note:** The student app currently records acceptance against in-app Terms version 2026-11-24-v9. This website draft must be reconciled with that full in-app text and backend acceptance flow before replacing or superseding it.  
+**Current operative version:** The Student app and public website Terms page both use version **2026-11-24-v9**. The public page at `terms.html` mirrors the full in-app acceptance text. This Markdown v2 is an owner/legal working draft only; do not publish it as the operative agreement or change the app acceptance version until every clause is reconciled and the backend acceptance path is updated.  
 **Confirmed 2 December 2026:** Study Space is operated solely by Ayanda Zwane as an individual under the Study Space trading name. Formal business registration is pending; Study Space is not a separate registered company.
 
 ## 1. Agreement and service
