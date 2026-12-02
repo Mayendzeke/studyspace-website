@@ -1,6 +1,8 @@
 # Study Space Terms of Service
 
-**Status:** Draft for legal review · **Version:** 2.0-draft · **Effective:** [DATE]  
+**Status:** Draft for legal review · **Version:** 2.0-draft · **Effective:** [DATE]
+
+**Compatibility note:** The student app currently records acceptance against in-app Terms version 2026-11-24-v9. This website draft must be reconciled with that full in-app text and backend acceptance flow before replacing or superseding it.  
 **Operator currently identified in in-app Terms v9:** Ayanda Zwane, Founder and Owner, operating under the Study Space service/trading name while formal business registration is pending. Confirm this remains accurate before publication.
 
 ## 1. Agreement and service
