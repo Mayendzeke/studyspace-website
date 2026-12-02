@@ -69,7 +69,7 @@ This is a source review, not a production penetration test, legal opinion, scree
 - Added a student Account Security privacy-request panel for access, correction, restriction and deletion requests; it prepares email/WhatsApp messages for manual handling and does not erase data automatically.
 - Changed the student navigation hierarchy so the brand is followed immediately by the navigation list. The collapsed sidebar shows a right arrow; the expanded sidebar shows an X. The mobile More control also changes to a right arrow when closed and X when open.
 - Corrected a stale guardian confirmation message that incorrectly said the trial was 48 hours; it now says 7 days (168 hours), matching the current product rule.
-- Bumped the in-app Terms version to 2026-12-02-v10 and added links to the full Privacy, Refund and Cookie notices.
+- Kept the in-app Terms acceptance version at 2026-11-24-v9 to avoid a frontend/backend version mismatch; added links to the full Privacy, Refund and Cookie notices. A new terms version should be issued only after the Monitor/backend acceptance path is aligned and the final legal copy is approved.
 - Added an owner Documents page to Monitor, behind the existing administrator authentication and MFA gates, with downloadable policy drafts, legal screen pages and operational registers.
 - Added business/legal information, third-party services, consent/forms, retention/deletion, accessibility and image licensing registers.
 
