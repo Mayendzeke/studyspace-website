@@ -19,6 +19,8 @@ The Monitor is an owner/admin workspace. It is not a student-facing product. Acc
 
 Study Space is designed for learners aged **9 and above**. A learner under 18 must complete the applicable parent/guardian verification process before their student account is approved. We do not treat a tick-box by a child as a substitute for guardian verification where guardian approval is required.
 
+The Data Protection Act, 2022 treats data related to children as sensitive personal information. Processing must therefore have a specific permitted basis under the Act, including prior parental consent where applicable. The pending registration process is intended to collect only the minimum details needed to establish age eligibility and obtain guardian approval; the learning workspace and AI features remain locked until approval. The legal basis and necessity of any minimum pre-consent registration data are being reviewed before publication.
+
 A parent or legal guardian may contact us to exercise rights on behalf of a child, subject to reasonable identity and authority checks. Do not send identity documents or sensitive information over ordinary WhatsApp unless we provide a secure, appropriate method.
 
 ## 3. Information we collect
