@@ -62,7 +62,7 @@ This is a source review, not a production penetration test, legal opinion, scree
 ## Changes prepared on branch launch-readiness-2026-12
 
 - Added expanded Markdown drafts for Privacy, Terms, Refund/Cancellation and Cookie/Local Storage policies.
-- Replaced the website Privacy and Terms screen pages with aligned draft versions; added Refund, Cookie and Business Details pages.
+- Replaced the website Privacy screen page with the expanded policy draft; rebuilt the public Terms screen page to mirror the current in-app Terms version 2026-11-24-v9 exactly; added Refund, Cookie and Business Details pages. The separate Markdown Terms v2 remains an internal proposed revision only.
 - Added website footer links for Privacy, Terms, Refunds, Cookies, Business Details and persistent Cookie Settings.
 - Added website cookie preference controls with Accept All, Reject Non-Essential, Manage Preferences and saved preference state. No optional tracking provider is enabled by this component alone.
 - Added a student-app cookie consent component with the same preference categories and a persistent Cookie Settings control.
