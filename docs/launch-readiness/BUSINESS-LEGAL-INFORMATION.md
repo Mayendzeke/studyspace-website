@@ -6,9 +6,9 @@
 
 - Trading/service name: Study Space
 - Operator named in the current in-app Terms v9: **Ayanda Zwane, Founder and Owner**
-- Legal form / registration: Current in-app Terms state formal business registration is pending. **Confirm whether this remains accurate before publication. Do not describe Study Space as a registered company unless it is registered.**
-- Business registration number: [IF REGISTERED — INSERT NUMBER; OTHERWISE STATE NOT REGISTERED]
-- Registered/service address: Ezulwini, Kingdom of Eswatini [INSERT FULL ADDRESS ONLY IF REQUIRED AND APPROVED]
+- Legal form / registration: **Confirmed 2 December 2026:** Study Space is operated solely by Ayanda Zwane as an individual. Formal business registration is pending. Study Space is not currently represented as a registered company or separate incorporated legal person.
+- Business registration number: Not registered at the time of this draft; no registration number
+- Registered/service address: Ezulwini, Kingdom of Eswatini (full postal address withheld from this public draft)
 - Customer support email: ayandaagustozwane@gmail.com
 - WhatsApp support: +268 7994 0955
 - Payment number: +268 7824 0679
