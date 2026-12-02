@@ -23,11 +23,13 @@ Because plans are fixed-duration purchases and do not automatically renew, there
 
 Study Space's current operating rule is that completed subscription payments are generally non-refundable once the subscription period has been activated, **except where a major provider/platform error is confirmed**. This policy does not remove any mandatory refund, cancellation or consumer right under applicable law.
 
-We will investigate and provide an appropriate correction or refund where, for example:
+We will investigate and provide an appropriate correction where a major Study Space/provider error is confirmed, for example:
 - the same payment was collected more than once;
 - the payment was allocated to the wrong learner because of a confirmed Study Space processing error;
 - payment was confirmed but the paid subscription was not delivered due to a major Study Space/provider error; or
 - a refund is required by applicable law.
+
+Where reasonably possible, Study Space will first try to restore the affected account or work, correct the account, or extend the subscription. An appropriate refund may be considered where the major error cannot reasonably be fixed, or where applicable law requires a refund.
 
 If a payment has not yet been verified or a subscription has not been activated, contact us promptly. We will check the payment status and avoid treating an unresolved payment as a delivered subscription.
 
