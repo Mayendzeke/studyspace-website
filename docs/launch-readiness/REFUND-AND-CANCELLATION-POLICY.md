@@ -55,7 +55,7 @@ Do not provide your MoMo PIN, password or full payment credentials. We may ask f
 
 ## 6. Investigation and timelines
 
-We aim to acknowledge a request within **2 business days** and provide an initial outcome within **5 business days**. If the mobile-money provider or another third party must investigate, we will explain the delay and provide updates. Once approved, refunds are initiated within **5 business days**; the provider's settlement time may add further delay. These are service targets, not a waiver of any shorter statutory deadline.
+We will review refund requests as promptly as reasonably practicable, verify the transaction and explain the outcome. If the mobile-money provider or another third party must investigate, we will explain that dependency and provide updates where possible. Any approved refund will be initiated using an appropriate payment route, subject to provider processing times. No fixed response or settlement deadline is promised in this draft; all mandatory statutory deadlines and consumer rights continue to apply. Confirm and publish an operational service target only after it has been approved and can consistently be met.
 
 ## 7. Contact
 
