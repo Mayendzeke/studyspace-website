@@ -86,3 +86,13 @@ This is a source review, not a production penetration test, legal opinion, scree
 ## Verification boundary
 
 All code changes above are on the named feature branches and have not been merged or deployed. Website static quality checks and Monitor build checks have passed on earlier branch commits; the student production build, targeted quality gate and Google integration checks have also passed on an earlier branch commit. The latest student browser smoke, website quality and Monitor build checks are being rerun after subsequent small changes. The browser smoke caught two real issues: the More control's accessible name did not match its visible label, and the fixed cookie banner intercepted taps on the mobile bottom navigation. The accessible name was corrected, the student cookie banner was repositioned above the mobile navigation, and the drawer's close control was given a distinct accessible name to avoid duplicate Close navigation matches; a rerun is required. No database migration, Supabase RLS test, production network capture, screen-reader audit or full contrast measurement has been completed. The new consent controls store preferences locally on the device; they do not create a central server-side consent audit record and do not automatically gate any future analytics/marketing SDK. Every optional tag must explicitly read and obey the saved consent before loading, with a guardian/age gate for minors. If proof of consent is required, add a server-side consent log with purpose, version, actor and timestamp. Production build output also warns about large JavaScript chunks; verify lazy-loading on lower-end devices before release.
+
+## Contrast improvements completed for new controls
+
+- Student light-theme subtle text token darkened to #5b6981 (approximately 4.9:1 against the app background).
+- Student light-theme privacy/policy links use #23795f (approximately 5.3:1 against white); the cookie Accept button uses white text on the same darker green (approximately 5.3:1).
+- Student dark-theme cookie Accept button retains dark text on the mint background (approximately 9.6:1).
+- Website cookie banner body text measures approximately 6.6:1 against its panel background.
+- Monitor document metadata and footnote text were darkened to improve small-text contrast.
+
+These spot checks apply only to the new controls and selected tokens. They are not a full WCAG contrast audit of every page, component, state or theme.
