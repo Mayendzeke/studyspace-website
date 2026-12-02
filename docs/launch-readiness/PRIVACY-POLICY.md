@@ -6,7 +6,7 @@
 
 ## 1. Who is responsible
 
-Study Space ("Study Space", "we", "us") operates an education-focused website, student application and private administration workspace from Ezulwini, Eswatini. The legal person responsible for the service is **[CONFIRM FULL LEGAL ENTITY / TRADING NAME]** ("Controller").
+Study Space ("Study Space", "we", "us") operates an education-focused website, student application and private administration workspace from Ezulwini, Eswatini. The current in-app Terms v9 identify **Ayanda Zwane, Founder and Owner**, operating under the Study Space service/trading name while formal business registration is pending. This is a natural-person operator, not a claim that Study Space is a registered company. Confirm the current registration status and controller identity before publication.
 
 - Business address: [CONFIRM REGISTERED / SERVICE ADDRESS]
 - Privacy and support email: ayandaagustozwane@gmail.com [REPLACE WITH VERIFIED PRIVACY INBOX IF DIFFERENT]
@@ -126,7 +126,7 @@ Operational messages (such as account security, guardian verification, payment s
 
 We may update this policy when the service, providers or legal requirements change. We will publish the new version and highlight material changes. The version and effective date shown above identify the current notice.
 
-**Privacy contact:** [CONFIRM LEGAL ENTITY] · Ezulwini, Eswatini  
+**Privacy contact:** Ayanda Zwane, Founder and Owner, operating as Study Space · Ezulwini, Eswatini [confirm current status]  
 Email: ayandaagustozwane@gmail.com · WhatsApp: +268 7994 0955
 
 *This is a product-policy draft, not legal advice. Have an Eswatini-qualified privacy/legal professional verify the lawful bases, children's consent, international transfers, retention periods, processor contracts and rights process before publication.*
