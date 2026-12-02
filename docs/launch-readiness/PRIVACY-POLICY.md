@@ -51,6 +51,10 @@ We use information only for purposes connected to operating the education servic
 
 We do not sell personal information. We do not use children's learning information for behavioural advertising.
 
+## 4A. Lawful bases
+
+Depending on the feature and context, processing may be necessary to provide the service requested or perform an agreement; comply with a legal obligation; protect users and the platform through proportionate security and fraud-prevention interests; or meet a consent requirement. Where consent is the required basis, it must be freely given, specific, informed and withdrawable. Optional cookie/marketing consent is not the legal basis for core account, learning or payment processing. The exact lawful basis for each data category must be recorded in the internal data map and reviewed for children's data.
+
 ## 5. MIΛ and AI processing
 
 When a learner submits a question, prompt, image, file or other content to MIΛ, the content and relevant educational context may be sent to the AI model provider configured for that feature (currently described in the in-app Terms as Cloudflare Workers AI using the Gemma model for learner-facing MIΛ, subject to production verification). The provider may process the request on systems outside Eswatini.
@@ -78,7 +82,7 @@ Some providers may store or process information outside Eswatini. Before enablin
 
 ## 8. Storage, security and access
 
-We use access controls and technical measures intended to protect information, including authenticated access, administrator MFA, role-based permissions, database access policies, encrypted connections and provider security features. No internet service can guarantee absolute security.
+We use access controls and technical measures intended to protect information, including authenticated access, administrator MFA, role-based permissions, database access policies, encrypted connections and provider security features. No internet service can guarantee absolute security. If a personal-data breach occurs, we will assess it, document the response and notify the competent authority and affected individuals where required by applicable law.
 
 The Monitor must be restricted to the owner/authorised administrators. Service-role keys, private credentials and secrets must never be included in browser code, public repositories or downloadable documents. Production database tables and storage buckets must be checked for least-privilege Row Level Security (RLS), and backups must be protected.
 
@@ -109,6 +113,8 @@ Subject to applicable law, you or an authorised guardian may ask us to:
 - delete information where the law permits;
 - restrict or object to certain processing;
 - withdraw optional consent without affecting earlier lawful processing;
+- receive a portable copy of information where the right applies;
+- challenge automated profiling or decisions and request human review where applicable;
 - stop optional marketing messages; and
 - raise a complaint with the competent data protection authority.
 
