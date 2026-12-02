@@ -1,7 +1,7 @@
 # Study Space Terms of Service
 
 **Status:** Draft for legal review · **Version:** 2.0-draft · **Effective:** [DATE]  
-**Operator:** [CONFIRM FULL LEGAL ENTITY / TRADING NAME], Ezulwini, Eswatini
+**Operator currently identified in in-app Terms v9:** Ayanda Zwane, Founder and Owner, operating under the Study Space service/trading name while formal business registration is pending. Confirm this remains accurate before publication.
 
 ## 1. Agreement and service
 
@@ -77,7 +77,7 @@ You may stop using the service and request account closure. We may suspend or te
 
 ## 13. Complaints and disputes
 
-Contact us first so we can try to resolve a complaint: **ayandaagustozwane@gmail.com** or WhatsApp **+268 7994 0955**. Nothing in this section prevents you from using a statutory complaint or dispute-resolution process.
+Contact us first so we can try to resolve a complaint: **Ayanda Zwane, Founder and Owner, operating as Study Space**, email **ayandaagustozwane@gmail.com** or WhatsApp **+268 7994 0955**. Nothing in this section prevents you from using a statutory complaint or dispute-resolution process.
 
 ## 14. Governing law
 
@@ -87,7 +87,7 @@ These Terms are governed by the laws of the Kingdom of Eswatini, subject to any 
 
 We will publish material changes with an updated version and effective date. Continued use after the effective date constitutes acceptance only to the extent permitted by law; where renewed consent is required, we will request it.
 
-**[CONFIRM LEGAL ENTITY]** · Ezulwini, Eswatini  
+**Ayanda Zwane, Founder and Owner, operating as Study Space** · Ezulwini, Eswatini [confirm registration status]  
 Email: ayandaagustozwane@gmail.com · WhatsApp: +268 7994 0955
 
 *Draft only. Obtain local legal review before publication, especially on liability, consumer rights, minors, electronic contracting and governing law.*
