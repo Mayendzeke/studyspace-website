@@ -1,6 +1,6 @@
 # Study Space Refund & Cancellation Policy
 
-**Version:** 1.0-draft · **Effective date:** [DATE] · **Operator:** [LEGAL ENTITY]
+**Version:** 1.0-draft · **Effective date:** [DATE] · **Operator currently identified in in-app Terms v9:** Ayanda Zwane, Founder and Owner, operating under the Study Space name; formal business registration is stated as pending. Confirm before publication.
 
 ## 1. Plans and payment model
 
@@ -9,7 +9,7 @@ Current fixed-duration student plans are:
 - E180 for 14 days; and
 - E350 for 28 days.
 
-Payments are currently made by MTN MoMo to **+268 7824 0679**. Use the learner's Student ID as the payment reference. Payments are manually verified. Unless the payment screen explicitly states otherwise, these are one-off purchases and do not automatically renew.
+Payments are currently made by MTN MoMo to **+268 7824 0679**. The intended recipient name identified in the in-app Terms is **Ayanda Zwane**; verify the recipient shown by MTN MoMo before confirming. Use the learner's Student ID as the payment reference. Payments are manually verified. Unless the payment screen explicitly states otherwise, these are one-off purchases and do not automatically renew.
 
 Before paying, check the amount, duration and Student ID reference. Do not send a MoMo PIN, password or one-time code to Study Space.
 
@@ -59,7 +59,7 @@ We aim to acknowledge a request within **2 business days** and provide an initia
 
 ## 7. Contact
 
-**[LEGAL ENTITY]**, Ezulwini, Eswatini  
+**Ayanda Zwane, Founder and Owner, operating as Study Space**, Ezulwini, Eswatini [confirm registration status]  
 Email: ayandaagustozwane@gmail.com  
 WhatsApp: +268 7994 0955  
 Support hours: [CONFIRM]
