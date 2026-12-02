@@ -5,7 +5,7 @@
 ## Public business identity
 
 - Trading/service name: Study Space
-- Operator named in the current in-app Terms v9: **Ayanda Zwane, Founder and Owner**
+- Operator: **Ayanda Zwane, sole individual operator and owner**
 - Legal form / registration: **Confirmed 2 December 2026:** Study Space is operated solely by Ayanda Zwane as an individual. Formal business registration is pending. Study Space is not currently represented as a registered company or separate incorporated legal person.
 - Business registration number: Not registered at the time of this draft; no registration number
 - Registered/service address: Ezulwini, Kingdom of Eswatini (full postal address withheld from this public draft)
