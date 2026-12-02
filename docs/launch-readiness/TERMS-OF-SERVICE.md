@@ -3,7 +3,7 @@
 **Status:** Draft for legal review · **Version:** 2.0-draft · **Effective:** [DATE]
 
 **Compatibility note:** The student app currently records acceptance against in-app Terms version 2026-11-24-v9. This website draft must be reconciled with that full in-app text and backend acceptance flow before replacing or superseding it.  
-**Operator currently identified in in-app Terms v9:** Ayanda Zwane, Founder and Owner, operating under the Study Space service/trading name while formal business registration is pending. Confirm this remains accurate before publication.
+**Confirmed 2 December 2026:** Study Space is operated solely by Ayanda Zwane as an individual under the Study Space trading name. Formal business registration is pending; Study Space is not a separate registered company.
 
 ## 1. Agreement and service
 
@@ -89,7 +89,7 @@ These Terms are governed by the laws of the Kingdom of Eswatini, subject to any 
 
 We will publish material changes with an updated version and effective date. Continued use after the effective date constitutes acceptance only to the extent permitted by law; where renewed consent is required, we will request it.
 
-**Ayanda Zwane, Founder and Owner, operating as Study Space** · Ezulwini, Eswatini [confirm registration status]  
+**Ayanda Zwane, individual and sole operator of Study Space** · Ezulwini, Eswatini · formal business registration pending  
 Email: ayandaagustozwane@gmail.com · WhatsApp: +268 7994 0955
 
 *Draft only. Obtain local legal review before publication, especially on liability, consumer rights, minors, electronic contracting and governing law.*
