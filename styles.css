@@ -406,3 +406,86 @@ body.splash-dismissed .site-header .brand-mark img { view-transition-name:studys
 @media(max-width:1000px){.service-suite-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.service-card{min-height:270px}}
 @media(max-width:640px){.service-suite-grid{grid-template-columns:1fr;gap:11px}.service-card{min-height:0;padding:20px}.service-card-icon{margin-bottom:14px}.service-flow{padding:20px}.service-flow-heading{display:block}.service-flow-steps{grid-template-columns:1fr;gap:11px}.service-flow-steps>i{display:none}.service-flow-steps>div{padding:12px 14px;border-radius:13px;background:rgba(255,255,255,.55)}}
 @media(prefers-reduced-motion:reduce){.service-card{transition:none!important}.service-card:hover{transform:none!important}}
+
+
+/* Cookie consent banner — optional categories remain opt-in */
+.cookie-banner{position:fixed;z-index:1000;left:18px;right:18px;bottom:max(18px,env(safe-area-inset-bottom));max-width:980px;margin:auto;padding:18px 20px;border:1px solid rgba(94,112,154,.24);border-radius:20px;background:rgba(248,250,255,.97);color:#273149;box-shadow:0 18px 55px rgba(20,28,48,.24);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.cookie-banner-copy{display:flex;gap:12px;align-items:flex-start}.cookie-shield{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:12px;background:#e4f6ef;color:#126b51;font-weight:900}
+.cookie-banner-copy strong{font-size:14px;font-weight:800}.cookie-banner-copy p{margin:5px 0 6px;color:#4f5b70;font-size:12px;line-height:1.55}.cookie-banner-copy a{font-size:11px;font-weight:700;color:#315f9e;text-underline-offset:3px}
+.cookie-banner-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:15px}.cookie-banner-actions button{min-height:40px;padding:9px 13px;border:1px solid #cbd3e2;border-radius:11px;background:#fff;color:#273149;font:inherit;font-size:11px;font-weight:700;cursor:pointer}
+.cookie-banner-actions .cookie-accept{background:#176b58;border-color:#176b58;color:#fff}.cookie-banner-actions button:focus-visible,.cookie-preferences input:focus-visible{outline:3px solid #3b82f6;outline-offset:3px}
+.cookie-preferences{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:15px;padding-top:14px;border-top:1px solid #dce2ec}.cookie-preferences[hidden],.cookie-banner-actions [hidden]{display:none}
+.cookie-preferences label{display:flex;gap:8px;align-items:flex-start;padding:10px;border:1px solid #dce2ec;border-radius:12px}.cookie-preferences input{margin-top:3px;accent-color:#176b58}.cookie-preferences b,.cookie-preferences small{display:block}.cookie-preferences b{font-size:11px}.cookie-preferences small{margin-top:3px;color:#58657a;font-size:10px;line-height:1.4}
+@media(max-width:640px){.cookie-banner{left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));padding:15px;border-radius:17px}.cookie-banner-actions{display:grid;grid-template-columns:1fr 1fr}.cookie-banner-actions button{width:100%;min-height:42px}.cookie-banner-actions .cookie-manage{grid-column:1/-1}.cookie-preferences{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.cookie-banner *{transition:none!important;scroll-behavior:auto!important}}
+
+
+/* Final visual pass: coherent depth, restrained 3D, and small-screen performance. */
+:root {
+  --surface-front: rgba(255,255,255,.78);
+  --surface-edge: rgba(255,255,255,.92);
+  --depth-soft: 0 12px 28px rgba(48,37,101,.075), 0 2px 7px rgba(48,37,101,.04), inset 0 1px 0 rgba(255,255,255,.9);
+  --depth-raised: 0 24px 58px rgba(48,37,101,.14), 0 8px 18px rgba(48,37,101,.065), inset 0 1px 0 rgba(255,255,255,.95);
+}
+html { scroll-padding-top: 92px; }
+body { isolation:isolate; }
+.site-header {
+  background:rgba(250,249,255,.82);
+  border-bottom-color:rgba(255,255,255,.88);
+  box-shadow:0 8px 30px rgba(50,39,102,.07), inset 0 1px 0 #fff;
+}
+.site-header .brand-mark {
+  box-shadow:0 8px 20px rgba(92,72,190,.22), inset 0 1px 0 rgba(255,255,255,.48);
+}
+.hero-photo-frame {
+  border:1px solid rgba(255,255,255,.92);
+  box-shadow:0 34px 78px rgba(42,32,91,.19), 0 10px 24px rgba(42,32,91,.09), inset 0 1px 0 rgba(255,255,255,.95);
+  transform:perspective(1200px) rotateY(-2deg) rotateX(1deg);
+  transform-origin:center;
+}
+.hero-photo { transform:scale(1.015); }
+.float-card {
+  border:1px solid rgba(255,255,255,.9);
+  box-shadow:0 18px 42px rgba(46,35,100,.16), inset 0 1px 0 rgba(255,255,255,.94);
+}
+.feature-card,.feature-tall,.audience-card,.parent-card,.teacher-feature,
+.testimonial-card,.review-invite,.price-card,.contact-card,.contact-form,
+.start-card,.qr-card,.install-row,.faq-list details,.service-card,.service-flow {
+  background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(247,245,255,.60));
+  border-color:rgba(255,255,255,.88);
+  box-shadow:var(--depth-soft);
+}
+.feature-card:before,.feature-tall:before,.price-card:before {
+  content:"";
+  position:absolute;
+  inset:0 0 auto;
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.98),transparent);
+  pointer-events:none;
+}
+.section-wrap { position:relative; }
+.button-primary {
+  box-shadow:0 12px 28px rgba(105,88,205,.25), inset 0 1px 0 rgba(255,255,255,.48), inset 0 -2px 0 rgba(63,48,145,.12);
+}
+.button-glass,.button-white,.button-outline-light {
+  box-shadow:0 8px 22px rgba(49,39,101,.09), inset 0 1px 0 rgba(255,255,255,.95);
+}
+@media (hover:hover) and (pointer:fine) {
+  .hero-photo-frame:hover { transform:perspective(1200px) rotateY(0) rotateX(0) translateY(-3px); }
+  .service-card:hover,.feature-card:hover,.feature-tall:hover,.price-card:hover,
+  .audience-card:hover,.parent-card:hover,.teacher-feature:hover,.testimonial-card:hover {
+    transform:translateY(-5px) perspective(1100px) rotateX(.45deg);
+    box-shadow:var(--depth-raised);
+  }
+}
+@media (max-width:760px) {
+  .hero-photo-frame { transform:none; }
+  .float-card { box-shadow:0 10px 24px rgba(46,35,100,.12); }
+  .feature-card,.feature-tall,.audience-card,.parent-card,.teacher-feature,
+  .testimonial-card,.price-card,.service-card,.service-flow {
+    box-shadow:0 8px 22px rgba(48,37,101,.065),inset 0 1px 0 rgba(255,255,255,.9);
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .hero-photo-frame,.hero-photo,.feature-card,.feature-tall,.price-card,.service-card { transform:none!important; }
+}
