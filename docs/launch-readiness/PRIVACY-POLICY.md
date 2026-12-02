@@ -28,7 +28,7 @@ A parent or legal guardian may contact us to exercise rights on behalf of a chil
 The categories actually collected depend on the features used and the configuration in production. They may include:
 
 - **Account and authentication:** name/preferred name, email address, Student ID, authentication identifiers, sign-in method and security/session records. Google sign-in may provide the Google account identifier, display name and verified email; Study Space does not receive the Google password.
-- **Age and guardian verification:** date of birth or age eligibility result, guardian name/contact details, relationship, approval status, verification timestamps and evidence needed to document the approval process. Collect only the minimum evidence required.
+- **Age and guardian verification:** date of birth or age eligibility result, the sex field currently requested during registration, guardian name/contact details, relationship, approval status, verification timestamps and evidence needed to document the approval process. The necessity and lawful basis for collecting the sex field are under review; it should be removed if no specific service purpose justifies it. Collect only the minimum evidence required.
 - **Education profile:** school/institution, education level, curriculum, subjects, timetable, learning goals and learner-selected preferences.
 - **Learning activity:** planner tasks, attendance/session records, assignments, assessment responses, marks, progress, saved materials and study history.
 - **User content and communications:** notes and files uploaded, messages, feedback, support requests and prompts or attachments submitted to MIΛ.
