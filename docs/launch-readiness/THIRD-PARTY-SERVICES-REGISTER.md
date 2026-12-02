@@ -1,0 +1,31 @@
+# Study Space Third-Party Services Register
+
+**Owner:** [NAME] · **Last verified:** [DATE] · **Status:** Incomplete until production network/configuration review
+
+| Provider / dependency | Observed purpose | Data potentially exposed | Required verification |
+|---|---|---|---|
+| Supabase JS / platform | Auth, database, storage, Edge Functions | Account IDs, profiles, education records, content, session tokens | Project region, DPA, RLS, storage policies, backup retention, logs, subprocessors |
+| Google OAuth | Optional sign-in / identity linking | Google subject ID, display name, verified email | OAuth scopes, consent screen, account-link behavior, redirect URIs |
+| Google Gemini (intended AI provider) | MIΛ and Monitor AI, subject to current deployment | Prompts, uploaded content, learner context | Exact model/API, billing tier, region, prompt retention, training use, child-data terms |
+| GitHub Pages | Public website hosting | Request IP/browser metadata | Hosting terms, logs, geographic processing |
+| MTN MoMo | Customer-initiated payment | Payment metadata held by MTN; Study Space manually receives reference/confirmation | Recipient details, transaction data, reconciliation and refund workflow |
+| Google Fonts | Website font delivery | Browser request metadata/IP | Self-host fonts where practical; verify requests and terms |
+| Unsplash remote image | Website Open Graph/social preview | Browser/crawler request metadata/IP | Asset provenance, licence and external request |
+| React, React DOM, Vite | App framework/build | No provider data by themselves | Keep patched; inspect build output and transitive dependencies |
+| Dexie / IndexedDB | Local/offline learning storage | Local tasks, sessions and cached records | Local data lifecycle, sign-out clearing, shared-device protections |
+| PDF.js, PPTX/docx parsers, fflate, pdf-lib | Document viewing/processing | User-selected files processed in browser | Version audit, file-size limits, parser safety |
+| Lucide React | UI icons | No personal data by itself | Keep patched |
+| Tesseract.js | Monitor OCR dependency | Image/file data if invoked | Verify whether loaded and whether OCR is local or external |
+
+## Required discovery before launch
+
+- [ ] Inspect package-lock files and generate a software bill of materials (direct + transitive dependencies).
+- [ ] Search all imports, scripts, iframes, workers, CDNs and remote font/image references.
+- [ ] Inspect production browser network requests on public website, student app and Monitor.
+- [ ] Identify every analytics, crash reporting, session replay, push, email, CAPTCHA and payment SDK actually enabled.
+- [ ] Record provider legal entity, role, purpose, data categories, region, retention, DPA, subprocessors and transfer safeguards.
+- [ ] Disable/remove unused packages and external scripts.
+- [ ] Keep non-essential tracking disabled until valid consent is recorded.
+- [ ] Keep secrets server-side; never ship service-role keys in Vite client bundles.
+
+Do not infer active use merely because a dependency appears in package.json. Verify runtime imports and network behavior.
