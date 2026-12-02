@@ -4,7 +4,7 @@
 
 ## 1. Request channels
 
-Requests may be made through in-app account controls (once deployed), privacy email ayandaagustozwane@gmail.com, or WhatsApp +268 7994 0955. A parent/legal guardian may submit a request for a learner under 18. Verify identity and guardian authority proportionately; do not demand excessive documents.
+The student Account Security screen now provides a request-intake panel that prepares an email or WhatsApp message for access, correction, restriction or deletion. The user must send the message themselves. Requests may also be made directly to privacy email ayandaagustozwane@gmail.com or WhatsApp +268 7994 0955. This is manual intake only; it does not automatically create a database ticket or delete data. A parent/legal guardian may submit a request for a learner under 18. Verify identity and guardian authority proportionately; do not demand excessive documents.
 
 ## 2. Request categories
 
