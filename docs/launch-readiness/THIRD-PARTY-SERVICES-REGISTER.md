@@ -1,6 +1,6 @@
 # Study Space Third-Party Services Register
 
-**Owner:** [NAME] · **Last verified:** [DATE] · **Status:** Incomplete until production network/configuration review
+**Responsible owner:** Ayanda Zwane · **Review date:** 2 December 2026 · **Status:** Source-level inventory only; production network/configuration and provider contract verification incomplete
 
 | Provider / dependency | Observed purpose | Data potentially exposed | Required verification |
 |---|---|---|---|
@@ -27,6 +27,15 @@
 **Monitor:** React 19.0.0, React DOM 19.0.0, Supabase JS 2.57.0, Lucide React 0.468.0, PDF.js 4.10.38, Tesseract.js 7.0.0, Vite PWA plugin 1.3.0. Build tooling: Vite 8.3.6 and TypeScript 5.8.3.
 
 No direct analytics, session-replay, crash-reporting, email-marketing or payment SDK dependency was present in those two package manifests. This does not rule out remote scripts, custom fetch calls, transitive packages or provider integrations configured in Edge Functions. The website package manifest was not available at the expected root path during this review; inspect its static scripts and network requests directly.
+
+## Eswatini data-protection controls to verify
+
+- Data Protection Act, 2022 section 16 requires written contracts governing processor processing and confidentiality/security measures. Obtain and retain the relevant processor agreements / data-processing terms for Supabase, AI, hosting, classroom and messaging providers.
+- Sections 32–33 govern cross-border transfers. Map each provider's actual processing locations (including subprocessors, logs, AI inference, storage and backups), assess adequacy/available derogations, and obtain Commission authorisation where required. A generic privacy-policy statement is not a transfer safeguard.
+- Section 46 requires controller notification to the Commission and specifies processing details, including recipients and planned cross-border flows. Confirm whether the owner's stated certificate evidences this notification and whether changes require updates.
+- Sections 2, 22 and 29 address children's data as sensitive personal information and permitted processing grounds, including prior parental consent where applicable. Confirm the guardian process and pre-consent registration data with local counsel.
+
+Official Act: https://gov.sz/images/ICT/DATA-PROTECTION-ACT.pdf
 
 ## Required discovery before launch
 
