@@ -112,7 +112,7 @@ Subject to applicable law, you or an authorised guardian may ask us to:
 - stop optional marketing messages; and
 - raise a complaint with the competent data protection authority.
 
-Contact **ayandaagustozwane@gmail.com** or WhatsApp **+268 7994 0955**. We may request proportionate information to verify identity or guardian authority. We aim to acknowledge requests within [5] business days and respond within the period required by applicable law. If we cannot comply, we will explain why.
+Contact **ayandaagustozwane@gmail.com** or WhatsApp **+268 7994 0955**. We may request proportionate information to verify identity or guardian authority. We aim to acknowledge requests within 5 business days. The Eswatini Data Protection Authority's public guidance states that access and erasure requests should be responded to within 30 days and rectification within one calendar month; the applicable statutory calculation and exceptions must be confirmed with local counsel. If we cannot comply, we will explain why. See https://www.edpa.org.sz/RegulatoryFrameworks.html.
 
 ## 11. Cookies, local storage and similar technologies
 
