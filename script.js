@@ -121,3 +121,53 @@
   window.addEventListener("online", () => showConnection(true));
   if (!navigator.onLine) showConnection(false);
 })();
+
+
+/* Privacy-first cookie preference controls. Optional tags must subscribe to this saved choice before loading. */
+(() => {
+  const key = "studyspace-cookie-preferences-v1";
+  const version = "1.0";
+  const read = () => { try { const value = JSON.parse(localStorage.getItem(key) || "null"); return value && value.version === version ? value : null; } catch { return null; } };
+  let root;
+  const save = (analytics, marketing) => {
+    const value = { necessary: true, analytics, marketing, version, savedAt: new Date().toISOString() };
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* Essential site use remains available. */ }
+    window.dispatchEvent(new CustomEvent("studyspace:consent-updated", { detail: value }));
+    root?.remove();
+  };
+  const show = (openPreferences = false) => {
+    root?.remove();
+    root = document.createElement("section");
+    root.className = "cookie-banner";
+    root.setAttribute("aria-label", "Cookie and local storage choices");
+    root.innerHTML = `
+      <div class="cookie-banner-copy"><span class="cookie-shield" aria-hidden="true">✓</span><div><strong>Your privacy choices</strong><p>Essential storage supports sign-in, security and site functionality. Optional analytics and marketing storage remain off unless you choose to allow them. This choice is separate from any parent or guardian approval.</p><a href="./cookies.html">Read the Cookie &amp; Local Storage Policy</a></div></div>
+      <div class="cookie-preferences" ${openPreferences ? "" : "hidden"}>
+        <label><input type="checkbox" checked disabled> <span><b>Essential</b><small>Required for core site functionality.</small></span></label>
+        <label><input id="cookieAnalytics" type="checkbox"> <span><b>Analytics</b><small>Optional usage measurement. No provider is enabled by this control alone.</small></span></label>
+        <label><input id="cookieMarketing" type="checkbox"> <span><b>Marketing</b><small>Optional marketing tags, if introduced.</small></span></label>
+      </div>
+      <div class="cookie-banner-actions">
+        <button type="button" class="cookie-manage">Manage preferences</button>
+        <button type="button" class="cookie-reject">Reject non-essential</button>
+        <button type="button" class="cookie-accept">Accept all</button>
+        <button type="button" class="cookie-save" hidden>Save choices</button>
+      </div>`;
+    document.body.append(root);
+    const prefs = root.querySelector(".cookie-preferences");
+    const manage = root.querySelector(".cookie-manage");
+    const saveButton = root.querySelector(".cookie-save");
+    manage.addEventListener("click", () => {
+      const opening = prefs.hidden;
+      prefs.hidden = !opening;
+      saveButton.hidden = !opening;
+      manage.textContent = opening ? "Hide preferences" : "Manage preferences";
+      if (opening) root.querySelector("#cookieAnalytics").focus();
+    });
+    root.querySelector(".cookie-reject").addEventListener("click", () => save(false, false));
+    root.querySelector(".cookie-accept").addEventListener("click", () => save(true, true));
+    saveButton.addEventListener("click", () => save(root.querySelector("#cookieAnalytics").checked, root.querySelector("#cookieMarketing").checked));
+  };
+  if (!read()) show();
+  document.getElementById("cookieSettingsLink")?.addEventListener("click", event => { event.preventDefault(); show(true); });
+})();
