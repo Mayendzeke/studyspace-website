@@ -20,6 +20,14 @@
 | Lucide React | UI icons | No personal data by itself | Keep patched |
 | Tesseract.js | Monitor OCR dependency | Image/file data if invoked | Verify whether loaded and whether OCR is local or external |
 
+## Direct package-manifest inventory (verified in current main manifests)
+
+**Student app:** React 18.3.1, React DOM 18.3.1, Supabase JS 2.57.0, Dexie 4.0.11, Lucide React 0.468.0, PDF.js 4.10.38, fflate 0.8.2, @extend-ai/react-pptx 0.2.2, pdf-lib 1.17.1, docx-preview 0.4.1, Vite PWA plugin 1.3.0. Build tooling: Vite 8.3.6 and TypeScript 5.6.3.
+
+**Monitor:** React 19.0.0, React DOM 19.0.0, Supabase JS 2.57.0, Lucide React 0.468.0, PDF.js 4.10.38, Tesseract.js 7.0.0, Vite PWA plugin 1.3.0. Build tooling: Vite 8.3.6 and TypeScript 5.8.3.
+
+No direct analytics, session-replay, crash-reporting, email-marketing or payment SDK dependency was present in those two package manifests. This does not rule out remote scripts, custom fetch calls, transitive packages or provider integrations configured in Edge Functions. The website package manifest was not available at the expected root path during this review; inspect its static scripts and network requests directly.
+
 ## Required discovery before launch
 
 - [ ] Inspect package-lock files and generate a software bill of materials (direct + transitive dependencies).
