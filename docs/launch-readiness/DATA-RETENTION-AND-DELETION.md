@@ -19,11 +19,15 @@ The student Account Security screen now provides a request-intake panel that pre
 
 Log request ID, date, requester role, learner/account identifier, request category, verification outcome, due date, status, actions, response date and reason for any refusal/extension. Restrict access to this log.
 
-## 3. Response targets
+## 3. Response targets and legal timing discrepancy
 
-The Eswatini Data Protection Authority's public guidance states that access and erasure requests should be responded to within 30 days, and rectification within one calendar month. Confirm statutory calculation and exceptions with local counsel. Operational target: acknowledge within 5 business days and resolve within the applicable legal period.
+The official Eswatini Data Protection Authority (EDPA) rights webpage states that access and erasure requests should be answered within 30 days and rectification requests within one calendar month. However, section 20(5) of the Data Protection Act, 2022 states that the data controller must notify the data subject of the outcome of a request under section 20(1) within 14 days. Section 20(1) covers correction and deletion challenges. These official statements are not fully aligned.
 
-Official rights guidance: https://www.edpa.org.sz/RegulatoryFrameworks.html
+**Conservative operating rule pending written legal/regulator clarification:** acknowledge requests promptly; for correction/deletion requests under section 20, notify the requester of the outcome within 14 days; for access requests, use 30 days as stated in EDPA public guidance. Do not assume that an acknowledgement alone satisfies the outcome-notification duty. Confirm calculation rules, exceptions and any prescribed regulations with Eswatini counsel or ESCCOM/EDPA before publication.
+
+Sources:
+- Data Protection Act, 2022, sections 19 and 20(5): https://gov.sz/images/ICT/DATA-PROTECTION-ACT.pdf
+- EDPA Data Protection Rights guidance: https://www.edpa.org.sz/RegulatoryFrameworks.html
 
 ## 4. Deletion sequence
 
