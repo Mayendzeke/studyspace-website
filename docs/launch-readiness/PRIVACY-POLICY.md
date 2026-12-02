@@ -118,7 +118,7 @@ Subject to applicable law, you or an authorised guardian may ask us to:
 - stop optional marketing messages; and
 - raise a complaint with the competent data protection authority.
 
-Contact **ayandaagustozwane@gmail.com** or WhatsApp **+268 7994 0955**. We may request proportionate information to verify identity or guardian authority. We aim to acknowledge requests within 5 business days. The Eswatini Data Protection Authority's public guidance states that access and erasure requests should be responded to within 30 days and rectification within one calendar month; the applicable statutory calculation and exceptions must be confirmed with local counsel. If we cannot comply, we will explain why. See https://www.edpa.org.sz/RegulatoryFrameworks.html.
+Contact **ayandaagustozwane@gmail.com** or WhatsApp **+268 7994 0955**. We may request proportionate information to verify identity or guardian authority. The EDPA public rights webpage states a 30-day response period for access and erasure requests and one calendar month for rectification. Section 20(5) of the Data Protection Act, 2022 separately requires the controller to notify the outcome of a section 20(1) correction/deletion request within 14 days. Because these official statements are not fully aligned, Study Space will conservatively target an outcome notification within 14 days for section 20 correction/deletion requests and 30 days for access requests until Eswatini counsel or the regulator clarifies the applicable calculation and exceptions. See https://www.edpa.org.sz/RegulatoryFrameworks.html and https://gov.sz/images/ICT/DATA-PROTECTION-ACT.pdf.
 
 ## 12. Cookies, local storage and similar technologies
 
