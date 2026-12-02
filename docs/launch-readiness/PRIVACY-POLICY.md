@@ -53,7 +53,7 @@ We do not sell personal information. We do not use children's learning informati
 
 ## 5. MIΛ and AI processing
 
-When a learner submits a question, prompt, image, file or other content to MIΛ, the content and relevant educational context may be sent to the AI model provider configured for that feature (currently intended to include Google's Gemini service, subject to production verification). The provider may process the request on systems outside Eswatini.
+When a learner submits a question, prompt, image, file or other content to MIΛ, the content and relevant educational context may be sent to the AI model provider configured for that feature (currently described in the in-app Terms as Cloudflare Workers AI using the Gemma model for learner-facing MIΛ, subject to production verification). The provider may process the request on systems outside Eswatini.
 
 AI output can be incomplete, biased or wrong. MIΛ is a study aid, not a replacement for a teacher, guardian, professional adviser or emergency service. Learners should not submit passwords, private family information, identity documents or other sensitive personal information to MIΛ.
 
