@@ -6,9 +6,12 @@
 |---|---|---|---|
 | Supabase JS / platform | Auth, database, storage, Edge Functions | Account IDs, profiles, education records, content, session tokens | Project region, DPA, RLS, storage policies, backup retention, logs, subprocessors |
 | Google OAuth | Optional sign-in / identity linking | Google subject ID, display name, verified email | OAuth scopes, consent screen, account-link behavior, redirect URIs |
-| Google Gemini (intended AI provider) | MIΛ and Monitor AI, subject to current deployment | Prompts, uploaded content, learner context | Exact model/API, billing tier, region, prompt retention, training use, child-data terms |
+| Cloudflare Workers AI (Gemma) | Learner MIΛ and homework fallback, as described in in-app Terms | Learner prompts, academic context and supported attachments | Confirm current model, regions, retention, training use, DPA and child-data terms |
+| Google Gemini API | Adult Monitor/admin AI only, as described in in-app Terms; Cloudflare fallback | Admin-provided prompts and content | Confirm billing tier, model, region, retention, training settings; enforce no learner identifiers/confidential learner records |
 | GitHub Pages | Public website hosting | Request IP/browser metadata | Hosting terms, logs, geographic processing |
 | MTN MoMo | Customer-initiated payment | Payment metadata held by MTN; Study Space manually receives reference/confirmation | Recipient details, transaction data, reconciliation and refund workflow |
+| 8x8 JaaS | Live classroom audio/video when enabled | Room identifiers, participant and media stream data | Confirm use, region, retention, recording status, participant notices and DPA |
+| Meta / WhatsApp | Customer support and payment evidence sent by users | Messages, phone number, attachments and transaction evidence | Verify business account, notices, access controls and retention; do not request PINs/passwords |
 | Google Fonts | Website font delivery | Browser request metadata/IP | Self-host fonts where practical; verify requests and terms |
 | Unsplash remote image | Website Open Graph/social preview | Browser/crawler request metadata/IP | Asset provenance, licence and external request |
 | React, React DOM, Vite | App framework/build | No provider data by themselves | Keep patched; inspect build output and transitive dependencies |
