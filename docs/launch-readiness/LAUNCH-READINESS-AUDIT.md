@@ -58,3 +58,28 @@ This is a source review, not a production penetration test, legal opinion, scree
 - Technical release owner: [NAME / DATE]
 
 **Release status:** NOT YET VERIFIED. Draft documents and source changes do not establish production compliance.
+
+## Changes prepared on branch launch-readiness-2026-12
+
+- Added expanded Markdown drafts for Privacy, Terms, Refund/Cancellation and Cookie/Local Storage policies.
+- Replaced the website Privacy and Terms screen pages with aligned draft versions; added Refund, Cookie and Business Details pages.
+- Added website footer links for Privacy, Terms, Refunds, Cookies, Business Details and persistent Cookie Settings.
+- Added website cookie preference controls with Accept All, Reject Non-Essential, Manage Preferences and saved preference state. No optional tracking provider is enabled by this component alone.
+- Added a student-app cookie consent component with the same preference categories and a persistent Cookie Settings control.
+- Changed the student navigation hierarchy so the brand is followed immediately by the navigation list. The collapsed sidebar shows a right arrow; the expanded sidebar shows an X. The mobile More control also changes to a right arrow when closed and X when open.
+- Corrected a stale guardian confirmation message that incorrectly said the trial was 48 hours; it now says 7 days (168 hours), matching the current product rule.
+- Bumped the in-app Terms version to 2026-12-02-v10 and added links to the full Privacy, Refund and Cookie notices.
+- Added an owner Documents page to Monitor, behind the existing administrator authentication and MFA gates, with downloadable policy drafts, legal screen pages and operational registers.
+- Added business/legal information, third-party services, consent/forms, retention/deletion, accessibility and image licensing registers.
+
+## Additional critical findings
+
+1. **AI disclosure must match the current in-app Terms:** learner-facing MIΛ is described as Cloudflare Workers AI (Gemma); learner homework fallback may also use Cloudflare. Google Gemini API is described as adult Monitor/admin-only, with Cloudflare fallback. Do not describe Gemini as the student MIΛ provider. Confirm production settings match this separation.
+2. **Other identified processors:** Supabase primary project region is stated in current in-app Terms as eu-west-1 (Ireland), while Edge Functions and storage delivery may be global; 8x8 JaaS may process classroom audio/video; Meta/WhatsApp processes support and payment evidence; MTN MoMo processes payments. Confirm current production use and contracts.
+3. **Account deletion is not implemented in the reviewed StudentAccountSecurity component.** It currently supports password changes, Google linking and signing out other sessions. A complete authenticated deletion-request workflow and backend erasure orchestration remain a release blocker.
+4. **Business identity:** current in-app Terms v9 identify Ayanda Zwane as Founder and Owner and state formal business registration is pending. Confirm whether this remains accurate and whether the data-related certificate is controller registration, processor registration or another authorisation. Do not call Study Space a registered company without evidence.
+5. **Marketing email:** no email/newsletter provider was confirmed in the reviewed package manifests or pages. The guardian form has a separate optional testimonial-marketing permission, unchecked by default. If email marketing is later enabled, implement one-click unsubscribe and a suppression list before sending.
+
+## Verification boundary
+
+All code changes above are on the named feature branch and have not been merged or deployed. No local build, browser end-to-end test, database migration, Supabase RLS test, network capture, screen-reader audit or contrast measurement has been completed in this run. The new consent controls store preferences but do not automatically gate any future analytics/marketing SDK; every optional tag must explicitly read and obey the saved consent before loading.
