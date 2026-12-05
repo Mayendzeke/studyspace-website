@@ -9,7 +9,7 @@ The Student app, Monitor, and Study Space website should feel like parts of the 
 ## Required checks for every change
 
 1. **Use the existing design system.** Reuse established design tokens, components, typography, icon sizes, radii, shadows, and interaction states. Do not introduce arbitrary colors, fonts, or one-off visual treatments where an existing token or component applies.
-2. **Preserve product identity.** Keep the Study Space logo, wordmark, purple/mint brand language, and platform-specific visual identity consistent. The Study Space brand control must navigate to the public website home page or the relevant app workspace home.
+2. **Preserve product identity.** Keep the Study Space logo, wordmark, purple/mint brand language, and platform-specific visual identity consistent. Public brand lockups and MIΛ must retain “Powered by Λ Consortium”; legal and footer attribution must use “Study Space, a Λ Consortium company.” The Study Space brand control must navigate to the public website home page or the relevant app workspace home.
 3. **Check every supported viewport.** Review desktop, tablet, and mobile layouts. Prevent clipped content, horizontal overflow, hidden controls, and unusable scroll regions.
 4. **Check both themes.** Verify readable contrast, field surfaces, icons, borders, disabled states, errors, and overlays in light and dark themes wherever the app supports them.
 5. **Keep interactions consistent.** Buttons, menus, tabs, dialogs, loading states, empty states, and error recovery must follow existing Study Space patterns and be keyboard accessible.

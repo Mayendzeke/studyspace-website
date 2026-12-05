@@ -11,7 +11,7 @@ This is a lightweight static site. Open `index.html` in a browser or serve the r
 The website now publishes automatically through the repository-owned GitHub Actions workflow:
 
 - Workflow: `.github/workflows/deploy.yml`
-- Every push to `main` runs the static website quality checks, assembles the public HTML/CSS/JS and legal pages, and deploys the artifact to GitHub Pages.
+- Every push to `main` runs all website checks (`node --test "scripts/*.test.mjs"`), assembles the public HTML/CSS/JS and legal pages, and deploys the artifact to GitHub Pages.
 - Pull requests run validation but do not publish.
 - A manual deployment can be started from **Actions → Deploy Study Space public website → Run workflow**.
 
@@ -25,12 +25,16 @@ The deployment must complete successfully before a change is treated as live. Th
 
 ## Design and accessibility
 
-Responsive mobile-first layout, Study Space graduation-cap identity, animated welcome splash, glass surfaces, subtle pointer and scroll effects, reduced-motion and reduced-transparency fallbacks, semantic sections, keyboard-accessible native FAQ disclosures, metadata, sitemap and robots file.
+Night-navy liquid-glass design that matches the student app (violet `#927df5`, mint `#5ee2bb`, DM Sans). Responsive mobile-first layout, the Study Space graduation-cap identity with the pencil-drawn splash that flies into the header, glass surfaces with `prefers-reduced-transparency` and no-`backdrop-filter` fallbacks, light pointer and scroll effects, reduced-motion support, semantic sections, an accessible tab pattern, a keyboard-accessible mobile drawer, native FAQ disclosures, structured data (organisation, website, FAQ), canonical URLs, sitemap and robots.
 
-## Photography
+## Images and fonts
 
-The homepage and audience sections use responsive photographic imagery from Unsplash. Images are loaded with width and quality parameters; check the applicable Unsplash licence and image-specific terms before reusing them outside this website.
+Everything is hosted in this repository, with no third-party image or font requests.
 
+- `assets/app/*.webp` are cropped previews of the student app. They show the main content area only, so no learner names, IDs or photos appear. Replace them as the app changes.
+- `assets/og-study-space.png` is the 1200×630 social sharing image.
+- `assets/fonts/` holds DM Sans (SIL Open Font License, see the licence file).
+- There are no stock photographs. When you have real, licensed photos of Eswatini learners, add them as optimised WebP files under `assets/photos/` with width, height and descriptive alt text.
 
 ## Development standard
 
