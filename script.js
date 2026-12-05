@@ -4,6 +4,7 @@
   const doc = document;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePointer = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+  let updateNav = () => {}; // replaced once the navigation is wired up below
 
   /* ---------- Welcome splash: pencil-drawn logo flies into the header ---------- */
   const splash = doc.getElementById("splash");
@@ -59,6 +60,7 @@
         if (panel) panel.hidden = !on;
       });
       if (focus) tab.focus();
+      updateNav();
     };
     tabs.forEach((tab, index) => {
       tab.addEventListener("click", () => select(tab, false));
@@ -99,6 +101,7 @@
     ticking = false;
     const y = window.scrollY;
     header?.classList.toggle("is-scrolled", y > 24);
+    updateNav();
     backTop?.classList.toggle("visible", y > 650);
     if (progress) {
       const scrollable = doc.documentElement.scrollHeight - window.innerHeight;
@@ -115,19 +118,17 @@
 
   /* ---------- Current section in the navigation ---------- */
   const navLinks = [...doc.querySelectorAll(".desktop-nav a")];
-  const targets = [...new Set(navLinks.map(a => a.getAttribute("href")))].map(h => doc.querySelector(h)).filter(Boolean);
-  if ("IntersectionObserver" in window && targets.length) {
-    const spy = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        const id = "#" + entry.target.id;
-        navLinks.forEach(a => {
-          if (a.getAttribute("href") === id) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
-        });
-      });
-    }, { rootMargin: "-40% 0px -55% 0px" });
-    targets.forEach(t => spy.observe(t));
-  }
+  const sections = [...doc.querySelectorAll("main > section[id]")];
+  const audienceKey = () => audience?.tabs.find(t => t.getAttribute("aria-selected") === "true")?.getAttribute("aria-controls");
+  updateNav = () => {
+    const line = window.innerHeight * .4;
+    const current = sections.find(s => { const r = s.getBoundingClientRect(); return r.top <= line && r.bottom > line; });
+    navLinks.forEach(a => {
+      const match = current && a.getAttribute("href") === "#" + current.id && (!a.dataset.audience || a.dataset.audience === audienceKey());
+      if (match) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+    });
+  };
+  updateNav();
 
   /* ---------- Light scroll reveals (only for content below the fold) ---------- */
   if (!reducedMotion && "IntersectionObserver" in window) {
@@ -139,6 +140,10 @@
         if (el.getBoundingClientRect().top < window.innerHeight) return;
         el.classList.add("reveal");
         reveal.observe(el);
+        // Free the element for hover and tilt transforms once its entrance has played.
+        el.addEventListener("transitionend", event => {
+          if (event.propertyName === "transform") el.classList.remove("reveal", "is-visible");
+        });
       });
   }
 
@@ -160,6 +165,29 @@
       el.style.setProperty("--mx", (event.clientX - rect.left) + "px");
       el.style.setProperty("--my", (event.clientY - rect.top) + "px");
     }, { passive: true }));
+  }
+
+  /* ---------- Cursor glow and 3D card tilt (fine pointers only) ---------- */
+  if (finePointer && !reducedMotion) {
+    const glow = doc.getElementById("cursorGlow");
+    if (glow) {
+      doc.addEventListener("pointermove", event => {
+        glow.style.left = event.clientX + "px";
+        glow.style.top = event.clientY + "px";
+        glow.style.opacity = ".9";
+      }, { passive: true });
+      doc.documentElement.addEventListener("pointerleave", () => { glow.style.opacity = "0"; });
+    }
+    doc.querySelectorAll(".service-card,.price-card,.testimonial,.contact-link,.pathway").forEach(card => {
+      card.addEventListener("pointermove", event => {
+        if (event.pointerType === "touch") return;
+        const bounds = card.getBoundingClientRect();
+        const x = (event.clientX - bounds.left) / bounds.width - .5;
+        const y = (event.clientY - bounds.top) / bounds.height - .5;
+        card.style.transform = "perspective(950px) rotateX(" + (y * -4).toFixed(2) + "deg) rotateY(" + (x * 4).toFixed(2) + "deg) translateY(-3px)";
+      }, { passive: true });
+      card.addEventListener("pointerleave", () => { card.style.transform = ""; });
+    });
   }
 
   /* ---------- Contact form: prepares an email or WhatsApp message, stores nothing ---------- */
