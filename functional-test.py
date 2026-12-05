@@ -1,0 +1,114 @@
+import sys, threading, functools, http.server, socketserver, json, re
+from playwright.sync_api import sync_playwright
+ROOT=sys.argv[1] if len(sys.argv)>1 else "/home/claude/studyspace-website"
+class H(http.server.SimpleHTTPRequestHandler):
+    def log_message(self,*a): pass
+socketserver.TCPServer.allow_reuse_address=True
+srv=socketserver.TCPServer(("127.0.0.1",8780),functools.partial(H,directory=ROOT)); threading.Thread(target=srv.serve_forever,daemon=True).start()
+B="http://127.0.0.1:8780/"
+R=[]
+def ok(name,cond,detail=""): R.append((name,bool(cond),detail)); 
+with sync_playwright() as p:
+    b=p.chromium.launch()
+    def page(w=1440,h=900,**kw):
+        c=b.new_context(viewport={"width":w,"height":h},**kw); q=c.new_page(); q.errs=[]
+        q.on("pageerror",lambda e: q.errs.append(str(e))); q.on("console",lambda m: q.errs.append(m.text) if m.type=="error" else None)
+        return c,q
+    def ready(q): q.goto(B); q.wait_for_selector("body.splash-dismissed",timeout=8000); q.wait_for_timeout(500)
+    # --- desktop ---
+    c,q=page(); ready(q)
+    ok("Splash plays then hides, header logo present", q.evaluate("getComputedStyle(document.getElementById('splash')).visibility")=="hidden" and q.locator(".site-header .brand-mark img").count()==1)
+    # nav links scroll to their sections
+    for label,href in [("Platform","#platform"),("Pathways","#pathways"),("Pricing","#pricing"),("FAQ","#faq")]:
+        q.click(f".desktop-nav a[href='{href}']"); q.wait_for_timeout(900)
+        top=q.evaluate(f"document.querySelector('{href}').getBoundingClientRect().top")
+        ok(f"Header link '{label}' scrolls to section", -50<top<400, f"top={top:.0f}")
+    for key in ("parents","teachers"):
+        q.click(f".desktop-nav a[data-audience='{key}']"); q.wait_for_timeout(1000)
+        ok(f"Header '{key.title()}' opens that audience tab", q.evaluate(f"!document.getElementById('{key}').hidden && document.getElementById('tab-{key}').getAttribute('aria-selected')=='true'"))
+    # showcase tabs
+    q.evaluate("document.getElementById('platform').scrollIntoView()"); q.wait_for_timeout(400)
+    for tid,pid in [("tab-learn","panel-learn"),("tab-class","panel-class"),("tab-practise","panel-practise"),("tab-start","panel-start")]:
+        q.click("#"+tid); q.wait_for_timeout(700)
+        loaded=q.evaluate(f"(()=>{{const i=document.querySelector('#{pid} img');return i.complete&&i.naturalWidth>0}})()")
+        ok(f"Showcase tab {tid} shows its screenshot", q.evaluate(f"!document.getElementById('{pid}').hidden") and loaded)
+    q.focus("#tab-start"); q.keyboard.press("ArrowRight"); q.keyboard.press("End")
+    ok("Tabs: arrow and End keys move focus", q.evaluate("document.activeElement.id")=="tab-practise")
+    # FAQ
+    n=q.locator(".faq-item").count(); q.evaluate("document.getElementById('faq').scrollIntoView()")
+    opened=0
+    for i in range(n):
+        d=q.locator(".faq-item").nth(i); d.locator("summary").click(); q.wait_for_timeout(60)
+        if d.evaluate("e=>e.open && e.querySelector('.faq-answer').offsetHeight>0"): opened+=1
+        d.locator("summary").click()
+    ok(f"All {n} FAQ items open and close", opened==n==13, f"{opened}/{n}")
+    # pricing links
+    pl=q.evaluate("[...document.querySelectorAll('.price-card a')].map(a=>a.href)")
+    ok("3 pricing plans each link to WhatsApp", len(pl)==3 and all("wa.me/26879940955" in x for x in pl))
+    # contact form
+    q.evaluate("document.getElementById('contact').scrollIntoView()"); q.wait_for_timeout(300)
+    nav=[]; q.evaluate("window.__nav=[]; window.open=(u)=>{window.__nav.push(u)}; 0")
+    q.click("#contactForm button[type=submit]"); q.wait_for_timeout(200)
+    ok("Form blocks submit when empty", q.evaluate("!document.getElementById('contactForm').checkValidity()") and q.evaluate("window.__nav.length")==0)
+    q.fill("#contactName","Test Parent"); q.fill("#contactEmail","test@example.com"); q.select_option("#contactRole","Parent or guardian"); q.fill("#contactMessage","How do I register my child?")
+    q.click("#contactWhatsApp"); q.wait_for_timeout(200)
+    wa=q.evaluate("window.__nav[0]||''")
+    ok("'Send on WhatsApp' builds the right wa.me message", wa.startswith("https://wa.me/26879940955?text=") and "Test%20Parent" in wa and "register%20my%20child" in wa)
+    c2,q2=page(); ready(q2); q2.evaluate("document.getElementById('contact').scrollIntoView()")
+    q2.fill("#contactName","Test Parent"); q2.fill("#contactEmail","test@example.com"); q2.fill("#contactMessage","Hello there")
+    # capture mailto by routing
+    mail=[]
+    q2.on("request",lambda r: mail.append(r.url) if r.url.startswith("mailto:") else None)
+    q2.evaluate("document.getElementById('contactForm').addEventListener('submit',e=>{window.__submitted=true},{once:true})")
+    try: q2.click("#contactForm button[type=submit]"); q2.wait_for_timeout(400)
+    except Exception as e: pass
+    ok("'Prepare email' passes validation and submits", q2.evaluate("window.__submitted===true") if True else False)
+    c2.close()
+    # back to top, progress
+    q.evaluate("window.scrollTo(0,3000)"); q.wait_for_timeout(500)
+    vis=q.evaluate("document.getElementById('backTop').classList.contains('visible')"); w=q.evaluate("parseFloat(document.getElementById('scrollProgress').style.width)")
+    ok("Back-to-top appears and scroll-progress bar grows", vis and w>5, f"progress={w:.0f}%")
+    q.click("#backTop"); q.wait_for_timeout(1200)
+    ok("Back-to-top returns to the top", q.evaluate("window.scrollY")<20)
+    # glow + tilt
+    q.evaluate("document.getElementById('services').scrollIntoView()"); q.wait_for_timeout(1400)
+    box=q.locator(".service-card").nth(2).bounding_box(); q.mouse.move(box["x"]+box["width"]*.8,box["y"]+box["height"]*.3); q.wait_for_timeout(450)
+    ok("Cursor glow follows the pointer", float(q.evaluate("getComputedStyle(document.getElementById('cursorGlow')).opacity"))>0.5)
+    ok("Service cards tilt in 3D on hover", "perspective" in q.evaluate("document.querySelectorAll('.service-card')[2].style.transform"))
+    q.mouse.move(5,5); q.wait_for_timeout(200)
+    ok("Tilt resets when the pointer leaves", q.evaluate("document.querySelectorAll('.service-card')[2].style.transform")=="")
+    ok("8 service cards present (tests, planner, labs, materials, progress, classroom, messages, Monitor)", q.locator(".service-card").count()==8)
+    ok("Footer year is automatic", q.inner_text("#year")==str(__import__('datetime').date.today().year))
+    ok("No JavaScript errors on desktop", not q.errs, str(q.errs[:2])); c.close()
+    # --- offline banner ---
+    c,q=page(); ready(q)
+    c.set_offline(True); q.wait_for_timeout(500); off=q.inner_text("#connectionStatus")
+    c.set_offline(False); q.wait_for_timeout(500); on=q.inner_text("#connectionStatus")
+    ok("Offline then online banners appear", "Connection lost" in off and "Back online" in on, f"{off[:16]!r} / {on[:12]!r}"); c.close()
+    # --- mobile ---
+    c,q=page(390,844,has_touch=True,is_mobile=True); ready(q)
+    links=q.evaluate("[...document.querySelectorAll('#mobileNav .mobile-nav-links a')].map(a=>a.getAttribute('href'))")
+    ok("Drawer lists every section (incl. Reviews, About)", all(x in links for x in ["#platform","#services","#pathways","#pricing","#stories","#about","#faq","#contact"]), str(links))
+    q.tap("#menuToggle"); q.wait_for_timeout(450)
+    ok("Drawer opens; page scroll locks", q.evaluate("document.getElementById('mobileNav').classList.contains('open') && document.body.classList.contains('nav-open')"))
+    bad=[]
+    for href in links:
+        if q.evaluate("!document.getElementById('mobileNav').classList.contains('open')"): q.tap("#menuToggle"); q.wait_for_timeout(400)
+        q.tap(f"#mobileNav .mobile-nav-links a[href='{href}']"); q.wait_for_timeout(1000)
+        t=q.evaluate(f"(()=>{{const e=document.querySelector('{href}')||document.getElementById('{href[1:]}');return e?e.getBoundingClientRect().top:null}})()")
+        closed=q.evaluate("!document.getElementById('mobileNav').classList.contains('open')")
+        if t is None or not(-80<t<500) or not closed: bad.append((href,t,closed))
+    ok("Every drawer link scrolls to its section and closes the drawer", not bad, str(bad))
+    ok("Mobile has no sideways scroll after navigation", q.evaluate("document.documentElement.scrollWidth<=innerWidth"))
+    ok("Mobile: no touch-only tilt or glow errors", not q.errs, str(q.errs[:2])); c.close()
+    # --- no JavaScript ---
+    c,q=page(java_script_enabled=False); q.goto(B); q.wait_for_timeout(500)
+    vis=q.evaluate("(()=>{const v=id=>{const e=document.getElementById(id);return e&&e.offsetHeight>0};return [v('students'),v('parents'),v('teachers'),getComputedStyle(document.getElementById('splash')).display!=='none',getComputedStyle(document.querySelector('.hero h1')).opacity]})()")
+    ok("Without JavaScript: all audience panels readable, splash hidden, hero visible", vis[0] and vis[1] and vis[2] and not vis[3] and vis[4]=="1", str(vis)); c.close()
+    # --- reduced motion ---
+    c,q=page(reduced_motion="reduce"); ready(q); q.evaluate("window.scrollTo(0,document.body.scrollHeight)"); q.wait_for_timeout(300)
+    ok("Reduced motion: no hidden/animated content", q.evaluate("[...document.querySelectorAll('.reveal')].every(e=>getComputedStyle(e).opacity=='1')") and q.evaluate("document.querySelectorAll('.reveal').length")==0); c.close()
+    b.close()
+w=max(len(r[0]) for r in R)
+for n,c,d in R: print(("PASS " if c else "FAIL ")+n+(f"  [{d}]" if (d and not c) else ""))
+print(f"\n{sum(c for _,c,_ in R)}/{len(R)} checks passed")

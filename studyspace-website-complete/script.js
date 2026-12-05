@@ -1,0 +1,238 @@
+/* Study Space public website behaviour. Plain JavaScript, no dependencies. */
+(() => {
+  "use strict";
+  const doc = document;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+  let updateNav = () => {}; // replaced once the navigation is wired up below
+
+  /* ---------- Welcome splash: pencil-drawn logo flies into the header ---------- */
+  const splash = doc.getElementById("splash");
+  let welcomedBefore = false;
+  try { welcomedBefore = Boolean(sessionStorage.getItem("studyspace-welcomed")); } catch { /* storage blocked */ }
+  const finishSplash = () => {
+    splash?.classList.add("hide");
+    doc.body.classList.add("splash-dismissed");
+  };
+  const hideSplash = delay => window.setTimeout(() => {
+    if (!splash || reducedMotion || typeof doc.startViewTransition !== "function") { finishSplash(); return; }
+    try { doc.startViewTransition(finishSplash); } catch { finishSplash(); }
+  }, delay);
+  hideSplash(reducedMotion ? 80 : (welcomedBefore ? 900 : 3200));
+  try { sessionStorage.setItem("studyspace-welcomed", "1"); } catch { /* storage blocked */ }
+
+  /* ---------- Mobile navigation drawer ---------- */
+  const header = doc.querySelector(".site-header");
+  const menuToggle = doc.getElementById("menuToggle");
+  const mobileNav = doc.getElementById("mobileNav");
+  const setMenu = open => {
+    if (!menuToggle || !mobileNav) return;
+    mobileNav.classList.toggle("open", open);
+    doc.body.classList.toggle("nav-open", open);
+    menuToggle.setAttribute("aria-expanded", String(open));
+    menuToggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+  };
+  menuToggle?.addEventListener("click", () => setMenu(!mobileNav.classList.contains("open")));
+  mobileNav?.querySelectorAll("a").forEach(link => link.addEventListener("click", () => setMenu(false)));
+  doc.addEventListener("keydown", event => {
+    if (event.key === "Escape" && mobileNav?.classList.contains("open")) { setMenu(false); menuToggle.focus(); }
+  });
+  window.matchMedia("(min-width: 981px)").addEventListener("change", event => { if (event.matches) setMenu(false); });
+  // Keep links out of the tab order while the drawer is closed.
+  const syncDrawerFocus = () => {
+    const open = mobileNav?.classList.contains("open");
+    mobileNav?.querySelectorAll("a").forEach(a => a.setAttribute("tabindex", open ? "0" : "-1"));
+  };
+  if (mobileNav) {
+    new MutationObserver(syncDrawerFocus).observe(mobileNav, { attributes: true, attributeFilter: ["class"] });
+    syncDrawerFocus();
+  }
+
+  /* ---------- Accessible tabs (product showcase and audience switcher) ---------- */
+  const initTabs = root => {
+    const tabs = [...root.querySelectorAll('[role="tab"]')];
+    const select = (tab, focus) => {
+      tabs.forEach(t => {
+        const on = t === tab;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+        const panel = doc.getElementById(t.getAttribute("aria-controls"));
+        if (panel) panel.hidden = !on;
+      });
+      if (focus) tab.focus();
+      updateNav();
+    };
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => select(tab, false));
+      tab.addEventListener("keydown", event => {
+        const keys = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+        if (event.key in keys) {
+          event.preventDefault();
+          select(tabs[(index + keys[event.key] + tabs.length) % tabs.length], true);
+        } else if (event.key === "Home") { event.preventDefault(); select(tabs[0], true); }
+        else if (event.key === "End") { event.preventDefault(); select(tabs[tabs.length - 1], true); }
+      });
+    });
+    root.selectTab = select;
+    root.tabs = tabs;
+  };
+  doc.querySelectorAll("[data-tabs]").forEach(initTabs);
+
+  // Deep links such as #parents or #teachers open the matching audience tab.
+  const audience = doc.querySelector("[data-hash-tabs]");
+  const openAudience = key => {
+    const tab = audience?.tabs.find(t => t.getAttribute("aria-controls") === key);
+    if (tab) audience.selectTab(tab, false);
+    return Boolean(tab);
+  };
+  const handleHash = () => {
+    const key = decodeURIComponent(location.hash.slice(1));
+    if (key && openAudience(key)) doc.getElementById("audiences")?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
+  };
+  window.addEventListener("hashchange", handleHash);
+  handleHash();
+  doc.querySelectorAll("[data-audience]").forEach(link => link.addEventListener("click", () => openAudience(link.dataset.audience)));
+
+  /* ---------- Header state, scroll progress, back to top ---------- */
+  const progress = doc.getElementById("scrollProgress");
+  const backTop = doc.getElementById("backTop");
+  let ticking = false;
+  const onScroll = () => {
+    ticking = false;
+    const y = window.scrollY;
+    header?.classList.toggle("is-scrolled", y > 24);
+    updateNav();
+    backTop?.classList.toggle("visible", y > 650);
+    if (progress) {
+      const scrollable = doc.documentElement.scrollHeight - window.innerHeight;
+      progress.style.width = (scrollable > 0 ? Math.min(100, Math.max(0, y / scrollable * 100)) : 0) + "%";
+    }
+  };
+  const requestScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } };
+  window.addEventListener("scroll", requestScroll, { passive: true });
+  window.addEventListener("resize", requestScroll, { passive: true });
+  onScroll();
+  backTop?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" }));
+  const year = doc.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
+
+  /* ---------- Current section in the navigation ---------- */
+  const navLinks = [...doc.querySelectorAll(".desktop-nav a")];
+  const sections = [...doc.querySelectorAll("main > section[id]")];
+  const audienceKey = () => audience?.tabs.find(t => t.getAttribute("aria-selected") === "true")?.getAttribute("aria-controls");
+  updateNav = () => {
+    const line = window.innerHeight * .4;
+    const current = sections.find(s => { const r = s.getBoundingClientRect(); return r.top <= line && r.bottom > line; });
+    navLinks.forEach(a => {
+      const match = current && a.getAttribute("href") === "#" + current.id && (!a.dataset.audience || a.dataset.audience === audienceKey());
+      if (match) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+    });
+  };
+  updateNav();
+
+  /* ---------- Light scroll reveals (only for content below the fold) ---------- */
+  if (!reducedMotion && "IntersectionObserver" in window) {
+    const reveal = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add("is-visible"); reveal.unobserve(entry.target); }
+    }), { threshold: .12, rootMargin: "0px 0px -6% 0px" });
+    doc.querySelectorAll(".section-head,.showcase,.service-card,.steps li,.chat,.mia-copy,.pathway,.audience,.testimonial,.review-invite,.price-card,.payment,.cta-card,.about-grid>*,.faq-list,.contact-links,.contact-form")
+      .forEach(el => {
+        if (el.getBoundingClientRect().top < window.innerHeight) return;
+        el.classList.add("reveal");
+        reveal.observe(el);
+        // Free the element for hover and tilt transforms once its entrance has played.
+        el.addEventListener("transitionend", event => {
+          if (event.propertyName === "transform") el.classList.remove("reveal", "is-visible");
+        });
+      });
+  }
+
+  /* ---------- Pointer depth: hero tilt and glass spotlight (fine pointers only) ---------- */
+  if (finePointer && !reducedMotion) {
+    const stage = doc.getElementById("heroStage");
+    if (stage && window.matchMedia("(min-width: 981px)").matches) {
+      stage.addEventListener("pointermove", event => {
+        const rect = stage.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width - .5;
+        const y = (event.clientY - rect.top) / rect.height - .5;
+        stage.style.setProperty("--ry", (-9 + x * 7).toFixed(2) + "deg");
+        stage.style.setProperty("--rx", (4 - y * 6).toFixed(2) + "deg");
+      }, { passive: true });
+      stage.addEventListener("pointerleave", () => { stage.style.removeProperty("--ry"); stage.style.removeProperty("--rx"); });
+    }
+    doc.querySelectorAll(".glass,.glass-strong").forEach(el => el.addEventListener("pointermove", event => {
+      const rect = el.getBoundingClientRect();
+      el.style.setProperty("--mx", (event.clientX - rect.left) + "px");
+      el.style.setProperty("--my", (event.clientY - rect.top) + "px");
+    }, { passive: true }));
+  }
+
+  /* ---------- Cursor glow and 3D card tilt (fine pointers only) ---------- */
+  if (finePointer && !reducedMotion) {
+    const glow = doc.getElementById("cursorGlow");
+    if (glow) {
+      doc.addEventListener("pointermove", event => {
+        glow.style.left = event.clientX + "px";
+        glow.style.top = event.clientY + "px";
+        glow.style.opacity = ".9";
+      }, { passive: true });
+      doc.documentElement.addEventListener("pointerleave", () => { glow.style.opacity = "0"; });
+    }
+    doc.querySelectorAll(".service-card,.price-card,.testimonial,.contact-link,.pathway").forEach(card => {
+      card.addEventListener("pointermove", event => {
+        if (event.pointerType === "touch") return;
+        const bounds = card.getBoundingClientRect();
+        const x = (event.clientX - bounds.left) / bounds.width - .5;
+        const y = (event.clientY - bounds.top) / bounds.height - .5;
+        card.style.transform = "perspective(950px) rotateX(" + (y * -4).toFixed(2) + "deg) rotateY(" + (x * 4).toFixed(2) + "deg) translateY(-3px)";
+      }, { passive: true });
+      card.addEventListener("pointerleave", () => { card.style.transform = ""; });
+    });
+  }
+
+  /* ---------- Contact form: prepares an email or WhatsApp message, stores nothing ---------- */
+  const form = doc.getElementById("contactForm");
+  const status = doc.getElementById("formStatus");
+  const readForm = () => {
+    if (!form.reportValidity()) return null;
+    const data = new FormData(form);
+    return {
+      name: String(data.get("name") || "").trim(),
+      email: String(data.get("email") || "").trim(),
+      role: String(data.get("role") || ""),
+      message: String(data.get("message") || "").trim()
+    };
+  };
+  form?.addEventListener("submit", event => {
+    event.preventDefault();
+    const d = readForm();
+    if (!d) return;
+    const subject = encodeURIComponent("Study Space website enquiry — " + d.role);
+    const body = encodeURIComponent("Name: " + d.name + "\nEmail: " + d.email + "\nRole: " + d.role + "\n\n" + d.message);
+    if (status) status.textContent = "Opening your email app. If nothing happens, email ayandaagustozwane@gmail.com directly.";
+    window.location.href = "mailto:ayandaagustozwane@gmail.com?subject=" + subject + "&body=" + body;
+  });
+  doc.getElementById("contactWhatsApp")?.addEventListener("click", () => {
+    const d = readForm();
+    if (!d) return;
+    const text = "Hello Study Space, I am a " + d.role.toLowerCase() + ".\nName: " + d.name + "\n\n" + d.message;
+    if (status) status.textContent = "Opening WhatsApp. Press Send there to deliver your message.";
+    window.open("https://wa.me/26879940955?text=" + encodeURIComponent(text), "_blank", "noopener");
+  });
+
+  /* ---------- Connection status ---------- */
+  const banner = doc.getElementById("connectionStatus");
+  let recoveryTimer;
+  const showConnection = online => {
+    if (!banner) return;
+    window.clearTimeout(recoveryTimer);
+    banner.className = online ? "is-visible is-online" : "is-visible is-offline";
+    banner.innerHTML = online
+      ? '<span class="connection-symbol" aria-hidden="true">✓</span><span><strong>Back online.</strong><small>Your connection is back. You can keep exploring.</small></span>'
+      : '<span class="connection-symbol" aria-hidden="true">!</span><span><strong>Connection lost.</strong><small>Reconnect to use online features. Pages you have already opened stay available.</small></span>';
+    if (online) recoveryTimer = window.setTimeout(() => { banner.className = ""; }, 3800);
+  };
+  window.addEventListener("offline", () => showConnection(false));
+  window.addEventListener("online", () => showConnection(true));
+  if (!navigator.onLine) showConnection(false);
+})();
