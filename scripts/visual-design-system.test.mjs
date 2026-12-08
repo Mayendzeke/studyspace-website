@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 
 const css = readFileSync(new URL("../styles.css", import.meta.url), "utf8");
 const legal = readFileSync(new URL("../legal.css", import.meta.url), "utf8");
+const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 
 test("public website defines a syntactically valid display-font token and self-hosts the font", () => {
   assert.match(css, /--font-display:\s*'DM Sans'/);
@@ -20,9 +21,9 @@ test("public website uses a premium glass surface system", () => {
 });
 
 test("public website shares the student app's violet and mint brand colours", () => {
-  assert.match(css, /--violet:#927df5/);
-  assert.match(css, /--mint:#5ee2bb/);
-  assert.match(legal, /--violet:#927df5/);
+  assert.match(css, /--violet:#5d45c8/);
+  assert.match(css, /--mint:#5d45c8/);
+  assert.match(legal, /--violet:#5D45C8/);
 });
 
 test("public website has responsive 3D interaction and accessible focus states", () => {
@@ -42,4 +43,31 @@ test("legal pages and the 404 page use the same design system", () => {
   assert.match(legal, /--violet:#927df5/);
   assert.match(legal, /\.nf-card/);
   assert.match(legal, /prefers-reduced-motion/);
+});
+
+
+function relativeLuminance(hex) {
+  const rgb = hex.replace("#", "").match(/.{2}/g).map(value => parseInt(value, 16) / 255);
+  const linear = rgb.map(value => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4);
+  return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2];
+}
+function contrastRatio(foreground, background) {
+  const values = [relativeLuminance(foreground), relativeLuminance(background)].sort((a, b) => b - a);
+  return (values[0] + 0.05) / (values[1] + 0.05);
+}
+
+test("approved light palette meets WCAG AA text contrast", () => {
+  assert.ok(contrastRatio("#0A1931", "#F4F0EC") >= 4.5);
+  assert.ok(contrastRatio("#5D45C8", "#F4F0EC") >= 4.5);
+  assert.ok(contrastRatio("#F4F0EC", "#6B55D0") >= 4.5);
+  assert.ok(contrastRatio("#F4F0EC", "#5D45C8") >= 4.5);
+});
+
+test("website and legal pages use the warm porcelain canvas and accessible purple controls", () => {
+  assert.match(css, /--night:#F4F0EC/);
+  assert.match(css, /--mint:#5d45c8/);
+  assert.match(css, /linear-gradient\(135deg,#6B55D0,#5d45c8\)/);
+  assert.match(legal, /--night:#F4F0EC/);
+  assert.match(legal, /linear-gradient\(135deg,#6B55D0,#5D45C8\)/);
+  assert.match(html, /name="theme-color" content="#F4F0EC"/);
 });
