@@ -1,7 +1,7 @@
-/* Study Space legal pages and 404: same night-navy glass system as the homepage. */
+/* Study Space legal pages and 404: shared porcelain/platinum Study Space design system. */
 @font-face{font-family:'DM Sans';font-style:normal;font-weight:100 1000;font-display:swap;src:url('./assets/fonts/dm-sans-latin-wght-normal.woff2') format('woff2-variations'),url('./assets/fonts/dm-sans-latin-wght-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'DM Sans';font-style:normal;font-weight:100 1000;font-display:swap;src:url('./assets/fonts/dm-sans-latin-ext-wght-normal.woff2') format('woff2-variations'),url('./assets/fonts/dm-sans-latin-ext-wght-normal.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-:root{--night:#060a1b;--ink:#eef0ff;--muted:#a9afd2;--faint:#8d94bb;--violet:#927df5;--violet-soft:#c4b8ff;--mint:#5ee2bb;--stroke:rgba(255,255,255,.12);--stroke-strong:rgba(255,255,255,.2)}
+:root{--night:#F4F0EC;--ink:#0A1931;--muted:#a9afd2;--faint:#8d94bb;--violet:#5D45C8;--violet-soft:#5D45C8;--mint:#5D45C8;--stroke:rgba(255,255,255,.12);--stroke-strong:rgba(255,255,255,.2)}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;min-height:100vh;color:var(--ink);font-family:'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:1rem;line-height:1.7;overflow-x:clip;-webkit-font-smoothing:antialiased;
@@ -69,3 +69,25 @@ a:hover{color:#fff}
 @media (prefers-reduced-transparency:reduce){.legal-wrap,.nf-card,.legal-header{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(17,25,64,.96)}}
 
 .brand-copy em{display:block;margin-top:5px;color:var(--faint);font-size:8px;font-style:normal;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+
+
+/* Approved Study Space palette: warm porcelain, platinum, navy and accessible purple. */
+:root{--night:#F4F0EC;--ink:#0A1931;--muted:rgba(10,25,49,.76);--faint:rgba(10,25,49,.58);--violet:#5D45C8;--violet-soft:#5D45C8;--mint:#5D45C8;--stroke:rgba(10,25,49,.14);--stroke-strong:rgba(10,25,49,.24)}
+body{color:var(--ink);background:radial-gradient(90% 55% at 20% -5%,rgba(146,125,245,.12),transparent 70%),radial-gradient(70% 45% at 100% 30%,rgba(10,25,49,.045),transparent 70%),#F4F0EC}
+a,.legal-footer a{color:#5D45C8}a:hover,.legal-footer a:hover{color:#0A1931}
+:focus-visible{outline:3px solid #5D45C8;outline-offset:3px}
+.skip-link{background:#0A1931;color:#F4F0EC}
+.legal-header{background:rgba(217,217,217,.88);border-color:var(--stroke)}
+.legal-header>a:last-child{background:rgba(217,217,217,.68);color:#0A1931}
+.legal-header>a:last-child:hover{background:rgba(217,217,217,.96);color:#0A1931}
+.legal-wrap{background:linear-gradient(150deg,rgba(217,217,217,.94),rgba(244,240,236,.88));box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 30px 80px rgba(10,25,49,.12)}
+.eyebrow,.brand-copy b span,.notice b{color:#5D45C8}
+.notice{background:rgba(93,69,200,.06);border-color:rgba(93,69,200,.22)}
+.legal-contact{background:rgba(217,217,217,.68);border-color:var(--stroke)}
+.nf-card{background:linear-gradient(150deg,rgba(217,217,217,.96),rgba(244,240,236,.9));box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 30px 90px rgba(10,25,49,.14)}
+.nf-code{background:linear-gradient(135deg,#927DF5,#5D45C8);-webkit-background-clip:text;background-clip:text}
+.button-primary{color:#F4F0EC;background:linear-gradient(135deg,#6B55D0,#5D45C8);box-shadow:inset 0 1px 0 rgba(244,240,236,.25),0 12px 30px rgba(82,56,201,.18)}
+.button-primary:hover{color:#F4F0EC}
+.button-ghost{color:#0A1931;background:rgba(217,217,217,.68);border-color:var(--stroke-strong)}
+.button-ghost:hover{color:#0A1931;background:rgba(217,217,217,.96)}
+@media(prefers-reduced-transparency:reduce){.legal-wrap,.nf-card,.legal-header{background:#F4F0EC}}
