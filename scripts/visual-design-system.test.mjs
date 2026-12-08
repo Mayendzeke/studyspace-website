@@ -57,9 +57,9 @@ function contrastRatio(foreground, background) {
 
 test("public and legal light surfaces meet WCAG AA contrast", () => {
   assert.match(css, /--night:#F4F0EC/);
-  assert.match(css, /linear-gradient\\(135deg,#6B55D0,#5D45C8\\)/);
+  assert.match(css, /linear-gradient\(135deg,#6B55D0,#5D45C8\)/);
   assert.match(legal, /--night:#F4F0EC/);
-  assert.match(legal, /linear-gradient\\(135deg,#6B55D0,#5D45C8\\)/);
+  assert.match(legal, /linear-gradient\(135deg,#6B55D0,#5D45C8\)/);
   assert.match(html, /name="theme-color" content="#F4F0EC"/);
   assert.ok(contrastRatio("#0A1931", "#F4F0EC") >= 4.5);
   assert.ok(contrastRatio("#5D45C8", "#F4F0EC") >= 4.5);
