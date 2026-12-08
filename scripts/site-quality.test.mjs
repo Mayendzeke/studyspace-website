@@ -126,7 +126,7 @@ test("website moves the splash logo into the persistent header", () => {
   assert.match(css, /\.splash-mark \.studyspace-splash-logo/);
   assert.match(css, /body\.splash-dismissed \.site-header \.brand-mark img/);
   assert.match(script, /startViewTransition/);
-  assert.match(script, /welcomedBefore \\? 180 : 1050/);
+  assert.match(script, /welcomedBefore \? 180 : 1050/);
 });
 
 test("website logo animation respects reduced-motion preferences", () => {
