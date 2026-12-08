@@ -989,3 +989,19 @@ img.media-error{background:rgba(146,125,245,.1);animation:none}
 @media (forced-colors:active){
   .glass,.glass-strong,.pathway,.faq-item,.tab,.button{border:1px solid CanvasText}
 }
+
+
+/* Preserve branded pointer depth with GPU-friendly transforms. */
+.cursor-glow{
+  display:block;
+  left:0;top:0;width:320px;height:320px;margin:0;
+  transform:translate3d(-50%,-50%,0);
+  background:radial-gradient(circle,rgba(146,125,245,.16),rgba(93,69,200,.05) 45%,transparent 68%);
+  will-change:transform,opacity;
+}
+.device{
+  transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));
+  transform-style:preserve-3d;
+}
+@media (hover:none),(pointer:coarse){.cursor-glow{display:none}}
+@media (max-width:980px){.device{transform:none}}
