@@ -3,7 +3,6 @@
   "use strict";
   const doc = document;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const finePointer = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
   let updateNav = () => {}; // replaced once the navigation is wired up below
 
   /* ---------- Welcome splash: pencil-drawn logo flies into the header ---------- */
@@ -18,8 +17,35 @@
     if (!splash || reducedMotion || typeof doc.startViewTransition !== "function") { finishSplash(); return; }
     try { doc.startViewTransition(finishSplash); } catch { finishSplash(); }
   }, delay);
-  hideSplash(reducedMotion ? 80 : (welcomedBefore ? 900 : 3200));
+  hideSplash(reducedMotion ? 50 : (welcomedBefore ? 180 : 1050));
   try { sessionStorage.setItem("studyspace-welcomed", "1"); } catch { /* storage blocked */ }
+
+  /* ---------- Lightweight image skeletons for large product screenshots ---------- */
+  const setupImageSkeletons = () => {
+    doc.querySelectorAll("img").forEach(img => {
+      const declaredWidth = Number(img.getAttribute("width")) || img.width || 0;
+      if (declaredWidth < 280 || img.closest(".brand-mark") || img.matches("[src$='.svg']")) return;
+
+      const markReady = () => {
+        img.classList.remove("media-pending", "media-error");
+        img.classList.add("media-ready");
+      };
+      const markFailed = () => {
+        img.classList.remove("media-pending", "media-ready");
+        img.classList.add("media-error");
+      };
+
+      if (img.naturalWidth > 0) {
+        markReady();
+        return;
+      }
+      img.classList.add("media-pending");
+      img.addEventListener("load", markReady, { once: true });
+      img.addEventListener("error", markFailed, { once: true });
+      if (img.complete && img.loading !== "lazy" && img.currentSrc) markFailed();
+    });
+  };
+  setupImageSkeletons();
 
   /* ---------- Mobile navigation drawer ---------- */
   const header = doc.querySelector(".site-header");
@@ -147,48 +173,8 @@
       });
   }
 
-  /* ---------- Pointer depth: hero tilt and glass spotlight (fine pointers only) ---------- */
-  if (finePointer && !reducedMotion) {
-    const stage = doc.getElementById("heroStage");
-    if (stage && window.matchMedia("(min-width: 981px)").matches) {
-      stage.addEventListener("pointermove", event => {
-        const rect = stage.getBoundingClientRect();
-        const x = (event.clientX - rect.left) / rect.width - .5;
-        const y = (event.clientY - rect.top) / rect.height - .5;
-        stage.style.setProperty("--ry", (-9 + x * 7).toFixed(2) + "deg");
-        stage.style.setProperty("--rx", (4 - y * 6).toFixed(2) + "deg");
-      }, { passive: true });
-      stage.addEventListener("pointerleave", () => { stage.style.removeProperty("--ry"); stage.style.removeProperty("--rx"); });
-    }
-    doc.querySelectorAll(".glass,.glass-strong").forEach(el => el.addEventListener("pointermove", event => {
-      const rect = el.getBoundingClientRect();
-      el.style.setProperty("--mx", (event.clientX - rect.left) + "px");
-      el.style.setProperty("--my", (event.clientY - rect.top) + "px");
-    }, { passive: true }));
-  }
-
-  /* ---------- Cursor glow and 3D card tilt (fine pointers only) ---------- */
-  if (finePointer && !reducedMotion) {
-    const glow = doc.getElementById("cursorGlow");
-    if (glow) {
-      doc.addEventListener("pointermove", event => {
-        glow.style.left = event.clientX + "px";
-        glow.style.top = event.clientY + "px";
-        glow.style.opacity = ".9";
-      }, { passive: true });
-      doc.documentElement.addEventListener("pointerleave", () => { glow.style.opacity = "0"; });
-    }
-    doc.querySelectorAll(".service-card,.price-card,.testimonial,.contact-link,.pathway").forEach(card => {
-      card.addEventListener("pointermove", event => {
-        if (event.pointerType === "touch") return;
-        const bounds = card.getBoundingClientRect();
-        const x = (event.clientX - bounds.left) / bounds.width - .5;
-        const y = (event.clientY - bounds.top) / bounds.height - .5;
-        card.style.transform = "perspective(950px) rotateX(" + (y * -4).toFixed(2) + "deg) rotateY(" + (x * 4).toFixed(2) + "deg) translateY(-3px)";
-      }, { passive: true });
-      card.addEventListener("pointerleave", () => { card.style.transform = ""; });
-    });
-  }
+  /* Pointer tracking and per-card 3D tilt are intentionally omitted.
+     CSS hover/focus states provide feedback without continuous pointer work. */
 
   /* ---------- Contact form: prepares an email or WhatsApp message, stores nothing ---------- */
   const form = doc.getElementById("contactForm");
