@@ -209,4 +209,5 @@ test("pointer depth is retained but updated through animation frames", () => {
   assert.match(script, /requestAnimationFrame/);
   assert.match(script, /perspective\(950px\)/);
   assert.match(css, /\.cursor-glow/);
+  assert.doesNotMatch(css, /\.cursor-glow\\{display:none!important\\}/);
 });
