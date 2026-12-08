@@ -3,6 +3,7 @@
   "use strict";
   const doc = document;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
   let updateNav = () => {}; // replaced once the navigation is wired up below
 
   /* ---------- Welcome splash: pencil-drawn logo flies into the header ---------- */
@@ -175,6 +176,92 @@
 
   /* Pointer tracking and per-card 3D tilt are intentionally omitted.
      CSS hover/focus states provide feedback without continuous pointer work. */
+
+  /* ---------- Efficient pointer depth: one animation-frame update per visual layer ---------- */
+  if (finePointer && !reducedMotion) {
+    const stage = doc.getElementById("heroStage");
+    if (stage && window.matchMedia("(min-width: 981px)").matches) {
+      let stageFrame = 0;
+      let stagePoint = null;
+      stage.addEventListener("pointermove", event => {
+        stagePoint = { x: event.clientX, y: event.clientY };
+        if (stageFrame) return;
+        stageFrame = requestAnimationFrame(() => {
+          stageFrame = 0;
+          if (!stagePoint) return;
+          const rect = stage.getBoundingClientRect();
+          const x = (stagePoint.x - rect.left) / rect.width - .5;
+          const y = (stagePoint.y - rect.top) / rect.height - .5;
+          stage.style.setProperty("--ry", (-7 + x * 5).toFixed(2) + "deg");
+          stage.style.setProperty("--rx", (3 - y * 4).toFixed(2) + "deg");
+        });
+      }, { passive: true });
+      stage.addEventListener("pointerleave", () => {
+        stagePoint = null;
+        stage.style.removeProperty("--ry");
+        stage.style.removeProperty("--rx");
+      });
+    }
+
+    doc.querySelectorAll(".glass,.glass-strong").forEach(el => {
+      let frame = 0;
+      let point = null;
+      el.addEventListener("pointermove", event => {
+        point = { x: event.clientX, y: event.clientY };
+        if (frame) return;
+        frame = requestAnimationFrame(() => {
+          frame = 0;
+          if (!point) return;
+          const rect = el.getBoundingClientRect();
+          el.style.setProperty("--mx", (point.x - rect.left) + "px");
+          el.style.setProperty("--my", (point.y - rect.top) + "px");
+        });
+      }, { passive: true });
+    });
+
+    const glow = doc.getElementById("cursorGlow");
+    if (glow) {
+      let glowFrame = 0;
+      let pointer = null;
+      doc.addEventListener("pointermove", event => {
+        if (event.pointerType === "touch") return;
+        pointer = { x: event.clientX, y: event.clientY };
+        if (glowFrame) return;
+        glowFrame = requestAnimationFrame(() => {
+          glowFrame = 0;
+          if (!pointer) return;
+          glow.style.transform = "translate3d(" + pointer.x + "px," + pointer.y + "px,0) translate3d(-50%,-50%,0)";
+          glow.style.opacity = ".9";
+        });
+      }, { passive: true });
+      doc.documentElement.addEventListener("pointerleave", () => {
+        pointer = null;
+        glow.style.opacity = "0";
+      });
+    }
+
+    doc.querySelectorAll(".service-card,.price-card,.testimonial,.contact-link,.pathway").forEach(card => {
+      let frame = 0;
+      let point = null;
+      card.addEventListener("pointermove", event => {
+        if (event.pointerType === "touch") return;
+        point = { x: event.clientX, y: event.clientY };
+        if (frame) return;
+        frame = requestAnimationFrame(() => {
+          frame = 0;
+          if (!point) return;
+          const bounds = card.getBoundingClientRect();
+          const x = (point.x - bounds.left) / bounds.width - .5;
+          const y = (point.y - bounds.top) / bounds.height - .5;
+          card.style.transform = "perspective(950px) rotateX(" + (y * -3.5).toFixed(2) + "deg) rotateY(" + (x * 3.5).toFixed(2) + "deg) translateY(-2px)";
+        });
+      }, { passive: true });
+      card.addEventListener("pointerleave", () => {
+        point = null;
+        card.style.transform = "";
+      });
+    });
+  }
 
   /* ---------- Contact form: prepares an email or WhatsApp message, stores nothing ---------- */
   const form = doc.getElementById("contactForm");
