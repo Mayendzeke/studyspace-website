@@ -708,7 +708,7 @@ a:hover{color:#0A1931}
 }
 .aurora i{display:none}
 .scroll-progress{background:linear-gradient(90deg,#927DF5,#5D45C8)}
-.cursor-glow{display:none!important}
+/* Cursor glow remains enabled for fine pointers; coarse pointers are disabled below. */
 
 /* Lighter glass keeps the depth without paying for large, repeated blur passes. */
 .glass,.glass-strong{
