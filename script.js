@@ -174,8 +174,7 @@
       });
   }
 
-  /* Pointer tracking and per-card 3D tilt are intentionally omitted.
-     CSS hover/focus states provide feedback without continuous pointer work. */
+  /* Pointer tracking and card depth are throttled to one update per animation frame. */
 
   /* ---------- Efficient pointer depth: one animation-frame update per visual layer ---------- */
   if (finePointer && !reducedMotion) {
