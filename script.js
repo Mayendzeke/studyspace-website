@@ -18,8 +18,35 @@
     if (!splash || reducedMotion || typeof doc.startViewTransition !== "function") { finishSplash(); return; }
     try { doc.startViewTransition(finishSplash); } catch { finishSplash(); }
   }, delay);
-  hideSplash(reducedMotion ? 80 : (welcomedBefore ? 900 : 3200));
+  hideSplash(reducedMotion ? 50 : (welcomedBefore ? 180 : 1050));
   try { sessionStorage.setItem("studyspace-welcomed", "1"); } catch { /* storage blocked */ }
+
+  /* ---------- Lightweight image skeletons for large product screenshots ---------- */
+  const setupImageSkeletons = () => {
+    doc.querySelectorAll("img").forEach(img => {
+      const declaredWidth = Number(img.getAttribute("width")) || img.width || 0;
+      if (declaredWidth < 280 || img.closest(".brand-mark") || img.matches("[src$='.svg']")) return;
+
+      const markReady = () => {
+        img.classList.remove("media-pending", "media-error");
+        img.classList.add("media-ready");
+      };
+      const markFailed = () => {
+        img.classList.remove("media-pending", "media-ready");
+        img.classList.add("media-error");
+      };
+
+      if (img.naturalWidth > 0) {
+        markReady();
+        return;
+      }
+      img.classList.add("media-pending");
+      img.addEventListener("load", markReady, { once: true });
+      img.addEventListener("error", markFailed, { once: true });
+      if (img.complete && img.loading !== "lazy" && img.currentSrc) markFailed();
+    });
+  };
+  setupImageSkeletons();
 
   /* ---------- Mobile navigation drawer ---------- */
   const header = doc.querySelector(".site-header");
@@ -147,46 +174,91 @@
       });
   }
 
-  /* ---------- Pointer depth: hero tilt and glass spotlight (fine pointers only) ---------- */
+  /* Pointer tracking and card depth are throttled to one update per animation frame. */
+
+  /* ---------- Efficient pointer depth: one animation-frame update per visual layer ---------- */
   if (finePointer && !reducedMotion) {
     const stage = doc.getElementById("heroStage");
     if (stage && window.matchMedia("(min-width: 981px)").matches) {
+      let stageFrame = 0;
+      let stagePoint = null;
       stage.addEventListener("pointermove", event => {
-        const rect = stage.getBoundingClientRect();
-        const x = (event.clientX - rect.left) / rect.width - .5;
-        const y = (event.clientY - rect.top) / rect.height - .5;
-        stage.style.setProperty("--ry", (-9 + x * 7).toFixed(2) + "deg");
-        stage.style.setProperty("--rx", (4 - y * 6).toFixed(2) + "deg");
+        stagePoint = { x: event.clientX, y: event.clientY };
+        if (stageFrame) return;
+        stageFrame = requestAnimationFrame(() => {
+          stageFrame = 0;
+          if (!stagePoint) return;
+          const rect = stage.getBoundingClientRect();
+          const x = (stagePoint.x - rect.left) / rect.width - .5;
+          const y = (stagePoint.y - rect.top) / rect.height - .5;
+          stage.style.setProperty("--ry", (-7 + x * 5).toFixed(2) + "deg");
+          stage.style.setProperty("--rx", (3 - y * 4).toFixed(2) + "deg");
+        });
       }, { passive: true });
-      stage.addEventListener("pointerleave", () => { stage.style.removeProperty("--ry"); stage.style.removeProperty("--rx"); });
+      stage.addEventListener("pointerleave", () => {
+        stagePoint = null;
+        stage.style.removeProperty("--ry");
+        stage.style.removeProperty("--rx");
+      });
     }
-    doc.querySelectorAll(".glass,.glass-strong").forEach(el => el.addEventListener("pointermove", event => {
-      const rect = el.getBoundingClientRect();
-      el.style.setProperty("--mx", (event.clientX - rect.left) + "px");
-      el.style.setProperty("--my", (event.clientY - rect.top) + "px");
-    }, { passive: true }));
-  }
 
-  /* ---------- Cursor glow and 3D card tilt (fine pointers only) ---------- */
-  if (finePointer && !reducedMotion) {
+    doc.querySelectorAll(".glass,.glass-strong").forEach(el => {
+      let frame = 0;
+      let point = null;
+      el.addEventListener("pointermove", event => {
+        point = { x: event.clientX, y: event.clientY };
+        if (frame) return;
+        frame = requestAnimationFrame(() => {
+          frame = 0;
+          if (!point) return;
+          const rect = el.getBoundingClientRect();
+          el.style.setProperty("--mx", (point.x - rect.left) + "px");
+          el.style.setProperty("--my", (point.y - rect.top) + "px");
+        });
+      }, { passive: true });
+    });
+
     const glow = doc.getElementById("cursorGlow");
     if (glow) {
+      let glowFrame = 0;
+      let pointer = null;
       doc.addEventListener("pointermove", event => {
-        glow.style.left = event.clientX + "px";
-        glow.style.top = event.clientY + "px";
-        glow.style.opacity = ".9";
+        if (event.pointerType === "touch") return;
+        pointer = { x: event.clientX, y: event.clientY };
+        if (glowFrame) return;
+        glowFrame = requestAnimationFrame(() => {
+          glowFrame = 0;
+          if (!pointer) return;
+          glow.style.transform = "translate3d(" + pointer.x + "px," + pointer.y + "px,0) translate3d(-50%,-50%,0)";
+          glow.style.opacity = ".9";
+        });
       }, { passive: true });
-      doc.documentElement.addEventListener("pointerleave", () => { glow.style.opacity = "0"; });
+      doc.documentElement.addEventListener("pointerleave", () => {
+        pointer = null;
+        glow.style.opacity = "0";
+      });
     }
+
     doc.querySelectorAll(".service-card,.price-card,.testimonial,.contact-link,.pathway").forEach(card => {
+      let frame = 0;
+      let point = null;
       card.addEventListener("pointermove", event => {
         if (event.pointerType === "touch") return;
-        const bounds = card.getBoundingClientRect();
-        const x = (event.clientX - bounds.left) / bounds.width - .5;
-        const y = (event.clientY - bounds.top) / bounds.height - .5;
-        card.style.transform = "perspective(950px) rotateX(" + (y * -4).toFixed(2) + "deg) rotateY(" + (x * 4).toFixed(2) + "deg) translateY(-3px)";
+        point = { x: event.clientX, y: event.clientY };
+        if (frame) return;
+        frame = requestAnimationFrame(() => {
+          frame = 0;
+          if (!point) return;
+          const bounds = card.getBoundingClientRect();
+          const x = (point.x - bounds.left) / bounds.width - .5;
+          const y = (point.y - bounds.top) / bounds.height - .5;
+          card.style.transform = "perspective(950px) rotateX(" + (y * -3.5).toFixed(2) + "deg) rotateY(" + (x * 3.5).toFixed(2) + "deg) translateY(-2px)";
+        });
       }, { passive: true });
-      card.addEventListener("pointerleave", () => { card.style.transform = ""; });
+      card.addEventListener("pointerleave", () => {
+        point = null;
+        card.style.transform = "";
+      });
     });
   }
 

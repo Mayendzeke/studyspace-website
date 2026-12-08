@@ -126,7 +126,7 @@ test("website moves the splash logo into the persistent header", () => {
   assert.match(css, /\.splash-mark \.studyspace-splash-logo/);
   assert.match(css, /body\.splash-dismissed \.site-header \.brand-mark img/);
   assert.match(script, /startViewTransition/);
-  assert.match(script, /3200/);
+  assert.match(script, /welcomedBefore \? 180 : 1050/);
 });
 
 test("website logo animation respects reduced-motion preferences", () => {
@@ -186,4 +186,27 @@ test("public-facing pages use the Λ Consortium brand attribution and avoid beta
     assert.match(page, /Powered by Λ Consortium/);
   }
   assert.match(privacy + terms, /Study Space, a Λ Consortium company/);
+});
+
+
+test("the public website uses the approved warm canvas and logo-derived palette", () => {
+  assert.match(css, /--night:#F4F0EC/);
+  assert.match(css, /--violet:#927DF5/);
+  assert.match(css, /--violet-deep:#5D45C8/);
+  assert.match(css, /--platinum:#D9D9D9/);
+  assert.match(css, /--navy:#0A1931/);
+  assert.ok(html.includes('name="theme-color" content="#F4F0EC"'));
+});
+
+test("large product screenshots have a lightweight loading skeleton", () => {
+  assert.match(script, /setupImageSkeletons\(\)/);
+  assert.match(script, /media-pending/);
+  assert.match(css, /studyspace-media-shimmer/);
+  assert.match(css, /prefers-reduced-motion:reduce/);
+});
+
+test("pointer depth is retained but updated through animation frames", () => {
+  assert.match(script, /requestAnimationFrame/);
+  assert.match(script, /perspective\(950px\)/);
+  assert.match(css, /\.cursor-glow/);
 });
