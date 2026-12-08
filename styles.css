@@ -640,3 +640,7 @@ a.contact-link:hover{border-color:rgba(93,69,200,.4);color:#0A1931}
 @media (forced-colors:active){
   .glass,.glass-strong,.pathway,.faq-item,.tab,.button{border:1px solid CanvasText}
 }
+
+
+/* Final palette audit: remove the last legacy teal halo from the brand status dot. */
+.dot{box-shadow:0 0 0 4px rgba(93,69,200,.14)}
