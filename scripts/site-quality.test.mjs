@@ -5,8 +5,6 @@ import { readFileSync, existsSync } from "node:fs";
 const html = readFileSync("index.html", "utf8");
 const css = readFileSync("styles.css", "utf8");
 const script = readFileSync("script.js", "utf8");
-const terms = readFileSync("terms.html", "utf8");
-const privacy = readFileSync("privacy.html", "utf8");
 const robots = readFileSync("robots.txt", "utf8");
 const sitemap = readFileSync("sitemap.xml", "utf8");
 const site = "https://mayendzeke.github.io/studyspace-website/";
@@ -90,8 +88,13 @@ test("SEO metadata, Search Console verification, sitemap and robots are intact",
   for (const name of ["twitter:card", "twitter:title", "twitter:description", "twitter:image"]) assert.ok(html.includes(`name="${name}"`), name);
   assert.ok(html.includes(`${site}assets/og-study-space.png`));
   assert.match(robots, /Sitemap: https:\/\/mayendzeke\.github\.io\/studyspace-website\/sitemap\.xml/);
-  for (const page of ["", "privacy.html", "terms.html"]) assert.ok(sitemap.includes(`<loc>${site}${page}</loc>`), `Sitemap missing ${page}`);
-  assert.match(privacy + terms, /rel="canonical"/);
+  assert.ok(sitemap.includes(`<loc>${site}</loc>`));
+  assert.doesNotMatch(sitemap, /privacy\.html|terms\.html/);
+  assert.equal(existsSync("privacy.html"), false, "unapproved privacy page must not be deployed");
+  assert.equal(existsSync("terms.html"), false, "unapproved terms page must not be deployed");
+  assert.match(html, /id="privacyChoices"/);
+  assert.match(html, /No optional analytics or advertising tags are currently active/);
+  assert.doesNotMatch(html, /privacy\.html|terms\.html/);
 });
 
 test("structured data parses and the FAQ schema matches the visible FAQ", () => {
@@ -137,7 +140,7 @@ test("website logo animation respects reduced-motion preferences", () => {
 test("one logo is used everywhere: header, footer, favicon, splash and legal pages", () => {
   assert.equal((html.match(/src="\.\/favicon\.svg"/g) ?? []).length, 2, "header and footer use favicon.svg");
   assert.ok(html.includes('rel="icon" type="image/svg+xml" href="./favicon.svg"'));
-  for (const page of [terms, privacy, readFileSync("404.html", "utf8")]) assert.match(page, /favicon\.svg/);
+  for (const page of [readFileSync("404.html", "utf8")]) assert.match(page, /favicon\.svg/);
 });
 
 test("homepage explains the separate central assessment engine and the complete student service set", () => {
@@ -182,10 +185,7 @@ test("public-facing pages use the Λ Consortium brand attribution and avoid beta
   assert.doesNotMatch(html, /beta/i);
   assert.match(html, /Powered by Λ Consortium/);
   assert.match(html, /Study Space, a Λ Consortium company/);
-  for (const page of [privacy, terms, readFileSync("404.html", "utf8")]) {
-    assert.match(page, /Powered by Λ Consortium/);
-  }
-  assert.match(privacy + terms, /Study Space, a Λ Consortium company/);
+  assert.match(readFileSync("404.html", "utf8"), /Powered by Λ Consortium/);
 });
 
 
