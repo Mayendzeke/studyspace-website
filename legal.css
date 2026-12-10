@@ -144,3 +144,25 @@ a:hover{color:#0A1931}
 @media(prefers-reduced-transparency:reduce){
   .legal-wrap,.nf-card,.legal-header{-webkit-backdrop-filter:none;backdrop-filter:none;background:#D9D9D9}
 }
+
+
+/* Approved Study Space palette: warm porcelain, platinum, navy and accessible purple. */
+:root{--night:#F4F0EC;--ink:#0A1931;--muted:rgba(10,25,49,.76);--faint:rgba(10,25,49,.58);--violet:#5D45C8;--violet-soft:#5D45C8;--mint:#5D45C8;--stroke:rgba(10,25,49,.14);--stroke-strong:rgba(10,25,49,.24)}
+body{color:var(--ink);background:radial-gradient(90% 55% at 20% -5%,rgba(146,125,245,.12),transparent 70%),radial-gradient(70% 45% at 100% 30%,rgba(10,25,49,.045),transparent 70%),#F4F0EC}
+a,.legal-footer a{color:#5D45C8}a:hover,.legal-footer a:hover{color:#0A1931}
+:focus-visible{outline:3px solid #5D45C8;outline-offset:3px}
+.skip-link{background:#0A1931;color:#F4F0EC}
+.legal-header{background:rgba(217,217,217,.88);border-color:var(--stroke)}
+.legal-header>a:last-child{background:rgba(217,217,217,.68);color:#0A1931}
+.legal-header>a:last-child:hover{background:rgba(217,217,217,.96);color:#0A1931}
+.legal-wrap{background:linear-gradient(150deg,rgba(217,217,217,.94),rgba(244,240,236,.88));box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 30px 80px rgba(10,25,49,.12)}
+.eyebrow,.brand-copy b span,.notice b{color:#5D45C8}
+.notice{background:rgba(93,69,200,.06);border-color:rgba(93,69,200,.22)}
+.legal-contact{background:rgba(217,217,217,.68);border-color:var(--stroke)}
+.nf-card{background:linear-gradient(150deg,rgba(217,217,217,.96),rgba(244,240,236,.9));box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 30px 90px rgba(10,25,49,.14)}
+.nf-code{background:linear-gradient(135deg,#927DF5,#5D45C8);-webkit-background-clip:text;background-clip:text}
+.button-primary{color:#F4F0EC;background:linear-gradient(135deg,#6B55D0,#5D45C8);box-shadow:inset 0 1px 0 rgba(244,240,236,.25),0 12px 30px rgba(82,56,201,.18)}
+.button-primary:hover{color:#F4F0EC}
+.button-ghost{color:#0A1931;background:rgba(217,217,217,.68);border-color:var(--stroke-strong)}
+.button-ghost:hover{color:#0A1931;background:rgba(217,217,217,.96)}
+@media(prefers-reduced-transparency:reduce){.legal-wrap,.nf-card,.legal-header{background:#F4F0EC}}
