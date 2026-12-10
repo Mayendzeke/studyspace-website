@@ -137,7 +137,7 @@ test("website logo animation respects reduced-motion preferences", () => {
   assert.match(css, /prefers-reduced-motion:reduce/);
 });
 
-test("one logo is used everywhere: header, footer, favicon, splash and legal pages", () => {
+test("one logo is used everywhere: header, footer, favicon, splash and error page", () => {
   assert.equal((html.match(/src="\.\/favicon\.svg"/g) ?? []).length, 2, "header and footer use favicon.svg");
   assert.ok(html.includes('rel="icon" type="image/svg+xml" href="./favicon.svg"'));
   for (const page of [readFileSync("404.html", "utf8")]) assert.match(page, /favicon\.svg/);
