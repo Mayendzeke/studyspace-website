@@ -1012,3 +1012,18 @@ img.media-error{background:rgba(146,125,245,.1);animation:none}
 .button-primary{color:#F4F0EC;background:linear-gradient(135deg,#6B55D0,#5D45C8);box-shadow:inset 0 1px 0 rgba(244,240,236,.25),0 12px 30px rgba(82,56,201,.18)}
 .button-primary:hover{color:#F4F0EC}
 .tab[aria-selected="true"]{color:#F4F0EC;background:linear-gradient(135deg,#6B55D0,#5D45C8);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 8px 22px rgba(93,69,200,.18)}
+
+
+/* Privacy choices dialog: informational only; no unapproved legal text or optional tags. */
+.privacy-choices-dialog{width:min(92vw,560px);max-height:88vh;padding:0;border:1px solid rgba(10,25,49,.18);border-radius:22px;background:#F4F0EC;color:#0A1931;box-shadow:0 28px 90px rgba(2,4,20,.42)}
+.privacy-choices-dialog::backdrop{background:rgba(6,10,27,.72);backdrop-filter:blur(5px)}
+.privacy-choices-card{position:relative;display:grid;gap:14px;padding:clamp(22px,5vw,34px)}
+.privacy-choices-card h2{font-size:clamp(1.5rem,4vw,2rem);line-height:1.15}
+.privacy-choices-card>p:not(.eyebrow){color:#34445D;font-size:.95rem;line-height:1.65}
+.privacy-choices-card label{display:flex;align-items:flex-start;gap:12px;padding:13px;border:1px solid rgba(10,25,49,.15);border-radius:13px;background:#fff}
+.privacy-choices-card label input{margin-top:4px;accent-color:#5D45C8}
+.privacy-choices-card label span{display:grid;gap:3px}
+.privacy-choices-card label small{color:#34445D;line-height:1.45}
+.privacy-choices-close{position:absolute;top:14px;right:14px;width:38px;height:38px;border:1px solid rgba(10,25,49,.15);border-radius:11px;background:#fff;color:#0A1931;font-size:24px}
+.privacy-choices-actions{display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap;margin-top:4px}
+@media(max-width:520px){.privacy-choices-actions{display:grid;grid-template-columns:1fr}.privacy-choices-actions .button{width:100%;justify-content:center}}

@@ -32,11 +32,11 @@ jobs:
         run: |
           rm -rf dist
           mkdir -p dist
-          cp index.html 404.html privacy.html terms.html legal.css styles.css script.js favicon-192.png favicon.svg google44c56855cf57a2ae.html robots.txt sitemap.xml .nojekyll dist/
+          cp index.html 404.html styles.css script.js favicon-192.png favicon.svg google44c56855cf57a2ae.html robots.txt sitemap.xml .nojekyll dist/
           cp -R assets dist/assets
           test -s dist/index.html
-          test -s dist/terms.html
-          test -s dist/privacy.html
+          test ! -e dist/terms.html
+          test ! -e dist/privacy.html
           test -s dist/assets/app-qr.svg
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v6

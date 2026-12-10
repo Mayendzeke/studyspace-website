@@ -191,7 +191,7 @@
           "name": "How does Study Space handle children’s information?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "We collect account and learning information needed to provide the service. Under-18 accounts require guardian verification. Read our Privacy Policy for information about data use, AI services, rights and deletion requests."
+            "text": "For questions about personal information or to submit a privacy request, contact Study Space using the contact details on this page. The full privacy notice is being prepared for publication after the outstanding service and legal details have been verified."
           }
         },
         {
@@ -706,7 +706,7 @@
         <details class="faq-item"><summary><span>Which curricula and subjects are supported?</span><svg class="i faq-plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="faq-answer"><p>Study Space supports learners across Primary (Grades 0–7), Secondary High (Forms 1–3), High School (Forms 4–5), Matric / Sixth Form (Form 6) and Tertiary study. Tertiary pathways include certificates, diplomas, bachelor’s, honours, master’s and doctoral study. Curriculum and subject options vary by level, and a profile option does not guarantee that every syllabus resource is available. Contact us to confirm support for a particular school, qualification or subject.</p></div></details>
         <details class="faq-item"><summary><span>Does MIΛ do students’ schoolwork for them?</span><svg class="i faq-plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="faq-answer"><p>MIΛ is intended as a learning companion. It can help explain ideas and support study, but students should use it to understand their work and develop their own skills.</p></div></details>
         <details class="faq-item"><summary><span>Does Study Space send weekly progress reports to parents?</span><svg class="i faq-plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="faq-answer"><p>Parents can contact our team for help understanding the platform and learner support options. Automated weekly WhatsApp progress reports are not currently advertised as a standard feature.</p></div></details>
-        <details class="faq-item"><summary><span>How does Study Space handle children’s information?</span><svg class="i faq-plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="faq-answer"><p>We collect account and learning information needed to provide the service. Under-18 accounts require guardian verification. Read our <a href="./privacy.html">Privacy Policy</a> for information about data use, AI services, rights and deletion requests.</p></div></details>
+        <details class="faq-item"><summary><span>How does Study Space handle children’s information?</span><svg class="i faq-plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="faq-answer"><p>For questions about personal information or to submit a privacy request, contact Study Space using the contact details on this page. The full privacy notice is being prepared for publication after the outstanding service and legal details have been verified.</p></div></details>
         <details class="faq-item"><summary><span>Can a parent request account deletion?</span><svg class="i faq-plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="faq-answer"><p>Yes. A student or parent/guardian can contact Study Space through WhatsApp or email to request access, correction or deletion. We may need to verify the requester and may retain certain records where the law requires it.</p></div></details>
         <details class="faq-item"><summary><span>Can a school request a demonstration?</span><svg class="i faq-plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="faq-answer"><p>Yes. Teachers and school representatives can contact Study Space on WhatsApp to request a demo and discuss group enrolment or school pricing.</p></div></details>
         <details class="faq-item"><summary><span>How do I get help or ask a question?</span><svg class="i faq-plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="faq-answer"><p>Contact Study Space on WhatsApp at <a href="https://wa.me/26879940955" target="_blank" rel="noopener">+268 7994 0955</a> or email <a href="mailto:ayandaagustozwane@gmail.com">ayandaagustozwane@gmail.com</a>.</p></div></details>
@@ -759,7 +759,7 @@
       <nav class="footer-nav" aria-label="Footer navigation">
         <a href="#platform">Platform</a><a href="#services">Services</a><a href="#pathways">Pathways</a><a href="#pricing">Pricing</a><a href="#stories">Reviews</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
         <a href="https://mayendzeke.github.io/planner/" target="_blank" rel="noopener">Student app</a><a href="https://mayendzeke.github.io/studyspace-monitor/" target="_blank" rel="noopener">Monitor</a>
-        <a href="./privacy.html">Privacy</a><a href="./terms.html">Terms</a>
+        <a href="#contact">Privacy enquiries</a><a href="#privacyChoices" id="privacySettingsLink">Privacy choices</a>
       </nav>
       <div class="footer-contact">
         <a href="https://wa.me/26879940955" target="_blank" rel="noopener">WhatsApp +268 7994 0955</a>
@@ -775,5 +775,22 @@
 
   <button class="back-top" id="backTop" type="button" aria-label="Back to top"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
   <div id="connectionStatus" role="status" aria-live="polite"></div>
+
+  <dialog class="privacy-choices-dialog" id="privacyChoices" aria-labelledby="privacyChoicesTitle">
+    <form method="dialog" class="privacy-choices-card">
+      <button class="privacy-choices-close" value="close" aria-label="Close privacy choices">×</button>
+      <p class="eyebrow">STUDY SPACE · PRIVACY</p>
+      <h2 id="privacyChoicesTitle">Privacy choices</h2>
+      <p>Essential browser storage supports basic site functions. No optional analytics or advertising tags are currently active on this website. Saving a preference records your choice; it does not activate a third-party provider.</p>
+      <label><input type="checkbox" checked disabled> <span><strong>Essential storage</strong><small>Always on for core website functions.</small></span></label>
+      <label><input type="checkbox" id="websiteAnalyticsChoice"> <span><strong>Optional analytics</strong><small>Preference only. No analytics provider is currently connected.</small></span></label>
+      <label><input type="checkbox" id="websiteMarketingChoice"> <span><strong>Optional marketing storage</strong><small>Preference only. No marketing tags are currently connected.</small></span></label>
+      <div class="privacy-choices-actions">
+        <button type="button" class="button button-ghost" id="privacyReject">Reject optional</button>
+        <button type="button" class="button button-primary" id="privacySave">Save choices</button>
+      </div>
+    </form>
+  </dialog>
+
 </body>
 </html>

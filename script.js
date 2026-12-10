@@ -308,3 +308,41 @@
   window.addEventListener("online", () => showConnection(true));
   if (!navigator.onLine) showConnection(false);
 })();
+
+
+/* Privacy choices are recorded locally; no optional analytics or marketing tags are loaded. */
+(() => {
+  const key = "studyspace-website-privacy-choices-v1";
+  const dialog = document.getElementById("privacyChoices");
+  const open = document.getElementById("privacySettingsLink");
+  const analytics = document.getElementById("websiteAnalyticsChoice");
+  const marketing = document.getElementById("websiteMarketingChoice");
+  const read = () => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(key) || "null");
+      return saved && saved.version === 1 ? saved : null;
+    } catch { return null; }
+  };
+  const write = (allowAnalytics, allowMarketing) => {
+    const choice = { essential: true, analytics: allowAnalytics, marketing: allowMarketing, version: 1, savedAt: new Date().toISOString() };
+    try { localStorage.setItem(key, JSON.stringify(choice)); } catch { /* Site remains usable without saved preferences. */ }
+    window.dispatchEvent(new CustomEvent("studyspace:privacy-choice-updated", { detail: choice }));
+    dialog?.close();
+  };
+  const saved = read();
+  if (saved && analytics && marketing) {
+    analytics.checked = Boolean(saved.analytics);
+    marketing.checked = Boolean(saved.marketing);
+  }
+  open?.addEventListener("click", event => {
+    event.preventDefault();
+    const current = read();
+    if (analytics && marketing) {
+      analytics.checked = Boolean(current?.analytics);
+      marketing.checked = Boolean(current?.marketing);
+    }
+    if (dialog?.showModal) dialog.showModal();
+  });
+  document.getElementById("privacySave")?.addEventListener("click", () => write(Boolean(analytics?.checked), Boolean(marketing?.checked)));
+  document.getElementById("privacyReject")?.addEventListener("click", () => write(false, false));
+})();
