@@ -191,7 +191,7 @@
           "name": "How does Study Space handle children’s information?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "We collect account and learning information needed to provide the service. Under-18 accounts require guardian verification. For privacy questions or requests, contact Study Space using the contact details on this page. A full privacy notice will be published after outstanding service and legal details are verified."
+            "text": "For questions about personal information or to submit a privacy request, contact Study Space using the contact details on this page. The full privacy notice is being prepared for publication after the outstanding service and legal details have been verified."
           }
         },
         {
@@ -775,5 +775,22 @@
 
   <button class="back-top" id="backTop" type="button" aria-label="Back to top"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
   <div id="connectionStatus" role="status" aria-live="polite"></div>
+
+  <dialog class="privacy-choices-dialog" id="privacyChoices" aria-labelledby="privacyChoicesTitle">
+    <form method="dialog" class="privacy-choices-card">
+      <button class="privacy-choices-close" value="close" aria-label="Close privacy choices">×</button>
+      <p class="eyebrow">STUDY SPACE · PRIVACY</p>
+      <h2 id="privacyChoicesTitle">Privacy choices</h2>
+      <p>Essential browser storage supports basic site functions. No optional analytics or advertising tags are currently active on this website. Saving a preference records your choice; it does not activate a third-party provider.</p>
+      <label><input type="checkbox" checked disabled> <span><strong>Essential storage</strong><small>Always on for core website functions.</small></span></label>
+      <label><input type="checkbox" id="websiteAnalyticsChoice"> <span><strong>Optional analytics</strong><small>Preference only. No analytics provider is currently connected.</small></span></label>
+      <label><input type="checkbox" id="websiteMarketingChoice"> <span><strong>Optional marketing storage</strong><small>Preference only. No marketing tags are currently connected.</small></span></label>
+      <div class="privacy-choices-actions">
+        <button type="button" class="button button-ghost" id="privacyReject">Reject optional</button>
+        <button type="button" class="button button-primary" id="privacySave">Save choices</button>
+      </div>
+    </form>
+  </dialog>
+
 </body>
 </html>
