@@ -209,3 +209,15 @@ test("pointer depth is retained but updated through animation frames", () => {
   assert.match(css, /\.cursor-glow/);
   assert.doesNotMatch(css, /\.cursor-glow\s*\{\s*display:none!important/);
 });
+
+
+test("unapproved legal pages remain unpublished while privacy choices remain available", () => {
+  assert.equal(existsSync("privacy.html"), false);
+  assert.equal(existsSync("terms.html"), false);
+  assert.doesNotMatch(html, /privacy\.html|terms\.html|cookies\.html|refunds\.html|business\.html/);
+  assert.match(html, /id="privacyChoices"/);
+  assert.match(html, /id="privacySettingsLink"/);
+  assert.match(html, /No optional analytics or advertising tags are currently active/);
+  assert.match(script, /studyspace:privacy-choice-updated/);
+  assert.match(script, /localStorage\.setItem\(key/);
+});
