@@ -195,7 +195,7 @@ test("the public website uses the approved Platinum canvas and logo-derived pale
   assert.match(css, /--violet-deep:#5D45C8/);
   assert.match(css, /--platinum:#D9D9D9/);
   assert.match(css, /--navy:#0A1931/);
-  assert.ok(html.includes('name="theme-color" content="#D9D9D9"'));
+  assert.ok(html.includes('name="theme-color" content="#F4F0EC"'));
 });
 
 test("large product screenshots have a lightweight loading skeleton", () => {
