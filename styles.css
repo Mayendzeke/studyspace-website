@@ -32,6 +32,12 @@
   --font-body:'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
   --font-display:'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
   --r-sm:12px;--r:22px;--r-lg:30px;
+  /* Shared Study Space interaction timing: same values as Student and Monitor. */
+  --ss-motion-fast:140ms;
+  --ss-motion-base:220ms;
+  --ss-motion-slow:420ms;
+  --ss-motion-ease:cubic-bezier(.2,.75,.25,1);
+  --ss-motion-spring:cubic-bezier(.2,1.35,.4,1);
   --wrap:1180px;
   --header-h:72px;
 }
@@ -126,7 +132,7 @@ body.splash-dismissed .site-header .brand-mark img{view-transition-name:studyspa
 /* ---------- Buttons ---------- */
 .button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:15px;
   border:1px solid transparent;font-weight:700;font-size:1rem;line-height:1;text-decoration:none;cursor:pointer;
-  transition:transform .2s ease,box-shadow .25s ease,background .25s ease,border-color .25s ease}
+  transition:transform var(--ss-motion-fast) var(--ss-motion-ease),box-shadow var(--ss-motion-base) var(--ss-motion-ease),background var(--ss-motion-base) ease,border-color var(--ss-motion-base) ease}
 .button .i{transition:transform .2s ease}
 .button:hover .i{transform:translateX(2px)}
 .button:active{transform:translateY(1px) scale(.99)}
@@ -151,7 +157,7 @@ body.splash-dismissed .site-header .brand-mark img{view-transition-name:studyspa
   transition:background .3s,box-shadow .3s,border-color .3s}
 .site-header.is-scrolled .header-inner{background:rgba(9,14,38,.78);border-color:var(--stroke-strong);box-shadow:var(--glass-edge),0 18px 50px rgba(2,4,20,.55)}
 .desktop-nav{display:flex;align-items:center;gap:4px}
-.desktop-nav a{position:relative;padding:10px 14px;border-radius:12px;color:var(--muted);font-size:.95rem;font-weight:600;text-decoration:none;transition:color .2s,background .2s}
+.desktop-nav a{position:relative;padding:10px 14px;border-radius:12px;color:var(--muted);font-size:.95rem;font-weight:600;text-decoration:none;transition:color var(--ss-motion-fast) ease,background var(--ss-motion-fast) ease}
 .desktop-nav a:hover{color:#fff;background:rgba(255,255,255,.07)}
 .desktop-nav a[aria-current="true"]{color:#fff}
 .desktop-nav a[aria-current="true"]::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--violet),var(--mint))}
@@ -225,7 +231,7 @@ body.nav-open{overflow:hidden}
 
 /* ---------- Tabs and product showcase ---------- */
 .tab-list{display:flex;flex-wrap:wrap;gap:6px;padding:6px;width:max-content;max-width:100%;margin-bottom:28px;border-radius:18px;border:1px solid var(--stroke);background:rgba(255,255,255,.04)}
-.tab{min-height:44px;padding:0 20px;border:0;border-radius:13px;background:transparent;color:var(--muted);font-weight:700;font-size:.97rem;cursor:pointer;transition:color .2s,background .2s,box-shadow .2s}
+.tab{min-height:44px;padding:0 20px;border:0;border-radius:13px;background:transparent;color:var(--muted);font-weight:700;font-size:.97rem;cursor:pointer;transition:color var(--ss-motion-fast) ease,background var(--ss-motion-fast) ease,box-shadow var(--ss-motion-fast) ease}
 .tab:hover{color:#fff;background:rgba(255,255,255,.07)}
 .tab[aria-selected="true"]{color:#fff;background:linear-gradient(135deg,rgba(146,125,245,.55),rgba(93,69,200,.55));box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 8px 20px rgba(82,56,201,.35)}
 .showcase-panel{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(24px,4.5vw,64px);align-items:center;animation:panel-in .45s cubic-bezier(.2,.7,.2,1)}
@@ -357,7 +363,7 @@ body.nav-open{overflow:hidden}
 .faq-item summary{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:20px 4px;cursor:pointer;list-style:none;font-size:1.08rem;font-weight:700;letter-spacing:-.01em}
 .faq-item summary::-webkit-details-marker{display:none}
 .faq-item summary:hover{color:#fff}
-.faq-plus{width:22px;height:22px;color:var(--violet-soft);transition:transform .3s ease}
+.faq-plus{width:22px;height:22px;color:var(--violet-soft);transition:transform var(--ss-motion-base) var(--ss-motion-spring)}
 .faq-item[open] .faq-plus{transform:rotate(135deg)}
 .faq-answer{padding:0 4px 22px;max-width:42rem;color:var(--muted)}
 
