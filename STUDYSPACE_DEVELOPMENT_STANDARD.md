@@ -39,3 +39,16 @@ The following palette supersedes any earlier conflicting base-colour guidance:
 - Use the shared DM Sans variable font across Student, Monitor and the public website. Fonts must be self-hosted by Study Space; do not add Google Fonts or other third-party font requests.
 - Preserve visible keyboard focus, semantic status colours, and `prefers-reduced-motion` support.
 - Validate the approved light palette in automated contrast tests before merging visual changes.
+
+
+## Shared motion contract — 18 December 2026
+
+The Student app and Monitor use the same foundational motion timing and reusable `.ss-motion-*` interaction primitives. The public website defines the same timing tokens for shared control feedback while retaining its distinctive editorial transitions and branded splash choreography.
+
+- Fast control feedback: `140ms`.
+- Standard interaction transition: `220ms`.
+- Slow emphasis/reveal: `420ms`.
+- Shared easing: `cubic-bezier(.2,.75,.25,1)`.
+- Shared spring: `cubic-bezier(.2,1.35,.4,1)`.
+
+Buttons, navigation, tabs, success/error states, loading and focus feedback should follow this contract across all three surfaces. Brand-specific animation choreography may differ where it is part of the product identity, but motion must remain purposeful, consistent in speed, and disabled or reduced under `prefers-reduced-motion`. Every change still requires desktop/mobile and light/dark review wherever themes are supported.
