@@ -26,6 +26,15 @@ test("public website uses the approved purple palette", () => {
   assert.match(legal, /--violet:#5D45C8/);
 });
 
+test("public website shares Study Space motion timing with Student and Monitor", () => {
+  assert.match(css, /--ss-motion-fast:140ms/);
+  assert.match(css, /--ss-motion-base:220ms/);
+  assert.match(css, /--ss-motion-slow:420ms/);
+  assert.match(css, /--ss-motion-ease:cubic-bezier\(\.2,\.75,\.25,1\)/);
+  assert.match(css, /--ss-motion-spring:cubic-bezier\(\.2,1\.35,\.4,1\)/);
+  assert.match(css, /prefers-reduced-motion:reduce/);
+});
+
 test("public website has responsive 3D interaction and accessible focus states", () => {
   assert.match(css, /perspective:1600px/);
   assert.match(css, /:focus-visible/);
