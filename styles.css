@@ -57,7 +57,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .wrap{width:min(100% - 40px,var(--wrap));margin-inline:auto}
 
 :focus-visible{outline:3px solid var(--mint);outline-offset:3px;border-radius:8px}
-.skip-link{position:fixed;left:16px;top:-80px;z-index:200;padding:12px 18px;border-radius:12px;background:#fff;color:#14122b;font-weight:700;text-decoration:none;transition:top .2s}
+.skip-link{position:fixed;left:16px;top:-80px;z-index:200;padding:12px 18px;border-radius:12px;background:#EAE6E0;color:#14122b;font-weight:700;text-decoration:none;transition:top .2s}
 .skip-link:focus{top:16px}
 
 /* ---------- Ambient background ---------- */
@@ -164,7 +164,7 @@ body.splash-dismissed .site-header .brand-mark img{view-transition-name:studyspa
 .header-actions{display:flex;align-items:center;gap:10px}
 
 .menu-toggle{display:none;position:relative;width:46px;height:46px;border-radius:14px;border:1px solid var(--stroke-strong);background:rgba(255,255,255,.07);cursor:pointer}
-.menu-toggle span{position:absolute;left:13px;right:13px;height:2px;border-radius:2px;background:#fff;transition:transform .3s ease,top .3s ease}
+.menu-toggle span{position:absolute;left:13px;right:13px;height:2px;border-radius:2px;background:#EAE6E0;transition:transform .3s ease,top .3s ease}
 .menu-toggle span:first-child{top:18px}
 .menu-toggle span:last-child{top:26px}
 .menu-toggle[aria-expanded="true"] span:first-child{top:22px;transform:rotate(45deg)}
@@ -1030,6 +1030,35 @@ img.media-error{background:rgba(146,125,245,.1);animation:none}
 .privacy-choices-card label input{margin-top:4px;accent-color:#5D45C8}
 .privacy-choices-card label span{display:grid;gap:3px}
 .privacy-choices-card label small{color:#34445D;line-height:1.45}
-.privacy-choices-close{position:absolute;top:14px;right:14px;width:38px;height:38px;border:1px solid rgba(10,25,49,.15);border-radius:11px;background:#fff;color:#0A1931;font-size:24px}
+.privacy-choices-close{position:absolute;top:14px;right:14px;width:38px;height:38px;border:1px solid rgba(10,25,49,.15);border-radius:11px;background:#EAE6E0;color:#0A1931;font-size:24px}
 .privacy-choices-actions{display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap;margin-top:4px}
 @media(max-width:520px){.privacy-choices-actions{display:grid;grid-template-columns:1fr}.privacy-choices-actions .button{width:100%;justify-content:center}}
+
+
+/* Study Space surfaces: keep the navy and purple identity while softening bright form and panel surfaces. */
+:root{
+  --studyspace-navy:#0A1931;
+  --studyspace-platinum:#EAE6E0;
+  --studyspace-platinum-soft:#E1DCD5;
+  --studyspace-purple:#5D45C8;
+  --studyspace-ink:#0A1931;
+}
+html,body{background-color:var(--studyspace-navy)}
+::selection{background:rgba(93,69,200,.28);color:inherit}
+:where(input,select,textarea){
+  background-color:#EAE6E0;
+  color:#0A1931;
+  border-color:rgba(10,25,49,.18);
+}
+:where(input,select,textarea)::placeholder{color:#657187;opacity:1}
+:where(input,select,textarea):focus-visible{
+  outline:2px solid rgba(93,69,200,.64);
+  outline-offset:2px;
+}
+:where(button,a):focus-visible{
+  outline:2px solid #8C7BEA;
+  outline-offset:3px;
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
