@@ -1046,7 +1046,7 @@ img.media-error{background:rgba(146,125,245,.1);animation:none}
 html,body{background-color:var(--studyspace-navy)}
 ::selection{background:rgba(93,69,200,.28);color:inherit}
 :where(input,select,textarea){
-  background-color:#D9D9D9;
+  background-color:var(--studyspace-platinum);
   color:#0A1931;
   border-color:rgba(10,25,49,.18);
 }
