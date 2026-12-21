@@ -75,3 +75,22 @@ test("public and legal light surfaces meet WCAG AA contrast", () => {
   assert.ok(contrastRatio("#F4F0EC", "#6B55D0") >= 4.5);
   assert.ok(contrastRatio("#F4F0EC", "#5D45C8") >= 4.5);
 });
+
+
+test("public website follows the shared 3D neumorphic material system", () => {
+  assert.match(css, /--ss-neo-raised:/);
+  assert.match(css, /--ss-neo-inset:/);
+  assert.match(css, /--ss-radius-card:22px/);
+  assert.match(css, /var\(--ss-neo-raised\)/);
+  assert.match(css, /\.button:active/);
+  assert.match(css, /\.field input[\s\S]*?box-shadow:var\(--ss-neo-inset\)/);
+});
+
+test("public website keeps a light glass touch on the header and selected panels", () => {
+  assert.match(css, /\.glass,\.glass-strong\{[\s\S]*?blur\(9px\)/);
+  assert.match(css, /\.site-header \.header-inner[\s\S]*?blur\(10px\)/);
+  assert.match(css, /\.mobile-nav[\s\S]*?blur\(10px\)/);
+  assert.match(css, /prefers-reduced-transparency:reduce/);
+  assert.match(css, /--night:#D9D9D9/);
+  assert.match(css, /--violet:#5d45c8/);
+});
