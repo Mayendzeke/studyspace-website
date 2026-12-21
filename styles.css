@@ -1062,3 +1062,126 @@ html,body{background-color:var(--studyspace-navy)}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
+
+
+
+/* ==========================================================================
+   Study Space family visual system — public website
+   Neumorphism is the primary material; a light glass finish is reserved for
+   the header and selected floating panels. The approved Platinum / Purple /
+   Midnight Navy website palette above remains unchanged.
+   ========================================================================== */
+:root{
+  --ss-neo-raised:8px 8px 18px rgba(10,25,49,.12),-8px -8px 18px rgba(255,255,255,.84),inset 1px 1px 2px rgba(255,255,255,.62);
+  --ss-neo-raised-small:5px 5px 11px rgba(10,25,49,.11),-5px -5px 11px rgba(255,255,255,.82),inset 1px 1px 2px rgba(255,255,255,.6);
+  --ss-neo-inset:inset 3px 3px 8px rgba(10,25,49,.11),inset -3px -3px 8px rgba(255,255,255,.78);
+  --ss-glass-blur:10px;
+  --ss-radius-control:14px;
+  --ss-radius-card:22px;
+  --ss-radius-shell:30px;
+}
+
+/* Platinum raised panels carry the dominant 3D depth. */
+.glass,.glass-strong{
+  border-radius:var(--r-lg);
+  border-color:var(--stroke-strong);
+  background:linear-gradient(145deg,rgba(250,248,245,.88),rgba(217,217,217,.76));
+  box-shadow:var(--glass-edge),var(--ss-neo-raised),var(--glass-depth);
+  -webkit-backdrop-filter:blur(9px) saturate(1.12);
+  backdrop-filter:blur(9px) saturate(1.12);
+}
+.glass-strong{
+  background:linear-gradient(145deg,rgba(250,248,245,.94),rgba(217,217,217,.84));
+  -webkit-backdrop-filter:blur(11px) saturate(1.15);
+  backdrop-filter:blur(11px) saturate(1.15);
+}
+.site-header .header-inner{
+  border-radius:24px;
+  background:rgba(217,217,217,.84);
+  border-color:var(--stroke-strong);
+  box-shadow:var(--glass-edge),var(--ss-neo-raised-small);
+  -webkit-backdrop-filter:blur(10px) saturate(1.12);
+  backdrop-filter:blur(10px) saturate(1.12);
+}
+.site-header.is-scrolled .header-inner{
+  background:rgba(217,217,217,.93);
+  box-shadow:var(--glass-edge),0 13px 30px rgba(10,25,49,.14);
+}
+.mobile-nav{
+  -webkit-backdrop-filter:blur(10px) saturate(1.1);
+  backdrop-filter:blur(10px) saturate(1.1);
+  box-shadow:0 18px 38px rgba(10,25,49,.14),inset 0 1px 0 rgba(255,255,255,.82);
+}
+
+/* Main cards use a soft raised body and an inset highlight, not flat outlines. */
+:where(
+  .service-card,.price-card,.testimonial,.audience-panel,.contact-form,
+  .cta-card,.pathway,.note-card,.install,.faq-item,.tab-list,.chat,.shot
+){
+  border-color:var(--stroke-strong);
+  box-shadow:var(--glass-edge),var(--ss-neo-raised);
+}
+.service-card,.price-card,.testimonial,.audience-panel,.contact-form,.cta-card{
+  border-radius:var(--ss-radius-card);
+}
+.service-card:hover,.price-card:hover,.pathway:hover,.testimonial:hover{
+  box-shadow:var(--glass-edge),0 14px 28px rgba(10,25,49,.14),-5px -5px 13px rgba(255,255,255,.68),inset 1px 1px 2px rgba(255,255,255,.64);
+}
+.service-icon,.contact-link .i,.mia-avatar{
+  box-shadow:var(--ss-neo-raised-small),inset 1px 1px 2px rgba(255,255,255,.6);
+}
+
+/* Raised buttons press into their surfaces on activation. */
+.button,.menu-toggle,.back-top{
+  border-radius:var(--ss-radius-control);
+  box-shadow:var(--ss-neo-raised-small);
+  transition:transform .18s cubic-bezier(.2,.75,.25,1),box-shadow .18s ease,filter .18s ease,border-color .18s ease;
+}
+.button-primary{
+  border:1px solid rgba(93,69,200,.34);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 8px 18px rgba(93,69,200,.2),0 4px 8px rgba(10,25,49,.06);
+}
+.button-ghost,.menu-toggle,.back-top{
+  border:1px solid var(--stroke-strong);
+  box-shadow:var(--ss-neo-raised-small);
+}
+.button:active,.menu-toggle:active,.back-top:active{
+  transform:translateY(1px) scale(.985);
+  box-shadow:var(--ss-neo-inset);
+}
+.tab-list{
+  box-shadow:var(--ss-neo-inset);
+}
+.tab[aria-selected="true"]{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 7px 16px rgba(93,69,200,.2),inset 0 -1px 2px rgba(10,25,49,.12);
+}
+
+/* Form fields feel inset into the Platinum surface; focus remains unmistakable. */
+.field input,.field select,.field textarea{
+  border-radius:var(--ss-radius-control);
+  border-color:var(--stroke-strong);
+  background:linear-gradient(145deg,rgba(217,217,217,.82),rgba(244,240,236,.92));
+  box-shadow:var(--ss-neo-inset);
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+  border-color:#5d45c8;
+  box-shadow:0 0 0 3px rgba(93,69,200,.12),inset 2px 2px 6px rgba(10,25,49,.075);
+}
+.field input::placeholder,.field textarea::placeholder{color:rgba(10,25,49,.55)}
+.back-top{
+  background:linear-gradient(145deg,#6B55D0,#5D45C8);
+  color:#D9D9D9;
+  box-shadow:0 9px 20px rgba(10,25,49,.18),inset 0 1px 0 rgba(255,255,255,.24);
+}
+@media(prefers-reduced-transparency:reduce){
+  .glass,.glass-strong,.site-header .header-inner,.mobile-nav{
+    background:#D9D9D9;
+    -webkit-backdrop-filter:none;
+    backdrop-filter:none;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .button,.menu-toggle,.back-top,.service-card,.price-card,.pathway{
+    transition:none!important;
+  }
+}
