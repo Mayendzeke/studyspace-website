@@ -1380,3 +1380,196 @@ body{
   body{background-attachment:scroll}
   .site-header,.section,.glass,.glass-strong{transition:none!important}
 }
+
+
+/* ---------- Study Space aurora gradient system: continuous colour across each section ---------- */
+:root{
+  --ss-platinum:#D9D9D9;
+  --ss-warm:#F4F0EC;
+  --ss-violet:#8F7AF0;
+  --ss-violet-deep:#5D45C8;
+  --ss-blue:#526989;
+  --ss-midnight:#0A1931;
+}
+body{
+  background-color:var(--ss-warm);
+  background-image:
+    radial-gradient(48rem 35rem at 8% 8%,rgba(146,125,245,.16),transparent 70%),
+    radial-gradient(42rem 30rem at 94% 27%,rgba(93,69,200,.105),transparent 72%),
+    radial-gradient(60rem 38rem at 18% 55%,rgba(82,105,137,.12),transparent 72%),
+    linear-gradient(180deg,
+      #F4F0EC 0%,
+      #F4F0EC 13%,
+      #EEE8E3 25%,
+      #D9D9D9 39%,
+      #C6C6D0 49%,
+      #A5A8B7 59%,
+      #67748C 70%,
+      #344665 82%,
+      #172B49 92%,
+      #0A1931 100%);
+  background-repeat:no-repeat;
+  background-size:100% 100%;
+}
+.aurora{
+  height:min(120vh,1160px);
+  background:
+    radial-gradient(58rem 38rem at 13% 4%,rgba(146,125,245,.30),transparent 70%),
+    radial-gradient(50rem 34rem at 93% 24%,rgba(93,69,200,.21),transparent 72%),
+    radial-gradient(44rem 38rem at 53% 83%,rgba(111,139,178,.18),transparent 70%),
+    linear-gradient(180deg,rgba(244,240,236,.18),transparent 62%,rgba(10,25,49,.08));
+}
+main>section{
+  position:relative;
+  isolation:isolate;
+  border-top:1px solid transparent;
+  border-image:linear-gradient(90deg,transparent,rgba(146,125,245,.18),rgba(217,217,217,.16),transparent) 1;
+}
+main>section::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  pointer-events:none;
+  opacity:.8;
+  background:
+    radial-gradient(ellipse 64% 54% at 5% 8%,rgba(146,125,245,.115),transparent 72%),
+    radial-gradient(ellipse 52% 48% at 96% 76%,rgba(93,69,200,.075),transparent 73%);
+  background-size:130% 130%;
+  animation:ss-section-aurora 28s ease-in-out infinite alternate;
+}
+main>section .wrap{position:relative;z-index:1}
+@keyframes ss-section-aurora{
+  from{background-position:0% 0%,100% 100%}
+  to{background-position:22% 14%,74% 84%}
+}
+/* Light editorial surfaces carry the violet/platinum atmosphere without reducing contrast. */
+#platform{
+  background-image:
+    radial-gradient(ellipse at 12% 20%,rgba(146,125,245,.13),transparent 58%),
+    linear-gradient(180deg,rgba(244,240,236,.11),rgba(217,217,217,.08));
+}
+#services{
+  background-image:
+    radial-gradient(ellipse at 88% 13%,rgba(93,69,200,.16),transparent 58%),
+    radial-gradient(ellipse at 8% 88%,rgba(146,125,245,.13),transparent 60%),
+    linear-gradient(160deg,rgba(244,240,236,.18),rgba(217,217,217,.20));
+}
+#how{
+  background-image:
+    radial-gradient(ellipse at 10% 25%,rgba(146,125,245,.13),transparent 58%),
+    linear-gradient(180deg,rgba(217,217,217,.08),rgba(169,170,181,.15));
+}
+#mia-guide{
+  background-image:
+    radial-gradient(ellipse at 85% 18%,rgba(146,125,245,.19),transparent 56%),
+    linear-gradient(155deg,rgba(217,217,217,.18),rgba(169,170,181,.11));
+}
+#pathways{
+  background-image:
+    radial-gradient(ellipse at 12% 55%,rgba(146,125,245,.13),transparent 58%),
+    radial-gradient(ellipse at 90% 12%,rgba(82,105,137,.12),transparent 60%);
+}
+#audiences{
+  background-image:
+    radial-gradient(ellipse at 92% 42%,rgba(93,69,200,.14),transparent 60%),
+    linear-gradient(165deg,rgba(217,217,217,.20),rgba(169,170,181,.12));
+}
+#stories{
+  background-image:
+    radial-gradient(ellipse at 10% 14%,rgba(146,125,245,.21),transparent 58%),
+    linear-gradient(180deg,rgba(217,217,217,.1),rgba(88,101,123,.22));
+}
+/* The lower page shifts to midnight with a visible violet/blue light bloom at each transition. */
+#pricing{
+  background-image:
+    radial-gradient(ellipse at 16% 0%,rgba(146,125,245,.30),transparent 46%),
+    radial-gradient(ellipse at 92% 28%,rgba(82,105,137,.25),transparent 55%),
+    linear-gradient(180deg,rgba(88,101,123,.16),rgba(38,54,83,.90) 26%,rgba(10,25,49,.98));
+}
+#get-started{
+  background-image:
+    radial-gradient(ellipse at 80% 0%,rgba(146,125,245,.31),transparent 52%),
+    linear-gradient(180deg,rgba(38,54,83,.94),rgba(10,25,49,.99));
+}
+#about{
+  background-image:
+    radial-gradient(ellipse at 10% 0%,rgba(93,69,200,.22),transparent 48%),
+    linear-gradient(180deg,rgba(10,25,49,.98),#0D203B);
+}
+#faq{
+  background-image:
+    radial-gradient(ellipse at 90% 20%,rgba(93,69,200,.18),transparent 52%),
+    linear-gradient(180deg,#0D203B,#0A1931);
+}
+#contact{
+  background-image:
+    radial-gradient(ellipse at 10% 0%,rgba(93,69,200,.20),transparent 50%),
+    linear-gradient(180deg,#0A1931,#091426);
+}
+.site-footer{
+  background-image:
+    radial-gradient(ellipse at 80% 0%,rgba(93,69,200,.16),transparent 55%),
+    linear-gradient(180deg,#091426,#06101F);
+}
+/* More dimensional service cards with readable surfaces and subtle violet edge-light. */
+.service-card{
+  position:relative;
+  border-color:rgba(93,69,200,.14);
+  background:
+    linear-gradient(145deg,rgba(255,255,255,.78),rgba(217,217,217,.53) 64%,rgba(146,125,245,.055)),
+    var(--panel,rgba(244,240,236,.86));
+  box-shadow:
+    inset 1px 1px 0 rgba(255,255,255,.78),
+    inset -1px -1px 0 rgba(10,25,49,.045),
+    0 14px 36px rgba(10,25,49,.075);
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+  transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease;
+}
+.service-card:hover{
+  transform:translateY(-4px);
+  border-color:rgba(93,69,200,.34);
+  box-shadow:
+    inset 1px 1px 0 rgba(255,255,255,.82),
+    0 20px 44px rgba(10,25,49,.13),
+    0 0 0 1px rgba(146,125,245,.10);
+}
+.service-card-reader{
+  background:
+    radial-gradient(ellipse at 88% 0%,rgba(146,125,245,.22),transparent 62%),
+    linear-gradient(140deg,rgba(255,255,255,.88),rgba(217,217,217,.60));
+  border-color:rgba(93,69,200,.28);
+}
+.service-card-reader .service-icon{color:#5D45C8}
+.service-card .chips li{
+  border-color:rgba(93,69,200,.16);
+  background:linear-gradient(145deg,rgba(255,255,255,.8),rgba(217,217,217,.48));
+}
+.hero-pill-trial{
+  border-color:rgba(93,69,200,.12);
+  background:rgba(217,217,217,.30);
+  color:#34445D;
+}
+.hero-pill-trial .dot{background:#8F7AF0}
+#pricing .price-card{
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(146,125,245,.13),transparent 52%),
+    linear-gradient(150deg,rgba(244,240,236,.99),rgba(217,217,217,.95));
+}
+#contact .contact-form,
+#contact .contact-link{
+  -webkit-backdrop-filter:blur(18px);
+  backdrop-filter:blur(18px);
+  box-shadow:inset 1px 1px 0 rgba(255,255,255,.16),0 20px 46px rgba(0,0,0,.23);
+}
+@media(prefers-reduced-motion:reduce){
+  main>section::before{animation:none}
+  .service-card{transition:none}
+  .service-card:hover{transform:none}
+}
+@media(max-width:760px){
+  body{background-attachment:scroll}
+  main>section::before{opacity:.55}
+  .service-card:hover{transform:none}
+}
