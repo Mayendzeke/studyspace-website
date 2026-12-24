@@ -124,7 +124,7 @@ test("website splash uses the 3D rounded-square reveal and draws the cap after t
   assert.match(css, /@keyframes website-splash-plinth-rise/);
   assert.match(css, /perspective:1000px/);
   assert.match(css, /studyspace-logo-background-in \.55s[^}]*\.2s/);
-  assert.match(css, /studyspace-logo-cap-top \{animation-duration:\.66s;animation-delay:\.72s\}/);
+  assert.match(css, /studyspace-logo-cap-top \{animation-duration:\.62s;animation-delay:\.78s\}/);
   assert.match(css, /@media\(prefers-reduced-motion:reduce\)/);
   assert.match(script, /welcomedBefore \? 240 : 2650/);
   assert.doesNotMatch(css, /water-fill|water-filling/i);
@@ -134,7 +134,7 @@ test("website moves the splash logo into the persistent header", () => {
   assert.match(css, /\.splash-mark \.studyspace-splash-logo/);
   assert.match(css, /body\.splash-dismissed \.site-header \.brand-mark img/);
   assert.match(script, /startViewTransition/);
-  assert.match(script, /welcomedBefore \? 180 : 1050/);
+  assert.match(script, /welcomedBefore \? 240 : 2650/);
 });
 
 test("website logo animation respects reduced-motion preferences", () => {
