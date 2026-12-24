@@ -272,3 +272,59 @@ test("pricing clearly distinguishes the January complimentary-access period from
 test("contact form includes a route for prospective partnership and investor enquiries", () => {
   assert.match(html, /Prospective partner or investor/);
 });
+
+
+test("student feature cards are ordered into complete desktop rows", () => {
+  const services = html.match(/<section class="section section-tint" id="services"[\s\S]*?<\/section>/)?.[0] ?? "";
+  const titles = [...services.matchAll(/<h3>([\s\S]*?)<\/h3>/g)].map(m => textOf(m[1]));
+  assert.deepEqual(titles, [
+    "Practice tests & examinations",
+    "Weekly planner & timetable",
+    "Interactive subject labs",
+    "Study materials & flashcards",
+    "Progress, streaks & goals",
+    "A premium document reader, with MIΛ beside the page",
+    "Classroom & homework support",
+    "Messages & learner community",
+    "Keep studying, even offline",
+    "Find your school or institution"
+  ]);
+  assert.equal((services.match(/<article class="service-card/g) ?? []).length, 10);
+  assert.doesNotMatch(services, /Study Space Monitor|Open Monitor/);
+});
+
+test("desktop and footer navigation expose all three audience paths", () => {
+  for (const audience of ["students", "parents", "teachers"]) {
+    assert.match(html, new RegExp('href="#audiences" data-audience="' + audience + '"'));
+  }
+  assert.match(html, /Monitor \(staff\)/);
+  assert.match(script, /min-width: 1081px/);
+});
+
+test("pricing notice spans the pricing section rather than sitting inside the heading column", () => {
+  const pricing = html.match(/<section class="section section-tint" id="pricing"[\s\S]*?<\/section>/)?.[0] ?? "";
+  assert.ok(pricing.indexOf('class="section-head"') < pricing.indexOf('class="pricing-note"'));
+  assert.ok(pricing.indexOf('class="pricing-note"') < pricing.indexOf('class="pricing-grid"'));
+  const head = pricing.match(/<div class="section-head">[\s\S]*?<\/div>/)?.[0] ?? "";
+  assert.doesNotMatch(head, /pricing-note/);
+});
+
+test("the public website uses the shared 3D elevation and motion contract", () => {
+  for (const token of ["--ss-motion-fast:140ms", "--ss-motion-base:220ms", "--ss-motion-slow:420ms", "--ss-depth-raised:", "--ss-depth-inset:"]) {
+    assert.ok(css.includes(token), "Missing design token " + token);
+  }
+  assert.match(css, /\.service-card\{[\s\S]*?transform-style:preserve-3d/);
+  assert.match(css, /\.service-card:hover::after\{opacity:/);
+  assert.match(css, /\.tab\[aria-selected="true"\]\{[\s\S]*?transform:translateY\(-1px\)/);
+  assert.match(css, /@media\(any-hover:hover\) and \(any-pointer:fine\)/);
+  assert.match(css, /@media\(prefers-reduced-motion:reduce\)/);
+  assert.match(script, /prefers-reduced-motion: reduce/);
+});
+
+test("all primary page destinations are grouped in the correct order", () => {
+  const ids = [...html.matchAll(/<section\b[^>]*id="([^"]+)"/g)].map(m => m[1]);
+  assert.deepEqual(ids, ["platform","services","how","mia-guide","pathways","audiences","stories","pricing","about","faq","contact","get-started"]);
+  assert.ok(ids.indexOf("pricing") < ids.indexOf("about"));
+  assert.ok(ids.indexOf("faq") < ids.indexOf("contact"));
+  assert.ok(ids.indexOf("contact") < ids.indexOf("get-started"));
+});

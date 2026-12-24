@@ -3,7 +3,6 @@
   "use strict";
   const doc = document;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const finePointer = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
   let updateNav = () => {}; // replaced once the navigation is wired up below
 
   /* ---------- Welcome splash: pencil-drawn logo flies into the header ---------- */
@@ -64,7 +63,7 @@
   doc.addEventListener("keydown", event => {
     if (event.key === "Escape" && mobileNav?.classList.contains("open")) { setMenu(false); menuToggle.focus(); }
   });
-  window.matchMedia("(min-width: 981px)").addEventListener("change", event => { if (event.matches) setMenu(false); });
+  window.matchMedia("(min-width: 1081px)").addEventListener("change", event => { if (event.matches) setMenu(false); });
   // Keep links out of the tab order while the drawer is closed.
   const syncDrawerFocus = () => {
     const open = mobileNav?.classList.contains("open");
@@ -177,7 +176,7 @@
   /* Pointer tracking and card depth are throttled to one update per animation frame. */
 
   /* ---------- Efficient pointer depth: one animation-frame update per visual layer ---------- */
-  if (finePointer && !reducedMotion) {
+  if (!reducedMotion) {
     const stage = doc.getElementById("heroStage");
     if (stage && window.matchMedia("(min-width: 981px)").matches) {
       let stageFrame = 0;
