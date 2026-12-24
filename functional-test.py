@@ -164,8 +164,8 @@ with sync_playwright() as p:
               heroOpacity:getComputedStyle(document.querySelector('.hero h1')).opacity};
     })()""")
     ok("Reduced motion removes reveal effects and suppresses interaction transitions",
-       reduced["reveals"]==0 and parseFloat(reduced["cardTransition"])<0.001
-       and parseFloat(reduced["buttonTransition"])<0.001
+       reduced["reveals"]==0 and float(reduced["cardTransition"].replace("s",""))<0.001
+       and float(reduced["buttonTransition"].replace("s",""))<0.001
        and reduced["heroOpacity"]=="1",str(reduced)); c.close()
 w=max(len(r[0]) for r in R)
 for n,c,d in R: print(("PASS " if c else "FAIL ")+n+(f"  [{d}]" if (d and not c) else ""))
