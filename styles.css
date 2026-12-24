@@ -2140,3 +2140,100 @@ main>section[id]{scroll-margin-top:calc(var(--header-h) + 28px)}
     white-space:nowrap;
   }
 }
+
+
+/* Premium 3D startup mark: a beveled rounded-square rises, then the colour and
+   hand-drawn graduation cap complete the same brand mark used by the apps. */
+.splash .splash-mark {
+  isolation:isolate;
+  perspective:1000px;
+  transform-style:preserve-3d;
+}
+.splash .splash-mark::before {
+  content:"";
+  position:absolute;
+  z-index:0;
+  inset:0;
+  border:1px solid rgba(255,255,255,.52);
+  border-radius:25px;
+  background:
+    linear-gradient(145deg,rgba(255,255,255,.26),transparent 36%),
+    linear-gradient(145deg,#A99BFF 0%,#806BE8 44%,#5942BE 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.72),
+    inset 0 -5px 9px rgba(45,31,111,.34),
+    0 4px 0 rgba(72,52,157,.98),
+    0 8px 0 rgba(49,35,116,.94),
+    0 15px 24px rgba(10,25,49,.26),
+    0 25px 42px rgba(93,69,200,.19);
+  opacity:0;
+  transform:translate3d(0,24px,-20px) rotateX(18deg) rotateY(-10deg) scale(.76);
+  animation:website-splash-plinth-rise 1s cubic-bezier(.2,1.08,.28,1) .08s forwards;
+}
+.splash .splash-mark::after {
+  content:"";
+  position:absolute;
+  z-index:1;
+  inset:4px;
+  border:1px solid rgba(255,255,255,.28);
+  border-radius:21px;
+  background:linear-gradient(145deg,rgba(255,255,255,.18),transparent 48%);
+  opacity:0;
+  transform:translate3d(-2px,5px,1px) rotateX(8deg) rotateY(-7deg);
+  animation:website-splash-sheen .62s ease-out .78s forwards;
+}
+.splash .splash-mark .studyspace-splash-logo {
+  position:relative;
+  z-index:2;
+  transform:translate3d(0,17px,15px) rotateX(15deg) rotateY(-9deg) scale(.9);
+  transform-origin:50% 55%;
+  filter:drop-shadow(0 8px 8px rgba(31,22,87,.24)) drop-shadow(0 18px 23px rgba(35,24,93,.3));
+  animation:website-splash-face-rise .9s cubic-bezier(.2,1.03,.28,1) .38s both;
+}
+.studyspace-logo-colour {
+  opacity:0;
+  animation:studyspace-logo-background-in .55s cubic-bezier(.2,.8,.2,1) .2s forwards;
+}
+.studyspace-logo-cap-top {animation-duration:.66s;animation-delay:.72s}
+.studyspace-logo-cap-base {animation-duration:.55s;animation-delay:1.12s}
+.studyspace-logo-cap-tassel {animation-duration:.4s;animation-delay:1.55s}
+.splash strong {
+  opacity:0;
+  transform:translateY(9px);
+  animation:website-splash-copy-in .52s ease-out 1.72s forwards;
+}
+.splash>span {
+  opacity:0;
+  transform:translateY(7px);
+  animation:website-splash-copy-in .5s ease-out 1.88s forwards;
+}
+.splash-loader i {
+  animation-duration:2.2s;
+  animation-timing-function:cubic-bezier(.22,.75,.2,1);
+}
+@keyframes website-splash-plinth-rise {
+  0% {opacity:0;transform:translate3d(0,24px,-20px) rotateX(18deg) rotateY(-10deg) scale(.76)}
+  72% {opacity:1;transform:translate3d(0,4px,-12px) rotateX(8deg) rotateY(-6deg) scale(1.025)}
+  100% {opacity:1;transform:translate3d(0,8px,-13px) rotateX(9deg) rotateY(-7deg) scale(1)}
+}
+@keyframes website-splash-sheen {
+  from {opacity:0;transform:translate3d(-2px,9px,-3px) rotateX(12deg) rotateY(-9deg) scale(.95)}
+  to {opacity:1;transform:translate3d(-2px,4px,1px) rotateX(8deg) rotateY(-7deg) scale(1)}
+}
+@keyframes website-splash-face-rise {
+  0% {transform:translate3d(0,17px,15px) rotateX(15deg) rotateY(-9deg) scale(.9)}
+  72% {transform:translate3d(0,-2px,27px) rotateX(5deg) rotateY(-4deg) scale(1.025)}
+  100% {transform:translate3d(0,0,23px) rotateX(6deg) rotateY(-5deg) scale(1)}
+}
+@keyframes website-splash-copy-in { to {opacity:1;transform:translateY(0)} }
+@media(prefers-reduced-motion:reduce) {
+  .splash .splash-mark::before,.splash .splash-mark::after,
+  .splash .splash-mark .studyspace-splash-logo,
+  .splash strong,.splash>span {opacity:1;animation:none;transform:none}
+  .splash .splash-mark::before {transform:translate3d(0,8px,-13px) rotateX(9deg) rotateY(-7deg)}
+  .splash .splash-mark::after {transform:translate3d(-2px,4px,1px) rotateX(8deg) rotateY(-7deg)}
+  .splash .splash-mark .studyspace-splash-logo {transform:translate3d(0,0,23px) rotateX(6deg) rotateY(-5deg)}
+  .studyspace-logo-colour {opacity:1;animation:none}
+  .studyspace-logo-cap-top,.studyspace-logo-cap-base,.studyspace-logo-cap-tassel {stroke-dashoffset:0;animation:none}
+  .splash-loader i {transform:scaleX(1);animation:none}
+}
