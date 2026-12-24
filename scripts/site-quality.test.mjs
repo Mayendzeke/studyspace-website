@@ -328,3 +328,11 @@ test("all primary page destinations are grouped in the correct order", () => {
   assert.ok(ids.indexOf("faq") < ids.indexOf("contact"));
   assert.ok(ids.indexOf("contact") < ids.indexOf("get-started"));
 });
+
+
+test("desktop header preserves brand lockup and prevents navigation and CTA wrapping", () => {
+  assert.match(css, /@media \(min-width:1081px\)[\s\S]*?\.header-inner \.desktop-nav a[\s\S]*?white-space:nowrap/);
+  assert.match(css, /\.header-inner \.header-actions \.button[\s\S]*?white-space:nowrap/);
+  assert.match(css, /\.header-inner \.brand-copy small,[\s\S]*?\.header-inner \.brand-copy em[\s\S]*?white-space:nowrap/);
+  assert.match(html, /Powered by Λ Consortium/);
+});
