@@ -2237,3 +2237,9 @@ main>section[id]{scroll-margin-top:calc(var(--header-h) + 28px)}
   .studyspace-logo-cap-top,.studyspace-logo-cap-base,.studyspace-logo-cap-tassel {stroke-dashoffset:0;animation:none}
   .splash-loader i {transform:scaleX(1);animation:none}
 }
+
+
+/* The header resting state is the official logo mark alone. */
+.site-header .header-logo-only{gap:0;width:44px;height:44px;justify-content:center;flex:0 0 44px}
+.site-header .header-logo-only .brand-mark{width:40px;height:40px}
+.site-header .header-logo-only .brand-copy{display:none}
