@@ -126,7 +126,7 @@ test("website splash uses the 3D rounded-square reveal and draws the cap after t
   assert.match(css, /studyspace-logo-background-in \.55s[^}]*\.2s/);
   assert.match(css, /studyspace-logo-cap-top \{animation-duration:\.66s;animation-delay:\.72s\}/);
   assert.match(css, /@media\(prefers-reduced-motion:reduce\)/);
-  assert.match(script, /welcomedBefore \? 240 : 2350/);
+  assert.match(script, /welcomedBefore \? 240 : 2650/);
   assert.doesNotMatch(css, /water-fill|water-filling/i);
 });
 
