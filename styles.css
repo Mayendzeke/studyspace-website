@@ -2194,21 +2194,21 @@ main>section[id]{scroll-margin-top:calc(var(--header-h) + 28px)}
   opacity:0;
   animation:studyspace-logo-background-in .55s cubic-bezier(.2,.8,.2,1) .2s forwards;
 }
-.studyspace-logo-cap-top {animation-duration:.66s;animation-delay:.72s}
-.studyspace-logo-cap-base {animation-duration:.55s;animation-delay:1.12s}
-.studyspace-logo-cap-tassel {animation-duration:.4s;animation-delay:1.55s}
+.studyspace-logo-cap-top {animation-duration:.62s;animation-delay:.78s}
+.studyspace-logo-cap-base {animation-duration:.55s;animation-delay:1.32s}
+.studyspace-logo-cap-tassel {animation-duration:.4s;animation-delay:1.82s}
 .splash strong {
   opacity:0;
   transform:translateY(9px);
-  animation:website-splash-copy-in .52s ease-out 1.72s forwards;
+  animation:website-splash-copy-in .52s ease-out 2.22s forwards;
 }
 .splash>span {
   opacity:0;
   transform:translateY(7px);
-  animation:website-splash-copy-in .5s ease-out 1.88s forwards;
+  animation:website-splash-copy-in .5s ease-out 2.34s forwards;
 }
 .splash-loader i {
-  animation-duration:2.2s;
+  animation-duration:2.5s;
   animation-timing-function:cubic-bezier(.22,.75,.2,1);
 }
 @keyframes website-splash-plinth-rise {
