@@ -337,9 +337,12 @@ test("all primary page destinations are grouped in the correct order", () => {
 });
 
 
-test("desktop header preserves brand lockup and prevents navigation and CTA wrapping", () => {
+test("header rests on the logo mark alone and keeps navigation and CTA unwrapped", () => {
   assert.match(css, /@media \(min-width:1081px\)[\s\S]*?\.header-inner \.desktop-nav a[\s\S]*?white-space:nowrap/);
   assert.match(css, /\.header-inner \.header-actions \.button[\s\S]*?white-space:nowrap/);
-  assert.match(css, /\.header-inner \.brand-copy small,[\s\S]*?\.header-inner \.brand-copy em[\s\S]*?white-space:nowrap/);
-  assert.match(html, /Powered by Λ Consortium/);
+  const header = html.match(/<header class="site-header"[\\s\\S]*?<\\/header>/)?.[0] ?? "";
+  assert.match(header, /class="brand header-logo-only"/);
+  assert.doesNotMatch(header, /brand-copy|studyspace\\s*<span/i);
+  assert.match(html, /<b>Study Space<\\/b>/);
+  assert.match(html, /Make room for your potential\\./);
 });
