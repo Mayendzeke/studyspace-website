@@ -43,11 +43,11 @@ with sync_playwright() as p:
         sectionsFit:[...document.querySelectorAll('main>.section .wrap')].every(e=>{const r=e.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1})
       };
     })()""")
-    ok("3D cards use raised surfaces, rounded corners and preserved depth", design.card3d and design.cardShadow and design.cardRadius, str(design))
-    ok("Buttons and tab panels have purposeful transitions", design.buttonMotion and design.panelAnimation, str(design))
-    ok("Desktop header groups do not overlap", design.headerSeparated, str(design))
-    ok("Feature cards form four balanced, non-overlapping rows", design.gridRows==4 and not design.gridOverlap, str(design))
-    ok("Desktop sections fit the viewport without horizontal overflow", design.noPageOverflow and design.sectionsFit, str(design))
+    ok("3D cards use raised surfaces, rounded corners and preserved depth", design["card3d"] and design["cardShadow"] and design["cardRadius"], str(design))
+    ok("Buttons and tab panels have purposeful transitions", design["buttonMotion"] and design["panelAnimation"], str(design))
+    ok("Desktop header groups do not overlap", design["headerSeparated"], str(design))
+    ok("Feature cards form four balanced, non-overlapping rows", design["gridRows"]==4 and not design["gridOverlap"], str(design))
+    ok("Desktop sections fit the viewport without horizontal overflow", design["noPageOverflow"] and design["sectionsFit"], str(design))
     # nav links scroll to their sections
     for label,href in [("Platform","#platform"),("Pathways","#pathways"),("Pricing","#pricing"),("FAQ","#faq")]:
         q.click(f".desktop-nav a[href='{href}']"); q.wait_for_timeout(900)
@@ -124,7 +124,7 @@ with sync_playwright() as p:
               noOverflow:document.documentElement.scrollWidth<=innerWidth};
     })()""")
     ok("Tablet uses the compact navigation and a two-column feature grid",
-       tablet.navHidden and tablet.menuVisible and tablet.columns==2 and tablet.noOverflow,str(tablet))
+       tablet["navHidden"] and tablet["menuVisible"] and tablet["columns"]==2 and tablet["noOverflow"],str(tablet))
     ok("Tablet sections do not overflow horizontally",
        qt.evaluate("document.documentElement.scrollWidth<=innerWidth"))
     ct.close()
