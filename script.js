@@ -64,7 +64,7 @@
   doc.addEventListener("keydown", event => {
     if (event.key === "Escape" && mobileNav?.classList.contains("open")) { setMenu(false); menuToggle.focus(); }
   });
-  window.matchMedia("(min-width: 981px)").addEventListener("change", event => { if (event.matches) setMenu(false); });
+  window.matchMedia("(min-width: 1081px)").addEventListener("change", event => { if (event.matches) setMenu(false); });
   // Keep links out of the tab order while the drawer is closed.
   const syncDrawerFocus = () => {
     const open = mobileNav?.classList.contains("open");
