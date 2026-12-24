@@ -18,12 +18,42 @@ with sync_playwright() as p:
     # --- desktop ---
     c,q=page(); ready(q)
     ok("Splash plays then hides, header logo present", q.evaluate("getComputedStyle(document.getElementById('splash')).visibility")=="hidden" and q.locator(".site-header .brand-mark img").count()==1)
+    # Desktop geometry and the shared Study Space dimensional design.
+    design=q.evaluate("""(()=>{
+      const card=document.querySelector('#services .service-card');
+      const button=document.querySelector('.button-primary');
+      const panel=document.querySelector('#panel-start');
+      const cs=getComputedStyle(card), bs=getComputedStyle(button), ps=getComputedStyle(panel);
+      const nav=document.querySelector('.desktop-nav').getBoundingClientRect();
+      const brand=document.querySelector('.site-header .brand').getBoundingClientRect();
+      const actions=document.querySelector('.header-actions').getBoundingClientRect();
+      const cards=[...document.querySelectorAll('#services .service-card')].map(e=>e.getBoundingClientRect());
+      const rows=[...new Set(cards.map(r=>Math.round(r.top)))];
+      const overlap=cards.some((a,i)=>cards.slice(i+1).some(b=>a.left<b.right-1&&a.right>b.left+1&&a.top<b.bottom-1&&a.bottom>b.top+1));
+      return {
+        card3d:cs.transformStyle==='preserve-3d',
+        cardShadow:cs.boxShadow!=='none',
+        cardRadius:parseFloat(cs.borderTopLeftRadius)>=16,
+        buttonMotion:parseFloat(bs.transitionDuration)>0.05,
+        panelAnimation:ps.animationName!=='none',
+        headerSeparated:brand.right<=nav.left+2&&nav.right<=actions.left+2,
+        gridRows:rows.length,
+        gridOverlap:overlap,
+        noPageOverflow:document.documentElement.scrollWidth<=innerWidth,
+        sectionsFit:[...document.querySelectorAll('main>.section .wrap')].every(e=>{const r=e.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1})
+      };
+    })()""")
+    ok("3D cards use raised surfaces, rounded corners and preserved depth", design.card3d and design.cardShadow and design.cardRadius, str(design))
+    ok("Buttons and tab panels have purposeful transitions", design.buttonMotion and design.panelAnimation, str(design))
+    ok("Desktop header groups do not overlap", design.headerSeparated, str(design))
+    ok("Feature cards form four balanced, non-overlapping rows", design.gridRows==4 and not design.gridOverlap, str(design))
+    ok("Desktop sections fit the viewport without horizontal overflow", design.noPageOverflow and design.sectionsFit, str(design))
     # nav links scroll to their sections
     for label,href in [("Platform","#platform"),("Pathways","#pathways"),("Pricing","#pricing"),("FAQ","#faq")]:
         q.click(f".desktop-nav a[href='{href}']"); q.wait_for_timeout(900)
         top=q.evaluate(f"document.querySelector('{href}').getBoundingClientRect().top")
         ok(f"Header link '{label}' scrolls to section", -50<top<400, f"top={top:.0f}")
-    for key in ("parents","teachers"):
+    for key in ("students","parents","teachers"):
         q.click(f".desktop-nav a[data-audience='{key}']"); q.wait_for_timeout(1000)
         ok(f"Header '{key.title()}' opens that audience tab", q.evaluate(f"!document.getElementById('{key}').hidden && document.getElementById('tab-{key}').getAttribute('aria-selected')=='true'"))
     # showcase tabs
@@ -41,7 +71,7 @@ with sync_playwright() as p:
         d=q.locator(".faq-item").nth(i); d.locator("summary").click(); q.wait_for_timeout(60)
         if d.evaluate("e=>e.open && e.querySelector('.faq-answer').offsetHeight>0"): opened+=1
         d.locator("summary").click()
-    ok(f"All {n} FAQ items open and close", opened==n==13, f"{opened}/{n}")
+    ok(f"All {n} FAQ items open and close", opened==n==14, f"{opened}/{n}")
     # pricing links
     pl=q.evaluate("[...document.querySelectorAll('.price-card a')].map(a=>a.href)")
     ok("3 pricing plans each link to WhatsApp", len(pl)==3 and all("wa.me/26879940955" in x for x in pl))
@@ -77,9 +107,27 @@ with sync_playwright() as p:
     ok("Service cards tilt in 3D on hover", "perspective" in q.evaluate("document.querySelectorAll('.service-card')[2].style.transform"))
     q.mouse.move(5,5); q.wait_for_timeout(200)
     ok("Tilt resets when the pointer leaves", q.evaluate("document.querySelectorAll('.service-card')[2].style.transform")=="")
-    ok("8 service cards present (tests, planner, labs, materials, progress, classroom, messages, Monitor)", q.locator(".service-card").count()==8)
+    ok("10 learner feature cards present and staff Monitor is separate",
+       q.locator("#services .service-card").count()==10
+       and q.locator("#services").get_by_text("Study Space Monitor").count()==0
+       and q.locator(".footer-nav").get_by_text("Monitor (staff)").count()==1)
     ok("Footer year is automatic", q.inner_text("#year")==str(__import__('datetime').date.today().year))
     ok("No JavaScript errors on desktop", not q.errs, str(q.errs[:2])); c.close()
+    # --- tablet: header switches to the drawer before links become cramped ---
+    ct,qt=page(820,1180); ready(qt)
+    tablet=qt.evaluate("""(()=>{
+      const nav=getComputedStyle(document.querySelector('.desktop-nav'));
+      const menu=getComputedStyle(document.querySelector('#menuToggle'));
+      const grid=getComputedStyle(document.querySelector('#services .service-suite-grid'));
+      return {navHidden:nav.display==='none',menuVisible:menu.display!=='none',
+              columns:grid.gridTemplateColumns.split(' ').length,
+              noOverflow:document.documentElement.scrollWidth<=innerWidth};
+    })()""")
+    ok("Tablet uses the compact navigation and a two-column feature grid",
+       tablet.navHidden and tablet.menuVisible and tablet.columns==2 and tablet.noOverflow,str(tablet))
+    ok("Tablet sections do not overflow horizontally",
+       qt.evaluate("document.documentElement.scrollWidth<=innerWidth"))
+    ct.close()
     # --- offline banner ---
     c,q=page(); ready(q)
     c.set_offline(True); q.wait_for_timeout(500); off=q.inner_text("#connectionStatus")
@@ -107,8 +155,20 @@ with sync_playwright() as p:
     ok("Without JavaScript: all audience panels readable, splash hidden, hero visible", vis[0] and vis[1] and vis[2] and not vis[3] and vis[4]=="1", str(vis)); c.close()
     # --- reduced motion ---
     c,q=page(reduced_motion="reduce"); ready(q); q.evaluate("window.scrollTo(0,document.body.scrollHeight)"); q.wait_for_timeout(300)
-    ok("Reduced motion: no hidden/animated content", q.evaluate("[...document.querySelectorAll('.reveal')].every(e=>getComputedStyle(e).opacity=='1')") and q.evaluate("document.querySelectorAll('.reveal').length")==0); c.close()
-    b.close()
+    reduced=q.evaluate("""(()=>{
+      const card=document.querySelector('.service-card');
+      const button=document.querySelector('.button-primary');
+      return {reveals:document.querySelectorAll('.reveal').length,
+              cardTransition:getComputedStyle(card).transitionDuration,
+              buttonTransition:getComputedStyle(button).transitionDuration,
+              heroOpacity:getComputedStyle(document.querySelector('.hero h1')).opacity};
+    })()""")
+    ok("Reduced motion removes reveal effects and suppresses interaction transitions",
+       reduced["reveals"]==0 and parseFloat(reduced["cardTransition"])<0.001
+       and parseFloat(reduced["buttonTransition"])<0.001
+       and reduced["heroOpacity"]=="1",str(reduced)); c.close()
 w=max(len(r[0]) for r in R)
 for n,c,d in R: print(("PASS " if c else "FAIL ")+n+(f"  [{d}]" if (d and not c) else ""))
-print(f"\n{sum(c for _,c,_ in R)}/{len(R)} checks passed")
+passed=sum(c for _,c,_ in R)
+print(f"\n{passed}/{len(R)} checks passed")
+sys.exit(0 if passed==len(R) else 1)
