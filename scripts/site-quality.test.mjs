@@ -275,8 +275,8 @@ test("contact form includes a route for prospective partnership and investor enq
 
 
 test("student feature cards are ordered into complete desktop rows", () => {
-  const services = html.match(/<section class="section section-tint" id="services"[\\s\\S]*?<\\/section>/)?.[0] ?? "";
-  const titles = [...services.matchAll(/<h3>([\\s\\S]*?)<\\/h3>/g)].map(m => textOf(m[1]));
+  const services = html.match(/<section class="section section-tint" id="services"[\s\S]*?<\/section>/)?.[0] ?? "";
+  const titles = [...services.matchAll(/<h3>([\s\S]*?)<\/h3>/g)].map(m => textOf(m[1]));
   assert.deepEqual(titles, [
     "Practice tests & examinations",
     "Weekly planner & timetable",
@@ -297,15 +297,15 @@ test("desktop and footer navigation expose all three audience paths", () => {
   for (const audience of ["students", "parents", "teachers"]) {
     assert.match(html, new RegExp('href="#audiences" data-audience="' + audience + '"'));
   }
-  assert.match(html, /Monitor \\(staff\\)/);
+  assert.match(html, /Monitor \(staff\)/);
   assert.match(script, /min-width: 1081px/);
 });
 
 test("pricing notice spans the pricing section rather than sitting inside the heading column", () => {
-  const pricing = html.match(/<section class="section section-tint" id="pricing"[\\s\\S]*?<\\/section>/)?.[0] ?? "";
+  const pricing = html.match(/<section class="section section-tint" id="pricing"[\s\S]*?<\/section>/)?.[0] ?? "";
   assert.ok(pricing.indexOf('class="section-head"') < pricing.indexOf('class="pricing-note"'));
   assert.ok(pricing.indexOf('class="pricing-note"') < pricing.indexOf('class="pricing-grid"'));
-  const head = pricing.match(/<div class="section-head">[\\s\\S]*?<\\/div>/)?.[0] ?? "";
+  const head = pricing.match(/<div class="section-head">[\s\S]*?<\/div>/)?.[0] ?? "";
   assert.doesNotMatch(head, /pricing-note/);
 });
 
@@ -313,16 +313,16 @@ test("the public website uses the shared 3D elevation and motion contract", () =
   for (const token of ["--ss-motion-fast:140ms", "--ss-motion-base:220ms", "--ss-motion-slow:420ms", "--ss-depth-raised:", "--ss-depth-inset:"]) {
     assert.ok(css.includes(token), "Missing design token " + token);
   }
-  assert.match(css, /\\.service-card\\{[\\s\\S]*?transform-style:preserve-3d/);
-  assert.match(css, /\\.service-card:hover::after\\{opacity:/);
-  assert.match(css, /\\.tab\\[aria-selected="true"\\]\\{[\\s\\S]*?transform:translateY\\(-1px\\)/);
-  assert.match(css, /@media\\(hover:hover\\) and \\(pointer:fine\\)/);
-  assert.match(css, /@media\\(prefers-reduced-motion:reduce\\)/);
+  assert.match(css, /\.service-card\{[\s\S]*?transform-style:preserve-3d/);
+  assert.match(css, /\.service-card:hover::after\{opacity:/);
+  assert.match(css, /\.tab\[aria-selected="true"\]\{[\s\S]*?transform:translateY\(-1px\)/);
+  assert.match(css, /@media\(hover:hover\) and \(pointer:fine\)/);
+  assert.match(css, /@media\(prefers-reduced-motion:reduce\)/);
   assert.match(script, /prefers-reduced-motion: reduce/);
 });
 
 test("all primary page destinations are grouped in the correct order", () => {
-  const ids = [...html.matchAll(/<section\\b[^>]*id="([^"]+)"/g)].map(m => m[1]);
+  const ids = [...html.matchAll(/<section\b[^>]*id="([^"]+)"/g)].map(m => m[1]);
   assert.deepEqual(ids, ["platform","services","how","mia-guide","pathways","audiences","stories","pricing","about","faq","contact","get-started"]);
   assert.ok(ids.indexOf("pricing") < ids.indexOf("about"));
   assert.ok(ids.indexOf("faq") < ids.indexOf("contact"));
