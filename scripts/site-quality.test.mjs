@@ -340,9 +340,11 @@ test("all primary page destinations are grouped in the correct order", () => {
 test("header rests on the logo mark alone and keeps navigation and CTA unwrapped", () => {
   assert.match(css, /@media \(min-width:1081px\)[\s\S]*?\.header-inner \.desktop-nav a[\s\S]*?white-space:nowrap/);
   assert.match(css, /\.header-inner \.header-actions \.button[\s\S]*?white-space:nowrap/);
-  const header = html.match(/<header class="site-header"[\\s\\S]*?<\\/header>/)?.[0] ?? "";
+  const headerStart = html.indexOf('<header class="site-header"');
+  const headerEnd = html.indexOf("</header>", headerStart);
+  const header = html.slice(headerStart, headerEnd);
   assert.match(header, /class="brand header-logo-only"/);
-  assert.doesNotMatch(header, /brand-copy|studyspace\\s*<span/i);
-  assert.match(html, /<b>Study Space<\\/b>/);
-  assert.match(html, /Make room for your potential\\./);
+  assert.doesNotMatch(header, /brand-copy|studyspace\s*<span/i);
+  assert.match(html, /<b>Study Space<\/b>/);
+  assert.match(html, /Make room for your potential\./);
 });
