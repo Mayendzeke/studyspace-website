@@ -3,7 +3,7 @@
   "use strict";
   const doc = document;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const finePointer = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+  const finePointer = window.matchMedia("(any-hover:hover) and (any-pointer:fine)").matches;
   let updateNav = () => {}; // replaced once the navigation is wired up below
 
   /* ---------- Welcome splash: pencil-drawn logo flies into the header ---------- */
