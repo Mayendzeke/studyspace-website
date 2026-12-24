@@ -316,7 +316,7 @@ test("the public website uses the shared 3D elevation and motion contract", () =
   assert.match(css, /\.service-card\{[\s\S]*?transform-style:preserve-3d/);
   assert.match(css, /\.service-card:hover::after\{opacity:/);
   assert.match(css, /\.tab\[aria-selected="true"\]\{[\s\S]*?transform:translateY\(-1px\)/);
-  assert.match(css, /@media\(hover:hover\) and \(pointer:fine\)/);
+  assert.match(css, /@media\(any-hover:hover\) and \(any-pointer:fine\)/);
   assert.match(css, /@media\(prefers-reduced-motion:reduce\)/);
   assert.match(script, /prefers-reduced-motion: reduce/);
 });
