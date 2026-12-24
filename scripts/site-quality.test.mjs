@@ -245,3 +245,30 @@ test("the landing page uses a tighter, consistent vertical rhythm without oversi
   assert.ok(css.lastIndexOf("min-height:0") > css.lastIndexOf("min-height:500px"),
     "the natural showcase height must override the old 500px desktop minimum");
 });
+
+
+test("learner feature catalogue contains learner tools only; staff Monitor is clearly separated", () => {
+  const services = html.match(/<section class="section section-tint" id="services"[\s\S]*?<\/section>/)?.[0] ?? "";
+  assert.ok(services.includes("Interactive subject labs"));
+  assert.ok(services.includes("Study materials &amp; flashcards"));
+  assert.ok(services.includes("Classroom &amp; homework support"));
+  assert.doesNotMatch(services, /Study Space Monitor|Open Monitor/);
+  const educators = html.match(/id="teachers"[\s\S]*?<\/div>\s*<\/div>/)?.[0] ?? "";
+  assert.match(educators, /internal workspace reserved for authorised Study Space staff/);
+  assert.match(html, /Monitor \(staff\)/);
+  assert.doesNotMatch(educators, /studyspace-monitor/);
+});
+
+test("the final enrolment call-to-action follows the support and contact sections", () => {
+  assert.ok(html.indexOf('id="faq"') < html.indexOf('id="contact"'));
+  assert.ok(html.indexOf('id="contact"') < html.indexOf('id="get-started"'));
+});
+
+test("pricing clearly distinguishes the January complimentary-access period from standard plans", () => {
+  assert.match(html, /Complimentary access:[\s\S]*?31 January 2027/);
+  assert.match(html, /standard plans below apply after the complimentary period/);
+});
+
+test("contact form includes a route for prospective partnership and investor enquiries", () => {
+  assert.match(html, /Prospective partner or investor/);
+});
