@@ -101,8 +101,10 @@ with sync_playwright() as p:
     q.click("#backTop"); q.wait_for_timeout(1200)
     ok("Back-to-top returns to the top", q.evaluate("window.scrollY")<20)
     # glow + tilt
-    q.evaluate("document.getElementById('services').scrollIntoView()"); q.wait_for_timeout(1400)
-    box=q.locator(".service-card").nth(2).bounding_box(); q.mouse.move(box["x"]+box["width"]*.8,box["y"]+box["height"]*.3); q.wait_for_timeout(450)
+    q.evaluate("document.getElementById('services').scrollIntoView()"); q.wait_for_timeout(900)
+    hover_card=q.locator("#services .service-card").nth(2)
+    hover_card.scroll_into_view_if_needed(); q.wait_for_timeout(350)
+    box=hover_card.bounding_box(); q.mouse.move(box["x"]+box["width"]*.8,box["y"]+box["height"]*.3); q.wait_for_timeout(450)
     pointerState=q.evaluate("""(()=>{
       const glow=document.getElementById("cursorGlow");
       const card=document.querySelectorAll(".service-card")[2];
