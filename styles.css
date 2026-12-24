@@ -2078,3 +2078,65 @@ main>section[id]{scroll-margin-top:calc(var(--header-h) + 28px)}
 @media(max-width:760px){
   .service-card:not(.bento-wide):last-child{grid-column:1/-1}
 }
+
+
+/* Desktop header refinement: the brand and actions keep their own width;
+   navigation uses the remaining space without wrapping labels or buttons. */
+@media (min-width:1081px) {
+  :root { --header-h:76px; }
+  .header-inner {
+    gap:12px;
+    padding-inline:16px;
+  }
+  .header-inner .brand {
+    flex:0 0 202px;
+    min-width:202px;
+    gap:10px;
+  }
+  .header-inner .brand-mark {
+    width:38px;
+    height:38px;
+  }
+  .header-inner .brand-copy {
+    min-width:0;
+    line-height:1.08;
+  }
+  .header-inner .brand-copy b {
+    font-size:1.18rem;
+    white-space:nowrap;
+  }
+  .header-inner .brand-copy small,
+  .header-inner .brand-copy em {
+    display:block;
+    font-size:.52rem;
+    line-height:1.15;
+    letter-spacing:.105em;
+    white-space:nowrap;
+    font-style:normal;
+  }
+  .header-inner .desktop-nav {
+    flex:1 1 auto;
+    min-width:0;
+    justify-content:center;
+    gap:0;
+  }
+  .header-inner .desktop-nav a {
+    flex:0 0 auto;
+    padding:9px clamp(5px,.58vw,9px);
+    font-size:clamp(.76rem,.78vw,.86rem);
+    line-height:1;
+    white-space:nowrap;
+  }
+  .header-inner .header-actions {
+    flex:0 0 auto;
+    gap:7px;
+  }
+  .header-inner .header-actions .button {
+    flex:0 0 auto;
+    min-height:40px;
+    padding-inline:13px;
+    font-size:.83rem;
+    line-height:1;
+    white-space:nowrap;
+  }
+}
