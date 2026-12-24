@@ -17,7 +17,7 @@
     if (!splash || reducedMotion || typeof doc.startViewTransition !== "function") { finishSplash(); return; }
     try { doc.startViewTransition(finishSplash); } catch { finishSplash(); }
   }, delay);
-  hideSplash(reducedMotion ? 50 : (welcomedBefore ? 180 : 1050));
+  hideSplash(reducedMotion ? 50 : (welcomedBefore ? 240 : 2650));
   try { sessionStorage.setItem("studyspace-welcomed", "1"); } catch { /* storage blocked */ }
 
   /* ---------- Lightweight image skeletons for large product screenshots ---------- */
