@@ -116,10 +116,17 @@ test("responsive layout, focus states and reduced motion are all handled", () =>
   assert.match(css, /overflow-x:clip/);
 });
 
-test("website splash uses the existing pencil-drawn logo and no water-fill animation", () => {
+test("website splash uses the 3D rounded-square reveal and draws the cap after the colour appears", () => {
   assert.match(html, /class="studyspace-splash-logo"/);
   assert.match(html, /studyspace-logo-cap-top/);
   assert.match(css, /@keyframes studyspace-cap-draw/);
+  assert.match(css, /\.splash \.splash-mark::before/);
+  assert.match(css, /@keyframes website-splash-plinth-rise/);
+  assert.match(css, /perspective:1000px/);
+  assert.match(css, /studyspace-logo-background-in \.55s[^}]*\.2s/);
+  assert.match(css, /studyspace-logo-cap-top \{animation-duration:\.66s;animation-delay:\.72s\}/);
+  assert.match(css, /@media\(prefers-reduced-motion:reduce\)/);
+  assert.match(script, /welcomedBefore \? 240 : 2350/);
   assert.doesNotMatch(css, /water-fill|water-filling/i);
 });
 
