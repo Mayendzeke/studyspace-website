@@ -1,0 +1,33 @@
+name: Website browser experience checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, "polish/**", "fix/**", "feat/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website-browser-experience-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  chromium-browser-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Playwright
+        run: python -m pip install --upgrade pip playwright
+      - name: Install Chromium
+        run: python -m playwright install --with-deps chromium
+      - name: Run desktop, tablet, mobile and reduced-motion checks
+        run: python functional-test.py "$GITHUB_WORKSPACE"
