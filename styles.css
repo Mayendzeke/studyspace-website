@@ -1649,3 +1649,50 @@ main>section::before{content:none}
     radial-gradient(34rem 30rem at 50% 40%,rgba(146,125,245,.16),transparent 74%),
     #D9D9D9;
 }
+
+/* ==========================================================================
+   Editorial spacing refinement — 24 Dec 2026
+   Keep the landing page visually connected: reduce oversized section gaps,
+   let the selected product screenshot determine its natural panel height,
+   and avoid stacking CTA padding on top of the shared section rhythm.
+   ========================================================================== */
+.section{
+  padding:clamp(56px,6.4vw,82px) 0;
+}
+.section-head{
+  margin-bottom:clamp(24px,3.5vw,40px);
+}
+.hero{
+  padding-bottom:40px;
+}
+.curricula{
+  margin-top:clamp(28px,4vw,44px);
+  padding-top:20px;
+}
+.showcase-panel{
+  min-height:0;
+}
+.cta-band{
+  padding-top:0;
+}
+.site-footer{
+  padding-top:52px;
+}
+@media(max-width:760px){
+  .section{
+    padding:clamp(46px,8vw,62px) 0;
+  }
+  .section-head{
+    margin-bottom:24px;
+  }
+  .hero{
+    padding-bottom:30px;
+  }
+  .curricula{
+    margin-top:30px;
+    padding-top:18px;
+  }
+  .site-footer{
+    padding-top:42px;
+  }
+}

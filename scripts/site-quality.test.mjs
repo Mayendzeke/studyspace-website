@@ -234,3 +234,14 @@ test("the full homepage uses a seamless Platinum-to-Midnight fog background with
   assert.match(css, /main>section#pricing[\s\S]*?background:transparent;\s*background-image:none;/);
   assert.match(css, /\.site-header \.header-inner\{\s*background:rgba\(217,217,217,/);
 });
+
+
+test("the landing page uses a tighter, consistent vertical rhythm without oversized empty panels", () => {
+  assert.match(css, /\.section\{\s*padding:clamp\(56px,6\.4vw,82px\) 0/);
+  assert.match(css, /\.section-head\{\s*margin-bottom:clamp\(24px,3\.5vw,40px\)/);
+  assert.match(css, /\.showcase-panel\{\s*min-height:0/);
+  assert.match(css, /\.cta-band\{\s*padding-top:0/);
+  assert.match(css, /@media\(max-width:760px\)[\s\S]*?\.section\{\s*padding:clamp\(46px,8vw,62px\) 0/);
+  assert.ok(css.lastIndexOf("min-height:0") > css.lastIndexOf("min-height:500px"),
+    "the natural showcase height must override the old 500px desktop minimum");
+});
