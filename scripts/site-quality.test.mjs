@@ -223,3 +223,14 @@ test("unapproved legal pages remain unpublished while privacy choices remain ava
   assert.match(script, /studyspace:privacy-choice-updated/);
   assert.match(script, /localStorage\.setItem\(key/);
 });
+
+
+test("the full homepage uses a seamless Platinum-to-Midnight fog background without section seams", () => {
+  assert.match(css, /--ss-page-top:#D9D9D9/);
+  assert.match(css, /--ss-page-deep:#0A1931/);
+  assert.match(css, /linear-gradient\(180deg,[\s\S]*?var\(--ss-page-top\) 0%[\s\S]*?var\(--ss-page-deep\) 100%\)/);
+  assert.match(css, /main>section\{\s*border:0;\s*border-image:none;\s*\}/);
+  assert.match(css, /main>section::before\{content:none\}/);
+  assert.match(css, /main>section#pricing[\s\S]*?background:transparent;\s*background-image:none;/);
+  assert.match(css, /\.site-header \.header-inner\{\s*background:rgba\(217,217,217,/);
+});

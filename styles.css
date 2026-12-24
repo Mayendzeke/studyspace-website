@@ -1573,3 +1573,79 @@ main>section .wrap{position:relative;z-index:1}
   main>section::before{opacity:.55}
   .service-card:hover{transform:none}
 }
+
+
+/* ---------- Seamless full-page Platinum-to-Midnight fog ---------- */
+:root{
+  --ss-page-top:#D9D9D9;
+  --ss-page-deep:#0A1931;
+}
+html{background:var(--ss-page-top)}
+body{
+  background-color:var(--ss-page-deep);
+  background-image:
+    radial-gradient(ellipse 74rem 48rem at 9% 4%,rgba(146,125,245,.17),transparent 76%),
+    radial-gradient(ellipse 70rem 46rem at 93% 27%,rgba(93,69,200,.13),transparent 79%),
+    radial-gradient(ellipse 68rem 52rem at 18% 58%,rgba(82,105,137,.18),transparent 78%),
+    radial-gradient(ellipse 76rem 52rem at 84% 84%,rgba(93,69,200,.11),transparent 80%),
+    linear-gradient(180deg,
+      var(--ss-page-top) 0%,
+      #D5D3DA 12%,
+      #CAC9D3 24%,
+      #B9BDCC 38%,
+      #A3AFC2 52%,
+      #8296AF 66%,
+      #607A97 78%,
+      #3E5877 88%,
+      #203A5A 96%,
+      var(--ss-page-deep) 100%);
+  background-repeat:no-repeat;
+  background-size:100% 100%;
+  background-attachment:scroll;
+}
+.aurora{
+  height:auto;
+  min-height:100vh;
+  background:transparent;
+}
+
+/* Remove decorative section stripes and local colour panels. The shared
+   page gradient and broad radial lights now flow behind every section. */
+main>section{
+  border:0;
+  border-image:none;
+}
+main>section#platform,
+main>section#services,
+main>section#how,
+main>section#mia-guide,
+main>section#pathways,
+main>section#audiences,
+main>section#stories,
+main>section#pricing,
+main>section#get-started,
+main>section#about,
+main>section#faq,
+main>section#contact{
+  background:transparent;
+  background-image:none;
+}
+main>section::before{content:none}
+.site-footer{
+  background:transparent;
+  background-image:none;
+}
+
+/* Keep the top controls on the same softer Platinum surface. */
+.site-header .header-inner{
+  background:rgba(217,217,217,.82);
+}
+.site-header.is-scrolled .header-inner{
+  background:rgba(217,217,217,.94);
+}
+.mobile-nav{background:rgba(217,217,217,.985)}
+.splash{
+  background:
+    radial-gradient(34rem 30rem at 50% 40%,rgba(146,125,245,.16),transparent 74%),
+    #D9D9D9;
+}
