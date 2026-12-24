@@ -103,8 +103,21 @@ with sync_playwright() as p:
     # glow + tilt
     q.evaluate("document.getElementById('services').scrollIntoView()"); q.wait_for_timeout(1400)
     box=q.locator(".service-card").nth(2).bounding_box(); q.mouse.move(box["x"]+box["width"]*.8,box["y"]+box["height"]*.3); q.wait_for_timeout(450)
-    ok("Cursor glow follows the pointer", float(q.evaluate("getComputedStyle(document.getElementById('cursorGlow')).opacity"))>0.5)
-    ok("Service cards tilt in 3D on hover", "perspective" in q.evaluate("document.querySelectorAll('.service-card')[2].style.transform"))
+    pointerState=q.evaluate("""(()=>{
+      const glow=document.getElementById("cursorGlow");
+      const card=document.querySelectorAll(".service-card")[2];
+      return {
+        finePointer:matchMedia("(any-hover:hover) and (any-pointer:fine)").matches,
+        primaryPointer:matchMedia("(hover:hover) and (pointer:fine)").matches,
+        glowDisplay:getComputedStyle(glow).display,
+        glowOpacity:getComputedStyle(glow).opacity,
+        glowInlineOpacity:glow.style.opacity,
+        cardTransform:card.style.transform,
+        cardHover:card.matches(":hover")
+      };
+    })()""")
+    ok("Cursor glow follows the pointer", float(pointerState["glowOpacity"])>0.5, str(pointerState))
+    ok("Service cards tilt in 3D on hover", "perspective" in pointerState["cardTransform"], str(pointerState))
     q.mouse.move(5,5); q.wait_for_timeout(200)
     ok("Tilt resets when the pointer leaves", q.evaluate("document.querySelectorAll('.service-card')[2].style.transform")=="")
     ok("10 learner feature cards present and staff Monitor is separate",
