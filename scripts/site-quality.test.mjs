@@ -119,10 +119,15 @@ test("responsive layout, focus states and reduced motion are all handled", () =>
 test("website splash uses the 3D rounded-square reveal and draws the cap after the colour appears", () => {
   assert.match(html, /class="studyspace-splash-logo"/);
   assert.match(html, /studyspace-logo-cap-top/);
+  const splash = html.match(/<div class="splash"[^>]*>[\\s\\S]*?<\\/div>\\s*<\/div>/)?.[0] ?? html.slice(html.indexOf("splash-mark"), html.indexOf("splash-loader"));
+  assert.match(html, /<strong>Study Space<\/strong>/);
+  assert.doesNotMatch(splash, /Make room for your potential|splash-orbit/);
   assert.match(css, /@keyframes studyspace-cap-draw/);
   assert.match(css, /\.splash \.splash-mark::before/);
   assert.match(css, /@keyframes website-splash-plinth-rise/);
   assert.match(css, /perspective:1000px/);
+  assert.match(css, /Minimal website splash: logo mark, one brand wordmark and one slim loader/);
+  assert.match(css, /\.splash-orbit,\.splash \.splash-mark::after \\{ display:none !important/);
   assert.match(css, /studyspace-logo-background-in \.55s[^}]*\.2s/);
   assert.ok(css.includes(".studyspace-logo-cap-top {animation-duration:.62s;animation-delay:.78s}"));
   assert.match(css, /@media\(prefers-reduced-motion:reduce\)/);
