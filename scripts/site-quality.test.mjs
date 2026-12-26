@@ -301,10 +301,15 @@ test("student feature cards are ordered into complete desktop rows", () => {
     "Classroom & homework support",
     "Messages & learner community",
     "Keep studying, even offline",
-    "Find your school or institution"
+    "Find your school or institution",
+    "Reading library & books",
+    "Notifications & quiet hours"
   ]);
-  assert.equal((services.match(/<article class="service-card/g) ?? []).length, 10);
+  assert.equal((services.match(/<article class="service-card/g) ?? []).length, 12);
   assert.doesNotMatch(services, /Study Space Monitor|Open Monitor/);
+  assert.match(services, /Reading library &amp; books/);
+  assert.match(services, /Notifications &amp; quiet hours/);
+  assert.match(services, /MIΛ encouragement/);
 });
 
 test("desktop and footer navigation expose all three audience paths", () => {
@@ -398,4 +403,18 @@ test("redesigned landing page uses the warm Study Space 3D visual language respo
 test("desktop hero headline stays compact and the student-app preview remains unobscured", () => {
   assert.match(css, /\.hero h1\{\s*max-width:100%;[\s\S]*?font-size:clamp\(3\.35rem,4\.8vw,4\.65rem\)/);
   assert.match(css, /\.hero-stage \.device::before\{\s*display:none!important;?\s*\}/);
+});
+
+
+test("the hero displays the real app screenshot without a glass glare layer", () => {
+  const hero = html.match(/<div class="hero-stage"[\\s\\S]*?<\\/div>\\s*<\\/div>\\s*<\\/div>/)?.[0] ?? "";
+  assert.match(hero, /class="device"/);
+  assert.doesNotMatch(hero, /class="device glass-strong"/);
+  assert.match(css, /\\.hero-stage \\.device::before,[\\s\\S]*?display:none!important/);
+});
+
+test("reading library and notification settings are described without claiming closed-app push delivery", () => {
+  assert.match(html, /Reading library &amp; books/);
+  assert.match(html, /Notifications &amp; quiet hours/);
+  assert.match(html, /Alerts while the app is fully closed require a separate push service/);
 });
