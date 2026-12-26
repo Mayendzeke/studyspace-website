@@ -88,7 +88,7 @@ test("public website follows the shared 3D neumorphic material system", () => {
 
 test("public website keeps a light glass touch on the header and selected panels", () => {
   assert.match(css, /\.glass,\.glass-strong\{[\s\S]*?blur\(9px\)/);
-  assert.match(css, /\.site-header \.header-inner[\s\S]*?blur\(10px\)/);
+  assert.match(css, /\.site-header \.header-bar[\s\S]*?blur\(11px\)/);
   assert.match(css, /\.mobile-nav[\s\S]*?blur\(10px\)/);
   assert.match(css, /prefers-reduced-transparency:reduce/);
   assert.match(css, /--night:#D9D9D9/);
