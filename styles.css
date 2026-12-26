@@ -2556,6 +2556,7 @@ body.nav-open::after{
 }
 @media(max-width:1200px){
   .site-header .header-bar{display:none}
+  .site-header .desktop-nav,.site-header .header-actions{display:none}
   .site-header .menu-toggle{display:block}
 }
 @media(max-width:760px){
