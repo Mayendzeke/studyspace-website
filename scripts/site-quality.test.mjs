@@ -397,5 +397,5 @@ test("redesigned landing page uses the warm Study Space 3D visual language respo
 
 test("desktop hero headline stays compact and the student-app preview remains unobscured", () => {
   assert.match(css, /\.hero h1\{\s*max-width:100%;[\s\S]*?font-size:clamp\(3\.35rem,4\.8vw,4\.65rem\)/);
-  assert.match(css, /\.hero-stage \.device::before\{\s*display:none!important;\s*\}/);
+  assert.match(css, /\.hero-stage \.device::before\{\s*display:none!important;?\s*\}/);
 });
