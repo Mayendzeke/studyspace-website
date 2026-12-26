@@ -312,7 +312,7 @@ test("desktop and footer navigation expose all three audience paths", () => {
     assert.match(html, new RegExp('href="#audiences" data-audience="' + audience + '"'));
   }
   assert.match(html, /Monitor \(staff\)/);
-  assert.match(script, /min-width: 1081px/);
+  assert.match(script, /min-width: 1201px/);
 });
 
 test("pricing notice spans the pricing section rather than sitting inside the heading column", () => {
@@ -344,14 +344,22 @@ test("all primary page destinations are grouped in the correct order", () => {
 });
 
 
-test("header rests on the logo mark alone and keeps navigation and CTA unwrapped", () => {
-  assert.match(css, /@media \(min-width:1081px\)[\s\S]*?\.header-inner \.desktop-nav a[\s\S]*?white-space:nowrap/);
-  assert.match(css, /\.header-inner \.header-actions \.button[\s\S]*?white-space:nowrap/);
+test("the logo sits at the far left outside a content-sized navigation bar", () => {
+  assert.match(css, /\\.site-header \\.header-bar\\{[\\s\\S]*?width:max-content/);
+  assert.match(css, /\\.desktop-nav a\\{[\\s\\S]*?white-space:nowrap/);
+  assert.match(css, /\\.header-actions \\.button\\{[\\s\\S]*?white-space:nowrap/);
+  assert.match(css, /@media\\(max-width:1200px\\)[\\s\\S]*?\\.site-header \\.header-bar\\{display:none/);
   const headerStart = html.indexOf('<header class="site-header"');
   const headerEnd = html.indexOf("</header>", headerStart);
   const header = html.slice(headerStart, headerEnd);
-  assert.match(header, /class="brand header-logo-only"/);
-  assert.doesNotMatch(header, /brand-copy|studyspace\s*<span/i);
-  assert.match(html, /<b>Study Space<\/b>/);
-  assert.match(html, /Make room for your potential\./);
+  const logoPosition = header.indexOf('class="brand header-logo-only"');
+  const barPosition = header.indexOf('class="header-bar"');
+  assert.ok(logoPosition >= 0 && barPosition > logoPosition, "logo must appear before the nav bar");
+  const bar = header.slice(barPosition, header.indexOf('</div>', barPosition));
+  assert.doesNotMatch(bar, /header-logo-only|favicon\\.svg/);
+  assert.match(bar, /class="desktop-nav"/);
+  assert.match(bar, /class="header-actions"/);
+  assert.match(header, /id="menuToggle"/);
+  assert.match(html, /<b>Study Space<\\/b>/);
+  assert.match(html, /Make room for your potential\\./);
 });
