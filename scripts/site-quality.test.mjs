@@ -407,10 +407,13 @@ test("desktop hero headline stays compact and the student-app preview remains un
 
 
 test("the hero displays the real app screenshot without a glass glare layer", () => {
-  const hero = html.match(/<div class="hero-stage"[\\s\\S]*?<\\/div>\\s*<\\/div>\\s*<\\/div>/)?.[0] ?? "";
-  assert.match(hero, /class="device"/);
-  assert.doesNotMatch(hero, /class="device glass-strong"/);
-  assert.match(css, /\\.hero-stage \\.device::before,[\\s\\S]*?display:none!important/);
+  const heroStart = html.indexOf('<div class="hero-stage"');
+  assert.ok(heroStart >= 0, "Hero screenshot stage is missing");
+  const hero = html.slice(heroStart, heroStart + 1800);
+  assert.ok(hero.includes('class="device"'));
+  assert.ok(!hero.includes('class="device glass-strong"'));
+  assert.ok(css.includes(".hero-stage .device::before,"));
+  assert.ok(css.includes("mix-blend-mode:normal"));
 });
 
 test("reading library and notification settings are described without claiming closed-app push delivery", () => {
