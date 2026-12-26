@@ -17,14 +17,11 @@ with sync_playwright() as p:
         q.on("pageerror",lambda e: q.errs.append(str(e))); q.on("console",lambda m: q.errs.append(m.text) if m.type=="error" else None)
         return c,q
     def ready(q): q.goto(B); q.wait_for_selector("body.splash-dismissed",timeout=8000); q.wait_for_timeout(500)
-    def capture_visual(q,name,full_page=False):
-        q.screenshot(path=os.path.join(VISUAL_DIR,name),full_page=full_page,animations="disabled")
+    def capture_visual(q,name):
+        q.screenshot(path=os.path.join(VISUAL_DIR,name),animations="disabled")
     # --- desktop ---
     c,q=page(); ready(q)
     capture_visual(q,"desktop-hero.png")
-    q.evaluate("""async()=>{const imgs=[...document.images];imgs.forEach(i=>i.loading="eager");await Promise.all(imgs.map(i=>i.decode().catch(()=>{}))) }""")
-    q.wait_for_timeout(350)
-    capture_visual(q,"desktop-full-page.png",full_page=True)
     ok("Splash plays then hides, header logo present", q.evaluate("getComputedStyle(document.getElementById('splash')).visibility")=="hidden" and q.locator(".site-header .brand-mark img").count()==1)
     # Desktop geometry and the shared Study Space dimensional design.
     design=q.evaluate("""(()=>{
@@ -91,10 +88,13 @@ with sync_playwright() as p:
         d.locator("summary").click()
     ok(f"All {n} FAQ items open and close", opened==n==14, f"{opened}/{n}")
     # pricing links
+    q.evaluate("document.getElementById('pricing').scrollIntoView({block:'start'})"); q.wait_for_timeout(350)
+    capture_visual(q,"desktop-pricing.png")
     pl=q.evaluate("[...document.querySelectorAll('.price-card a')].map(a=>a.href)")
     ok("3 pricing plans each link to WhatsApp", len(pl)==3 and all("wa.me/26879940955" in x for x in pl))
     # contact form
     q.evaluate("document.getElementById('contact').scrollIntoView()"); q.wait_for_timeout(300)
+    capture_visual(q,"desktop-contact.png")
     nav=[]; q.evaluate("window.__nav=[]; window.open=(u)=>{window.__nav.push(u)}; 0")
     q.click("#contactForm button[type=submit]"); q.wait_for_timeout(200)
     ok("Form blocks submit when empty", q.evaluate("!document.getElementById('contactForm').checkValidity()") and q.evaluate("window.__nav.length")==0)
@@ -120,6 +120,7 @@ with sync_playwright() as p:
     ok("Back-to-top returns to the top", q.evaluate("window.scrollY")<20)
     # glow + tilt
     q.evaluate("document.getElementById('services').scrollIntoView()"); q.wait_for_timeout(900)
+    capture_visual(q,"desktop-services.png")
     hover_card=q.locator("#services .service-card").nth(2)
     hover_card.scroll_into_view_if_needed(); q.wait_for_timeout(350)
     box=hover_card.bounding_box(); q.mouse.move(box["x"]+box["width"]*.8,box["y"]+box["height"]*.3); q.wait_for_timeout(450)
@@ -149,9 +150,8 @@ with sync_playwright() as p:
     # --- tablet: header switches to the drawer before links become cramped ---
     ct,qt=page(820,1180); ready(qt)
     capture_visual(qt,"tablet-hero.png")
-    qt.evaluate("""async()=>{const imgs=[...document.images];imgs.forEach(i=>i.loading="eager");await Promise.all(imgs.map(i=>i.decode().catch(()=>{}))) }""")
-    qt.wait_for_timeout(350)
-    capture_visual(qt,"tablet-full-page.png",full_page=True)
+    qt.evaluate("document.getElementById('services').scrollIntoView({block:'start'})"); qt.wait_for_timeout(350)
+    capture_visual(qt,"tablet-services.png")
     tablet=qt.evaluate("""(()=>{
       const nav=getComputedStyle(document.querySelector('.desktop-nav'));
       const menu=getComputedStyle(document.querySelector('#menuToggle'));
@@ -173,9 +173,12 @@ with sync_playwright() as p:
     # --- mobile ---
     c,q=page(390,844,has_touch=True,is_mobile=True); ready(q)
     capture_visual(q,"mobile-hero.png")
-    q.evaluate("""async()=>{const imgs=[...document.images];imgs.forEach(i=>i.loading="eager");await Promise.all(imgs.map(i=>i.decode().catch(()=>{}))) }""")
-    q.wait_for_timeout(350)
-    capture_visual(q,"mobile-full-page.png",full_page=True)
+    for section,name in [("services","mobile-services.png"),("pricing","mobile-pricing.png"),("contact","mobile-contact.png")]:
+        q.evaluate(f"document.getElementById('{section}').scrollIntoView({{block:'start'}})")
+        q.wait_for_timeout(350)
+        capture_visual(q,name)
+    q.evaluate("window.scrollTo(0,0)")
+    q.wait_for_timeout(300)
     links=q.evaluate("[...document.querySelectorAll('#mobileNav .mobile-nav-links a')].map(a=>a.getAttribute('href'))")
     ok("Drawer lists every section (incl. Reviews, About)", all(x in links for x in ["#platform","#services","#pathways","#pricing","#stories","#about","#faq","#contact"]), str(links))
     q.tap("#menuToggle"); q.wait_for_timeout(450)
