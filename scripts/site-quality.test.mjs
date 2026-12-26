@@ -207,7 +207,7 @@ test("the public website uses the approved Platinum canvas and logo-derived pale
   assert.match(css, /--violet-deep:#5D45C8/);
   assert.match(css, /--platinum:#D9D9D9/);
   assert.match(css, /--navy:#0A1931/);
-  assert.ok(html.includes('name="theme-color" content="#D9D9D9"'));
+  assert.ok(html.includes('name="theme-color" content="#F4F0EC"'));
   assert.match(css, /--studyspace-platinum:#D9D9D9/);
   assert.match(css, /:where\(input,select,textarea\)\{\s*background-color:var\(--studyspace-platinum\)/);
 });
@@ -246,7 +246,7 @@ test("the full homepage uses a seamless Platinum-to-Midnight fog background with
   assert.match(css, /main>section\{\s*border:0;\s*border-image:none;\s*\}/);
   assert.match(css, /main>section::before\{content:none\}/);
   assert.match(css, /main>section#pricing[\s\S]*?background:transparent;\s*background-image:none;/);
-  assert.match(css, /\.site-header \.header-inner\{\s*background:rgba\(217,217,217,/);
+  assert.match(css, /\.site-header \.header-bar\{[\s\S]*?background:rgba\(217,217,217,/);
 });
 
 
@@ -312,7 +312,7 @@ test("desktop and footer navigation expose all three audience paths", () => {
     assert.match(html, new RegExp('href="#audiences" data-audience="' + audience + '"'));
   }
   assert.match(html, /Monitor \(staff\)/);
-  assert.match(script, /min-width: 1081px/);
+  assert.match(script, /min-width: 1201px/);
 });
 
 test("pricing notice spans the pricing section rather than sitting inside the heading column", () => {
@@ -344,14 +344,21 @@ test("all primary page destinations are grouped in the correct order", () => {
 });
 
 
-test("header rests on the logo mark alone and keeps navigation and CTA unwrapped", () => {
-  assert.match(css, /@media \(min-width:1081px\)[\s\S]*?\.header-inner \.desktop-nav a[\s\S]*?white-space:nowrap/);
-  assert.match(css, /\.header-inner \.header-actions \.button[\s\S]*?white-space:nowrap/);
+test("the logo sits at the far left outside a content-sized navigation bar", () => {
+  assert.ok(css.includes(".site-header .header-bar{"));
+  assert.ok(css.includes("width:max-content;"));
+  assert.ok(css.includes("@media(max-width:1200px)"));
   const headerStart = html.indexOf('<header class="site-header"');
   const headerEnd = html.indexOf("</header>", headerStart);
   const header = html.slice(headerStart, headerEnd);
-  assert.match(header, /class="brand header-logo-only"/);
-  assert.doesNotMatch(header, /brand-copy|studyspace\s*<span/i);
-  assert.match(html, /<b>Study Space<\/b>/);
-  assert.match(html, /Make room for your potential\./);
+  const logoPosition = header.indexOf('class="brand header-logo-only"');
+  const barPosition = header.indexOf('class="header-bar"');
+  assert.ok(logoPosition >= 0 && barPosition > logoPosition, "logo must appear before the nav bar");
+  const bar = header.slice(barPosition, header.indexOf('</div>', barPosition));
+  assert.doesNotMatch(bar, /header-logo-only|favicon\.svg/);
+  assert.ok(bar.includes('class="desktop-nav"'));
+  assert.ok(bar.includes('class="header-actions"'));
+  assert.ok(header.includes('id="menuToggle"'));
+  assert.ok(html.includes("<b>Study Space</b>"));
+  assert.ok(html.includes("Make room for your potential."));
 });
