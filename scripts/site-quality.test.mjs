@@ -377,7 +377,7 @@ test("hero is simplified around one offer, one clear message and one product pre
   assert.match(hero, /Complimentary learner access through 31 January 2027/);
   assert.match(hero, /7-day \(168-hour\) trial/);
   assert.equal((hero.match(/class="device-shot"/g) ?? []).length, 1);
-  assert.match(hero, /class="float-mia"/);
+  assert.match(hero, /class="[^"]*\\bfloat-mia\\b/);
   assert.doesNotMatch(hero, /What could we do first to get the term with x on its own/);
 });
 
