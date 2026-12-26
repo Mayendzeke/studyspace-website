@@ -86,7 +86,7 @@ with sync_playwright() as p:
         d=q.locator(".faq-item").nth(i); d.locator("summary").click(); q.wait_for_timeout(60)
         if d.evaluate("e=>e.open && e.querySelector('.faq-answer').offsetHeight>0"): opened+=1
         d.locator("summary").click()
-    ok(f"All {n} FAQ items open and close", opened==n==14, f"{opened}/{n}")
+    ok(f"All {n} FAQ items open and close", opened==n==15, f"{opened}/{n}")
     # pricing links
     q.evaluate("document.getElementById('pricing').scrollIntoView({block:'start'})"); q.wait_for_timeout(350)
     capture_visual(q,"desktop-pricing.png")
@@ -142,7 +142,7 @@ with sync_playwright() as p:
     q.mouse.move(5,5); q.wait_for_timeout(200)
     ok("Tilt resets when the pointer leaves", q.evaluate("document.querySelectorAll('.service-card')[2].style.transform")=="")
     ok("10 learner feature cards present and staff Monitor is separate",
-       q.locator("#services .service-card").count()==10
+       q.locator("#services .service-card").count()==12
        and q.locator("#services").get_by_text("Study Space Monitor").count()==0
        and q.locator(".footer-nav").get_by_text("Monitor (staff)").count()==1)
     ok("Footer year is automatic", q.inner_text("#year")==str(__import__('datetime').date.today().year))
