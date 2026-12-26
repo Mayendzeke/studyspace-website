@@ -1,6 +1,8 @@
-import sys, threading, functools, http.server, socketserver, json, re
+import sys, os, threading, functools, http.server, socketserver, json, re
 from playwright.sync_api import sync_playwright
 ROOT=sys.argv[1] if len(sys.argv)>1 else "/home/claude/studyspace-website"
+VISUAL_DIR=os.path.join(ROOT,"artifacts","visual-review")
+os.makedirs(VISUAL_DIR,exist_ok=True)
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a): pass
 socketserver.TCPServer.allow_reuse_address=True
@@ -15,8 +17,14 @@ with sync_playwright() as p:
         q.on("pageerror",lambda e: q.errs.append(str(e))); q.on("console",lambda m: q.errs.append(m.text) if m.type=="error" else None)
         return c,q
     def ready(q): q.goto(B); q.wait_for_selector("body.splash-dismissed",timeout=8000); q.wait_for_timeout(500)
+    def capture_visual(q,name,full_page=False):
+        q.screenshot(path=os.path.join(VISUAL_DIR,name),full_page=full_page,animations="disabled")
     # --- desktop ---
     c,q=page(); ready(q)
+    capture_visual(q,"desktop-hero.png")
+    q.evaluate("""async()=>{const imgs=[...document.images];imgs.forEach(i=>i.loading="eager");await Promise.all(imgs.map(i=>i.decode().catch(()=>{}))) }""")
+    q.wait_for_timeout(350)
+    capture_visual(q,"desktop-full-page.png",full_page=True)
     ok("Splash plays then hides, header logo present", q.evaluate("getComputedStyle(document.getElementById('splash')).visibility")=="hidden" and q.locator(".site-header .brand-mark img").count()==1)
     # Desktop geometry and the shared Study Space dimensional design.
     design=q.evaluate("""(()=>{
@@ -140,6 +148,10 @@ with sync_playwright() as p:
     ok("No JavaScript errors on desktop", not q.errs, str(q.errs[:2])); c.close()
     # --- tablet: header switches to the drawer before links become cramped ---
     ct,qt=page(820,1180); ready(qt)
+    capture_visual(qt,"tablet-hero.png")
+    qt.evaluate("""async()=>{const imgs=[...document.images];imgs.forEach(i=>i.loading="eager");await Promise.all(imgs.map(i=>i.decode().catch(()=>{}))) }""")
+    qt.wait_for_timeout(350)
+    capture_visual(qt,"tablet-full-page.png",full_page=True)
     tablet=qt.evaluate("""(()=>{
       const nav=getComputedStyle(document.querySelector('.desktop-nav'));
       const menu=getComputedStyle(document.querySelector('#menuToggle'));
@@ -160,6 +172,10 @@ with sync_playwright() as p:
     ok("Offline then online banners appear", "Connection lost" in off and "Back online" in on, f"{off[:16]!r} / {on[:12]!r}"); c.close()
     # --- mobile ---
     c,q=page(390,844,has_touch=True,is_mobile=True); ready(q)
+    capture_visual(q,"mobile-hero.png")
+    q.evaluate("""async()=>{const imgs=[...document.images];imgs.forEach(i=>i.loading="eager");await Promise.all(imgs.map(i=>i.decode().catch(()=>{}))) }""")
+    q.wait_for_timeout(350)
+    capture_visual(q,"mobile-full-page.png",full_page=True)
     links=q.evaluate("[...document.querySelectorAll('#mobileNav .mobile-nav-links a')].map(a=>a.getAttribute('href'))")
     ok("Drawer lists every section (incl. Reviews, About)", all(x in links for x in ["#platform","#services","#pathways","#pricing","#stories","#about","#faq","#contact"]), str(links))
     q.tap("#menuToggle"); q.wait_for_timeout(450)
