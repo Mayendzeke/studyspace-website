@@ -24,9 +24,14 @@ with sync_playwright() as p:
       const button=document.querySelector('.button-primary');
       const panel=document.querySelector('#panel-start');
       const cs=getComputedStyle(card), bs=getComputedStyle(button), ps=getComputedStyle(panel);
-      const nav=document.querySelector('.desktop-nav').getBoundingClientRect();
-      const brand=document.querySelector('.site-header .brand').getBoundingClientRect();
-      const actions=document.querySelector('.header-actions').getBoundingClientRect();
+      const navEl=document.querySelector('.desktop-nav');
+      const brandEl=document.querySelector('.site-header .brand');
+      const actionsEl=document.querySelector('.header-actions');
+      const barEl=document.querySelector('.header-bar');
+      const nav=navEl.getBoundingClientRect();
+      const brand=brandEl.getBoundingClientRect();
+      const actions=actionsEl.getBoundingClientRect();
+      const bar=barEl.getBoundingClientRect();
       const cards=[...document.querySelectorAll('#services .service-card')].map(e=>e.getBoundingClientRect());
       const rows=[...new Set(cards.map(r=>Math.round(r.top)))];
       const overlap=cards.some((a,i)=>cards.slice(i+1).some(b=>a.left<b.right-1&&a.right>b.left+1&&a.top<b.bottom-1&&a.bottom>b.top+1));
@@ -37,6 +42,9 @@ with sync_playwright() as p:
         buttonMotion:parseFloat(bs.transitionDuration)>0.05,
         panelAnimation:ps.animationName!=='none',
         headerSeparated:brand.right<=nav.left+2&&nav.right<=actions.left+2,
+        logoOutsideBar:!barEl.contains(brandEl)&&brand.right<bar.left,
+        headerBarFits:bar.width<=innerWidth&&barEl.scrollWidth<=barEl.clientWidth+2,
+        navAndActionsInsideBar:barEl.contains(navEl)&&barEl.contains(actionsEl),
         gridRows:rows.length,
         gridOverlap:overlap,
         noPageOverflow:document.documentElement.scrollWidth<=innerWidth,
@@ -46,6 +54,8 @@ with sync_playwright() as p:
     ok("3D cards use raised surfaces, rounded corners and preserved depth", design["card3d"] and design["cardShadow"] and design["cardRadius"], str(design))
     ok("Buttons and tab panels have purposeful transitions", design["buttonMotion"] and design["panelAnimation"], str(design))
     ok("Desktop header groups do not overlap", design["headerSeparated"], str(design))
+    ok("Logo stays on the far left outside the navigation bar", design["logoOutsideBar"], str(design))
+    ok("Navigation bar fits its links and account actions", design["headerBarFits"] and design["navAndActionsInsideBar"], str(design))
     ok("Feature cards form four balanced, non-overlapping rows", design["gridRows"]==4 and not design["gridOverlap"], str(design))
     ok("Desktop sections fit the viewport without horizontal overflow", design["noPageOverflow"] and design["sectionsFit"], str(design))
     # nav links scroll to their sections
