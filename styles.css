@@ -3800,3 +3800,17 @@ body{
     background:#F4F0EC;
   }
 }
+
+
+/* Desktop hero correction from rendered screenshot review.
+   Let the headline occupy the actual copy column and keep the product screen clear. */
+@media(min-width:1081px){
+  .hero-grid{
+    grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);
+  }
+  .hero h1{
+    max-width:100%;
+    font-size:clamp(3.35rem,4.8vw,4.65rem);
+  }
+}
+.hero-stage .device::before{display:none!important}
