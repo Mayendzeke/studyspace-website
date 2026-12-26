@@ -362,3 +362,31 @@ test("the logo sits at the far left outside a content-sized navigation bar", () 
   assert.ok(html.includes("<b>Study Space</b>"));
   assert.ok(html.includes("Make room for your potential."));
 });
+
+
+test("hero is simplified around one offer, one clear message and one product preview", () => {
+  const hero = html.match(/<section class="hero"[\\s\\S]*?<\\/section>/)?.[0] ?? "";
+  assert.ok(hero, "Hero section missing");
+  assert.match(hero, /class="hero-announcement"/);
+  assert.match(hero, /class="hero-eyebrow"/);
+  assert.doesNotMatch(hero, /class="hero-pill/);
+  assert.match(hero, /Make room for <span>your potential\\.<\\/span>/);
+  assert.match(hero, /Complimentary learner access through 31 January 2027/);
+  assert.match(hero, /7-day \\(168-hour\\) trial/);
+  assert.equal((hero.match(/class="device-shot"/g) ?? []).length, 1);
+  assert.match(hero, /class="float-mia"/);
+  assert.doesNotMatch(hero, /What could we do first to get the term with x on its own/);
+});
+
+test("redesigned landing page uses the warm Study Space 3D visual language responsively", () => {
+  for (const selector of [".hero-eyebrow", ".hero-announcement", ".hero-visual-orbit", ".hero-trust-chip"]) {
+    assert.ok(css.includes(selector), "Missing redesigned hero treatment: " + selector);
+  }
+  assert.match(css, /\.hero-stage[\\s\\S]*?perspective:/);
+  assert.match(css, /\.hero-announcement[\\s\\S]*?border-radius:/);
+  assert.match(css, /\.site-header \\.header-bar[\\s\\S]*?width:max-content/);
+  assert.match(css, /@media\\(max-width:980px\\)/);
+  assert.match(css, /@media\\(max-width:640px\\)/);
+  assert.match(css, /@media\\(prefers-reduced-motion:reduce\\)/);
+  assert.match(css, /:focus-visible/);
+});
