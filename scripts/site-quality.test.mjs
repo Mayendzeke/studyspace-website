@@ -246,7 +246,7 @@ test("the full homepage uses a seamless Platinum-to-Midnight fog background with
   assert.match(css, /main>section\{\s*border:0;\s*border-image:none;\s*\}/);
   assert.match(css, /main>section::before\{content:none\}/);
   assert.match(css, /main>section#pricing[\s\S]*?background:transparent;\s*background-image:none;/);
-  assert.match(css, /\.site-header \.header-inner\{\s*background:rgba\(217,217,217,/);
+  assert.match(css, /\.site-header \.header-bar\{[\s\S]*?background:rgba\(217,217,217,/);
 });
 
 
