@@ -63,6 +63,9 @@
     menuToggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
     syncDrawerFocus(open);
     if (open) {
+      // Force the visibility/transform styles to apply before focusing content
+      // inside the panel; otherwise some mobile browsers keep focus on the toggle.
+      mobileNav.getBoundingClientRect();
       drawerLinks()[0]?.focus({ preventScroll: true });
     } else if (returnFocus) {
       menuToggle.focus({ preventScroll: true });
