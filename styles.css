@@ -3971,3 +3971,16 @@ main>section#pricing{
 .mobile-nav.open .mobile-nav-actions a{
   visibility:visible!important;
 }
+
+/* The drawer fades in, but its controls must be usable from the first frame. */
+.mobile-nav.open{
+  opacity:1;
+  visibility:visible;
+  pointer-events:auto;
+}
+.mobile-nav.open .mobile-nav-links,
+.mobile-nav.open .mobile-nav-links a,
+.mobile-nav.open .mobile-nav-actions,
+.mobile-nav.open .mobile-nav-actions a{
+  visibility:visible!important;
+}
