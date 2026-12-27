@@ -429,3 +429,8 @@ test("mobile hero prioritises the product preview without hiding safeguarding in
   assert.ok(css.includes(".hero-actions{grid-template-columns:repeat(2,minmax(0,1fr))"));
   assert.ok(css.includes(".hero-trust-row{display:none}"));
 });
+
+
+test("pricing section keeps light copy on a dark local surface", () => {
+  assert.match(css, /main>section#pricing\{[\s\S]*?background-color:#263653;[\s\S]*?linear-gradient\(180deg,#263653 0%,#152744 31%,#0A1931 100%\)/);
+});
