@@ -190,7 +190,11 @@ with sync_playwright() as p:
           shift: event.shiftKey,
           activeId: document.activeElement?.id || "",
           activeHref: document.activeElement?.getAttribute("href") || "",
-          activeTag: document.activeElement?.tagName || ""
+          activeTag: document.activeElement?.tagName || "",
+          defaultPrevented: event.defaultPrevented,
+          drawerOpen: document.getElementById("mobileNav")?.classList.contains("open"),
+          drawerVisibility: getComputedStyle(document.getElementById("mobileNav")).visibility,
+          firstVisibility: getComputedStyle(document.querySelector("#mobileNav .mobile-nav-links a")).visibility
         });
       }, true);
     }""")
@@ -215,6 +219,13 @@ with sync_playwright() as p:
               activeHref:document.activeElement?.getAttribute('href')||'',activeTag:document.activeElement?.tagName||'',
               firstTabIndex:first?.tabIndex,probe:window.__navFocusProbe};
     })()""")
+    direct_focus=q.evaluate("""(() => {
+      const first=document.querySelector('#mobileNav .mobile-nav-links a');
+      first?.focus({preventScroll:true});
+      return {activeIsFirst:document.activeElement===first,visibility:getComputedStyle(document.getElementById('mobileNav')).visibility,
+              firstVisibility:first?getComputedStyle(first).visibility:null,tabIndex:first?.tabIndex};
+    })()""")
+    print("MOBILE DRAWER FOCUS DIAGNOSTIC:", tab_state, "DIRECT FOCUS:", direct_focus)
     ok("Tab from the menu toggle enters the first drawer link",
        tab_state["activeIsFirst"], str(tab_state))
     q.keyboard.press("Shift+Tab")
