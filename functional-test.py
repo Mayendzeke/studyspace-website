@@ -88,18 +88,18 @@ with sync_playwright() as p:
         d.locator("summary").click()
     ok(f"All {n} FAQ items open and close", opened==n==15, f"{opened}/{n}")
     # pricing links
-    q.evaluate("document.getElementById('pricing').scrollIntoView({behavior:'instant',block:'start'})"); q.wait_for_timeout(200)
+    q.evaluate("document.getElementById('pricing').scrollIntoView({behavior:'instant',block:'start'})"); q.wait_for_timeout(650)
     capture_visual(q,"desktop-pricing.png")
     pl=q.evaluate("[...document.querySelectorAll('.price-card a')].map(a=>a.href)")
     ok("3 pricing plans each link to WhatsApp", len(pl)==3 and all("wa.me/26879940955" in x for x in pl))
     # contact form
-    q.evaluate("document.getElementById('contact').scrollIntoView({behavior:'instant',block:'start'})"); q.wait_for_timeout(200)
+    q.evaluate("document.getElementById('contact').scrollIntoView({behavior:'instant',block:'start'})"); q.wait_for_timeout(650)
     capture_visual(q,"desktop-contact.png")
     nav=[]; q.evaluate("window.__nav=[]; window.open=(u)=>{window.__nav.push(u)}; 0")
-    q.click("#contactForm button[type=submit]"); q.wait_for_timeout(200)
+    q.click("#contactForm button[type=submit]"); q.wait_for_timeout(650)
     ok("Form blocks submit when empty", q.evaluate("!document.getElementById('contactForm').checkValidity()") and q.evaluate("window.__nav.length")==0)
     q.fill("#contactName","Test Parent"); q.fill("#contactEmail","test@example.com"); q.select_option("#contactRole","Parent or guardian"); q.fill("#contactMessage","How do I register my child?")
-    q.click("#contactWhatsApp"); q.wait_for_timeout(200)
+    q.click("#contactWhatsApp"); q.wait_for_timeout(650)
     wa=q.evaluate("window.__nav[0]||''")
     ok("'Send on WhatsApp' builds the right wa.me message", wa.startswith("https://wa.me/26879940955?text=") and "Test%20Parent" in wa and "register%20my%20child" in wa)
     c2,q2=page(); ready(q2); q2.evaluate("document.getElementById('contact').scrollIntoView()")
@@ -119,7 +119,7 @@ with sync_playwright() as p:
     q.click("#backTop"); q.wait_for_timeout(1200)
     ok("Back-to-top returns to the top", q.evaluate("window.scrollY")<20)
     # glow + tilt
-    q.evaluate("document.getElementById('services').scrollIntoView({behavior:'instant',block:'start'})"); q.wait_for_timeout(250)
+    q.evaluate("document.getElementById('services').scrollIntoView({behavior:'instant',block:'start'})"); q.wait_for_timeout(650)
     capture_visual(q,"desktop-services.png")
     hover_card=q.locator("#services .service-card").nth(2)
     hover_card.scroll_into_view_if_needed(); q.wait_for_timeout(350)
@@ -139,7 +139,7 @@ with sync_playwright() as p:
     })()""")
     ok("Cursor glow follows the pointer", float(pointerState["glowOpacity"])>0.5, str(pointerState))
     ok("Service cards tilt in 3D on hover", "perspective" in pointerState["cardTransform"], str(pointerState))
-    q.mouse.move(5,5); q.wait_for_timeout(200)
+    q.mouse.move(5,5); q.wait_for_timeout(650)
     ok("Tilt resets when the pointer leaves", q.evaluate("document.querySelectorAll('.service-card')[2].style.transform")=="")
     ok("12 learner feature cards present and staff Monitor is separate",
        q.locator("#services .service-card").count()==12
@@ -175,7 +175,7 @@ with sync_playwright() as p:
     capture_visual(q,"mobile-hero.png")
     for section,name in [("services","mobile-services.png"),("pricing","mobile-pricing.png"),("contact","mobile-contact.png")]:
         q.evaluate(f"document.getElementById('{section}').scrollIntoView({{behavior:'instant',block:'start'}})")
-        q.wait_for_timeout(200)
+        q.wait_for_timeout(650)
         capture_visual(q,name)
     q.evaluate("window.scrollTo({top:0,behavior:'instant'})")
     q.wait_for_timeout(300)
