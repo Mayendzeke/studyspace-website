@@ -141,6 +141,7 @@ with sync_playwright() as p:
     ok("Service cards tilt in 3D on hover", "perspective" in pointerState["cardTransform"], str(pointerState))
     q.mouse.move(5,5); q.wait_for_timeout(650)
     ok("Tilt resets when the pointer leaves", q.evaluate("document.querySelectorAll('.service-card')[2].style.transform")=="")
+    ok("Hero uses one Student app screen without floating image overlays", q.locator("#heroStage .device-shot").count()==1 and q.locator("#heroStage .float-plan, #heroStage .float-mia").count()==0)
     ok("12 learner feature cards present and staff Monitor is separate",
        q.locator("#services .service-card").count()==12
        and q.locator("#services").get_by_text("Study Space Monitor").count()==0
