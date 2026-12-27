@@ -52,14 +52,18 @@
   const menuToggle = doc.getElementById("menuToggle");
   const mobileNav = doc.getElementById("mobileNav");
   const drawerLinks = () => [...(mobileNav?.querySelectorAll("a[href]") ?? [])];
+  const syncDrawerFocus = open => {
+    drawerLinks().forEach(link => link.setAttribute("tabindex", open ? "0" : "-1"));
+  };
   const setMenu = (open, returnFocus = false) => {
     if (!menuToggle || !mobileNav) return;
     mobileNav.classList.toggle("open", open);
     doc.body.classList.toggle("nav-open", open);
     menuToggle.setAttribute("aria-expanded", String(open));
     menuToggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+    syncDrawerFocus(open);
     if (open) {
-      requestAnimationFrame(() => drawerLinks()[0]?.focus({ preventScroll: true }));
+      drawerLinks()[0]?.focus({ preventScroll: true });
     } else if (returnFocus) {
       menuToggle.focus({ preventScroll: true });
     }
@@ -69,6 +73,7 @@
     setMenu(opening, !opening);
   });
   mobileNav?.querySelectorAll("a").forEach(link => link.addEventListener("click", () => setMenu(false, true)));
+  syncDrawerFocus(false);
   doc.addEventListener("keydown", event => {
     if (!mobileNav?.classList.contains("open")) return;
     if (event.key === "Escape") {
@@ -97,15 +102,6 @@
       doc.querySelector(".desktop-nav a")?.focus({ preventScroll: true });
     }
   });
-  // Keep links out of the tab order while the drawer is closed.
-  const syncDrawerFocus = () => {
-    const open = mobileNav?.classList.contains("open");
-    mobileNav?.querySelectorAll("a").forEach(a => a.setAttribute("tabindex", open ? "0" : "-1"));
-  };
-  if (mobileNav) {
-    new MutationObserver(syncDrawerFocus).observe(mobileNav, { attributes: true, attributeFilter: ["class"] });
-    syncDrawerFocus();
-  }
 
   /* ---------- Accessible tabs (product showcase and audience switcher) ---------- */
   const initTabs = root => {
