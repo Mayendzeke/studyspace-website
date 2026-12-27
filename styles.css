@@ -3962,3 +3962,12 @@ main>section#pricing{
 @media(max-width:560px){
   .hero-stage{padding:12px 0 10px}
 }
+
+
+/* Keep the mobile drawer links focusable as soon as the panel opens. */
+.mobile-nav.open .mobile-nav-links,
+.mobile-nav.open .mobile-nav-links a,
+.mobile-nav.open .mobile-nav-actions,
+.mobile-nav.open .mobile-nav-actions a{
+  visibility:visible!important;
+}
