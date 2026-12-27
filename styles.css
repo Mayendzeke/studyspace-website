@@ -3984,3 +3984,10 @@ main>section#pricing{
 .mobile-nav.open .mobile-nav-actions a{
   visibility:visible!important;
 }
+/* Keep the long contact address readable as one line on narrow phones. */
+#contact .contact-email{
+  font-size:clamp(.78rem,3.6vw,.94rem);
+  letter-spacing:-.035em;
+  white-space:nowrap;
+  overflow-wrap:normal;
+}
