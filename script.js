@@ -86,12 +86,17 @@
     if (!first || !last) {
       event.preventDefault();
       menuToggle?.focus({ preventScroll: true });
+    } else if (doc.activeElement === menuToggle) {
+      // Explicitly enter the fixed drawer from its toggle; transformed panels
+      // do not always participate in native tab order consistently.
+      event.preventDefault();
+      (event.shiftKey ? last : first).focus({ preventScroll: true });
     } else if (event.shiftKey && doc.activeElement === first) {
       event.preventDefault();
-      last.focus();
+      last.focus({ preventScroll: true });
     } else if (!event.shiftKey && doc.activeElement === last) {
       event.preventDefault();
-      first.focus();
+      first.focus({ preventScroll: true });
     }
   });
   window.matchMedia("(min-width: 1201px)").addEventListener("change", event => {
