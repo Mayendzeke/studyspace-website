@@ -3950,3 +3950,16 @@ main>section#pricing{
     radial-gradient(ellipse at 84% 4%,rgba(146,125,245,.17),transparent 38%),
     linear-gradient(180deg,#263653 0%,#152744 31%,#0A1931 100%);
 }
+
+
+/* Hero composition: one product screen, no floating screenshot stack. */
+.hero-stage{padding:22px 0 18px}
+.hero-stage .device{width:100%;max-width:100%;margin-inline:auto}
+.hero-stage .device-shot{display:block;width:100%;height:auto}
+.hero-stage .hero-visual-orbit{pointer-events:none}
+@media(max-width:760px){
+  .hero-stage{padding:18px 0 12px}
+}
+@media(max-width:560px){
+  .hero-stage{padding:12px 0 10px}
+}
