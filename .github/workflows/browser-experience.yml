@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [main]
+    branches: [main, "fix/**", "feat/**"]
   workflow_dispatch:
 
 permissions:
@@ -31,3 +31,11 @@ jobs:
         run: python -m playwright install --with-deps chromium
       - name: Run desktop, tablet, mobile and reduced-motion checks
         run: python functional-test.py "$GITHUB_WORKSPACE"
+      - name: Upload desktop, tablet and mobile visual review screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: study-space-visual-review
+          path: artifacts/visual-review/*.png
+          if-no-files-found: warn
+          retention-days: 7

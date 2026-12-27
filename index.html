@@ -164,6 +164,14 @@
         },
         {
           "@type": "Question",
+          "name": "Can I choose which notifications I receive?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. In the student app, you can switch optional notifications on or off and choose categories such as private and group messages, group activity, homework and assignments, assessments and results, timetable and class changes, study reminders, announcements and friend requests. You can set quiet hours and opt in to morning, afternoon and evening MIΛ encouragement. Device alerts require browser permission and an active Study Space connection. Alerts while the app is fully closed require a separate push service. Essential account-security and safeguarding notices are not disabled by the optional controls."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "How much does a subscription cost?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -248,6 +256,7 @@
       <symbol id="i-cards" viewBox="0 0 24 24"><path d="m12 3 9 4.5-9 4.5L3 7.5 12 3Z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></symbol>
       <symbol id="i-class" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
       <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></symbol>
       <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.3 2.9 7.7 7 9.5 4.1-1.8 7-5.2 7-9.5V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
       <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
       <symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
@@ -337,35 +346,40 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="hero-pill"><span class="dot" aria-hidden="true"></span>Complimentary learner access through 31 January 2027</p>
-          <p class="hero-pill hero-pill-trial"><span class="dot" aria-hidden="true"></span>Eligible new accounts also receive a 7-day (168-hour) trial</p>
-          <h1 id="hero-title">A brighter way to learn in Eswatini.</h1>
-          <p class="hero-lede">Study Space puts your timetable, study materials, practice tests and MIΛ, your learning companion, in one workspace. Made in Ezulwini for learners aged 9 and up.</p>
+          <p class="hero-eyebrow"><span class="hero-eyebrow-mark" aria-hidden="true"><svg class="i"><use href="#i-school"/></svg></span>Made in Ezulwini. Made for the way Eswatini learns.</p>
+          <h1 id="hero-title">Make room for <span>your potential.</span></h1>
+          <p class="hero-lede">Plan, learn, practise and read in one student workspace, with MIΛ guidance along the way.</p>
           <div class="hero-actions">
             <a class="button button-primary button-large" href="https://mayendzeke.github.io/planner/" target="_blank" rel="noopener">Start your free trial <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <a class="button button-ghost button-large" href="#platform">See what’s inside</a>
+            <a class="button button-ghost button-large" href="#platform">Explore the platform</a>
           </div>
-          <p class="hero-note">Make room for your potential. Learners aged 9+ can enrol; guardian verification applies to learners under 18. Age, active-account and terms checks remain in place.</p>
+          <div class="hero-trust-row" aria-label="Study Space at a glance">
+            <span class="hero-trust-chip"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg>For learners aged 9+</span>
+            <span class="hero-trust-chip"><svg class="i" aria-hidden="true"><use href="#i-school"/></svg>Built in Eswatini</span>
+            <span class="hero-trust-chip"><svg class="i" aria-hidden="true"><use href="#i-class"/></svg>One connected workspace</span>
+          </div>
+          <div class="hero-announcement" role="note" aria-label="Current learner access offer">
+            <span class="announcement-icon" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span>
+            <span class="announcement-copy">
+              <strong>Complimentary learner access through 31 January 2027</strong>
+              <span>Eligible new accounts also receive a 7-day (168-hour) trial.</span>
+            </span>
+          </div>
+          <p class="hero-note">Learners aged 9 and up can enrol. Guardian verification applies to learners under 18, and account eligibility checks remain in place.</p>
         </div>
 
-        <div class="hero-stage" id="heroStage">
-          <div class="device glass-strong">
-            <div class="device-bar"><i></i><i></i><i></i><span>Student app preview</span></div>
-            <img class="device-shot" src="./assets/app/classroom.webp" width="1035" height="740" alt="The Study Space student app showing a classroom with an assigned lesson, a lesson guide, a worksheet and teacher messages." fetchpriority="high" decoding="async">
-          </div>
-          <div class="float float-plan glass">
-            <img src="./assets/app/assessments.webp" width="1015" height="476" alt="The assessment planner where a learner sets study availability and builds a weekly test schedule." loading="eager" decoding="async">
-          </div>
-          <div class="float float-mia glass-strong" role="note" aria-label="Example of MIΛ guiding a learner">
-            <span class="mia-avatar" aria-hidden="true">M</span>
-            <div><b>MIΛ · guided example</b><small class="brand-powered">Powered by Λ Consortium</small><p>Let’s work through it. What could we do first to get the term with x on its own?</p></div>
+        <div class="hero-stage" id="heroStage" aria-label="One clear preview of the Study Space student workspace">
+          <div class="hero-visual-orbit" aria-hidden="true"></div>
+          <div class="device">
+            <div class="device-bar"><i></i><i></i><i></i><span>Inside the Student workspace</span></div>
+            <img class="device-shot" src="./assets/app/classroom.webp" width="1035" height="740" alt="Study Space student workspace showing an assigned lesson, lesson guide, worksheet and teacher messages." fetchpriority="high" decoding="async">
           </div>
         </div>
       </div>
 
       <div class="wrap">
         <div class="curricula" aria-label="Curricula learners can choose">
-          <p>Choose your curriculum</p>
+          <p>Learning pathways for different curricula</p>
           <ul>
             <li>Eswatini National Curriculum</li><li>IGCSE / Cambridge</li><li>A-Level</li><li>IB</li><li>CAPS</li><li>Other</li>
           </ul>
@@ -437,10 +451,10 @@
         </div>
 
         <div class="service-suite-grid bento">
-          <article class="service-card glass bento-wide">
+          <article class="service-card glass">
             <svg class="i service-icon" aria-hidden="true"><use href="#i-test"/></svg>
             <h3>Practice tests &amp; examinations</h3>
-            <p>Request a subject or topic test, then return to a saved assessment when it is ready. The central assessment engine creates and stores questions, attempts and results, separate from MIΛ chat. Scheduled programmes can include weekly subject tests, monthly comprehensive tests and quarterly exams.</p>
+            <p>Request a subject or topic test, then return to the saved assessment when it is ready. The central assessment engine is separate from MIΛ chat and manages questions, attempts and results. Programmes can include weekly subject tests, monthly comprehensive tests and quarterly exams.</p>
             <ul class="chips"><li>On-demand</li><li>Weekly</li><li>Monthly</li><li>Quarterly</li></ul>
           </article>
           <article class="service-card glass">
@@ -465,7 +479,7 @@
             <p>Track results, streaks and goals, identify weaker topics and receive a clear next step for improvement.</p>
             <ul class="chips"><li>Progress</li><li>Streaks</li><li>Goals</li></ul>
           </article>
-          <article class="service-card glass bento-wide service-card-reader">
+          <article class="service-card glass service-card-reader">
             <svg class="i service-icon" aria-hidden="true"><use href="#i-reader"/></svg>
             <h3>A premium document reader, with MIΛ beside the page</h3>
             <p>Read PDFs and supported Office documents in one consistent workspace. Fit pages to your screen, search, bookmark your place, highlight, annotate, fill forms, save your work and export a completed copy. Open MIΛ as a floating study companion to ask about the document and the page you are reading.</p>
@@ -493,6 +507,18 @@
             <h3>Find your school or institution</h3>
             <p>Choose from a structured Eswatini school and tertiary institution directory, with institution types and location details to make academic profiles and enrolment easier. Unlisted institutions can still be entered manually.</p>
             <ul class="chips"><li>Primary &amp; high schools</li><li>Colleges &amp; universities</li><li>Location-aware</li></ul>
+          </article>
+          <article class="service-card glass">
+            <svg class="i service-icon" aria-hidden="true"><use href="#i-reader"/></svg>
+            <h3>Reading library &amp; books</h3>
+            <p>Browse published books by genre, language, education level and age range. Read chapter by chapter, keep your place, bookmark a chapter and save supported books for offline reading.</p>
+            <ul class="chips"><li>Book discovery</li><li>Reading progress</li><li>Offline reading</li></ul>
+          </article>
+          <article class="service-card glass">
+            <svg class="i service-icon" aria-hidden="true"><use href="#i-bell"/></svg>
+            <h3>Notifications &amp; quiet hours</h3>
+            <p>Choose alerts for private and group messages, study-group activity, homework, assessment results, timetable changes, study reminders, announcements and friend requests. Set quiet hours and opt in to MIΛ encouragement at times that suit your day.</p>
+            <ul class="chips"><li>Category controls</li><li>Quiet hours</li><li>MIΛ encouragement</li></ul>
           </article>
         </div>
       </div>
@@ -708,6 +734,7 @@
         <details class="faq-item"><summary><span>What happens if a student is under 18?</span><svg class="i faq-plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="faq-answer"><p>The account must go through guardian verification before student access is approved. The Study Space team can assist with the in-person approval process.</p></div></details>
         <details class="faq-item"><summary><span>Is there a free trial?</span><svg class="i faq-plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="faq-answer"><p>Eligible new student accounts start with a 7-day free trial. For learners under 18, the trial begins after guardian verification. Subscription details are available inside the student app.</p></div></details>
         <details class="faq-item"><summary><span>Can I use Study Space on my phone?</span><svg class="i faq-plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="faq-answer"><p>Yes. Open the student app in a mobile browser. If your browser and device support installation, use its Install app or Add to Home Screen option. You can also continue using it online.</p></div></details>
+        <details class="faq-item"><summary><span>Can I choose which notifications I receive?</span><svg class="i faq-plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="faq-answer"><p>Yes. In the student app, you can switch optional notifications on or off and choose categories such as private and group messages, group activity, homework and assignments, assessments and results, timetable and class changes, study reminders, announcements and friend requests. You can set quiet hours and opt in to morning, afternoon and evening MIΛ encouragement. Device alerts require browser permission and an active Study Space connection. Alerts while the app is fully closed require a separate push service. Essential account-security and safeguarding notices are not disabled by the optional controls.</p></div></details>
         <details class="faq-item"><summary><span>How much does a subscription cost?</span><svg class="i faq-plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="faq-answer"><p>Current plans are E100 for 7 days, E180 for 14 days and E350 for 28 days. Eligible new accounts receive a 7-day free trial. MTN MoMo payments are manually verified using the Student ID as the payment reference.</p></div></details>
         <details class="faq-item"><summary><span>Which curricula and subjects are supported?</span><svg class="i faq-plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="faq-answer"><p>Study Space supports learners across Primary (Grades 0–7), Secondary High (Forms 1–3), High School (Forms 4–5), Matric / Sixth Form (Form 6) and Tertiary study. Tertiary pathways include certificates, diplomas, bachelor’s, honours, master’s and doctoral study. Curriculum and subject options vary by level, and a profile option does not guarantee that every syllabus resource is available. Contact us to confirm support for a particular school, qualification or subject.</p></div></details>
         <details class="faq-item"><summary><span>Does MIΛ do students’ schoolwork for them?</span><svg class="i faq-plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="faq-answer"><p>MIΛ is intended as a learning companion. It can help explain ideas and support study, but students should use it to understand their work and develop their own skills.</p></div></details>
@@ -729,7 +756,7 @@
         <div class="contact-grid">
           <div class="contact-links">
             <a class="contact-link glass" href="https://wa.me/26879940955" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg><span><small>WhatsApp Business</small><b>+268 7994 0955</b></span></a>
-            <a class="contact-link glass" href="mailto:ayandaagustozwane@gmail.com"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg><span><small>Email</small><b>ayandaagustozwane@gmail.com</b></span></a>
+            <a class="contact-link glass" href="mailto:ayandaagustozwane@gmail.com"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg><span><small>Email</small><b class="contact-email">ayandaagustozwane@gmail.com</b></span></a>
             <div class="contact-link glass contact-card"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span><small>Location</small><b>Ezulwini, Eswatini</b></span></div>
           </div>
           <form class="contact-form glass-strong" id="contactForm" novalidate>

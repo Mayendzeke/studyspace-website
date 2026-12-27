@@ -1,6 +1,8 @@
-import sys, threading, functools, http.server, socketserver, json, re
+import sys, os, threading, functools, http.server, socketserver, json, re
 from playwright.sync_api import sync_playwright
 ROOT=sys.argv[1] if len(sys.argv)>1 else "/home/claude/studyspace-website"
+VISUAL_DIR=os.path.join(ROOT,"artifacts","visual-review")
+os.makedirs(VISUAL_DIR,exist_ok=True)
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a): pass
 socketserver.TCPServer.allow_reuse_address=True
@@ -15,8 +17,11 @@ with sync_playwright() as p:
         q.on("pageerror",lambda e: q.errs.append(str(e))); q.on("console",lambda m: q.errs.append(m.text) if m.type=="error" else None)
         return c,q
     def ready(q): q.goto(B); q.wait_for_selector("body.splash-dismissed",timeout=8000); q.wait_for_timeout(500)
+    def capture_visual(q,name):
+        q.screenshot(path=os.path.join(VISUAL_DIR,name),animations="disabled")
     # --- desktop ---
     c,q=page(); ready(q)
+    capture_visual(q,"desktop-hero.png")
     ok("Splash plays then hides, header logo present", q.evaluate("getComputedStyle(document.getElementById('splash')).visibility")=="hidden" and q.locator(".site-header .brand-mark img").count()==1)
     # Desktop geometry and the shared Study Space dimensional design.
     design=q.evaluate("""(()=>{
@@ -81,17 +86,20 @@ with sync_playwright() as p:
         d=q.locator(".faq-item").nth(i); d.locator("summary").click(); q.wait_for_timeout(60)
         if d.evaluate("e=>e.open && e.querySelector('.faq-answer').offsetHeight>0"): opened+=1
         d.locator("summary").click()
-    ok(f"All {n} FAQ items open and close", opened==n==14, f"{opened}/{n}")
+    ok(f"All {n} FAQ items open and close", opened==n==15, f"{opened}/{n}")
     # pricing links
+    q.evaluate("document.getElementById('pricing').scrollIntoView({behavior:'instant',block:'start'})"); q.wait_for_timeout(650)
+    capture_visual(q,"desktop-pricing.png")
     pl=q.evaluate("[...document.querySelectorAll('.price-card a')].map(a=>a.href)")
     ok("3 pricing plans each link to WhatsApp", len(pl)==3 and all("wa.me/26879940955" in x for x in pl))
     # contact form
-    q.evaluate("document.getElementById('contact').scrollIntoView()"); q.wait_for_timeout(300)
+    q.evaluate("document.getElementById('contact').scrollIntoView({behavior:'instant',block:'start'})"); q.wait_for_timeout(650)
+    capture_visual(q,"desktop-contact.png")
     nav=[]; q.evaluate("window.__nav=[]; window.open=(u)=>{window.__nav.push(u)}; 0")
-    q.click("#contactForm button[type=submit]"); q.wait_for_timeout(200)
+    q.click("#contactForm button[type=submit]"); q.wait_for_timeout(650)
     ok("Form blocks submit when empty", q.evaluate("!document.getElementById('contactForm').checkValidity()") and q.evaluate("window.__nav.length")==0)
     q.fill("#contactName","Test Parent"); q.fill("#contactEmail","test@example.com"); q.select_option("#contactRole","Parent or guardian"); q.fill("#contactMessage","How do I register my child?")
-    q.click("#contactWhatsApp"); q.wait_for_timeout(200)
+    q.click("#contactWhatsApp"); q.wait_for_timeout(650)
     wa=q.evaluate("window.__nav[0]||''")
     ok("'Send on WhatsApp' builds the right wa.me message", wa.startswith("https://wa.me/26879940955?text=") and "Test%20Parent" in wa and "register%20my%20child" in wa)
     c2,q2=page(); ready(q2); q2.evaluate("document.getElementById('contact').scrollIntoView()")
@@ -111,7 +119,8 @@ with sync_playwright() as p:
     q.click("#backTop"); q.wait_for_timeout(1200)
     ok("Back-to-top returns to the top", q.evaluate("window.scrollY")<20)
     # glow + tilt
-    q.evaluate("document.getElementById('services').scrollIntoView()"); q.wait_for_timeout(900)
+    q.evaluate("document.getElementById('services').scrollIntoView({behavior:'instant',block:'start'})"); q.wait_for_timeout(650)
+    capture_visual(q,"desktop-services.png")
     hover_card=q.locator("#services .service-card").nth(2)
     hover_card.scroll_into_view_if_needed(); q.wait_for_timeout(350)
     box=hover_card.bounding_box(); q.mouse.move(box["x"]+box["width"]*.8,box["y"]+box["height"]*.3); q.wait_for_timeout(450)
@@ -130,16 +139,20 @@ with sync_playwright() as p:
     })()""")
     ok("Cursor glow follows the pointer", float(pointerState["glowOpacity"])>0.5, str(pointerState))
     ok("Service cards tilt in 3D on hover", "perspective" in pointerState["cardTransform"], str(pointerState))
-    q.mouse.move(5,5); q.wait_for_timeout(200)
+    q.mouse.move(5,5); q.wait_for_timeout(650)
     ok("Tilt resets when the pointer leaves", q.evaluate("document.querySelectorAll('.service-card')[2].style.transform")=="")
-    ok("10 learner feature cards present and staff Monitor is separate",
-       q.locator("#services .service-card").count()==10
+    ok("Hero uses one Student app screen without floating image overlays", q.locator("#heroStage .device-shot").count()==1 and q.locator("#heroStage .float-plan, #heroStage .float-mia").count()==0)
+    ok("12 learner feature cards present and staff Monitor is separate",
+       q.locator("#services .service-card").count()==12
        and q.locator("#services").get_by_text("Study Space Monitor").count()==0
        and q.locator(".footer-nav").get_by_text("Monitor (staff)").count()==1)
     ok("Footer year is automatic", q.inner_text("#year")==str(__import__('datetime').date.today().year))
     ok("No JavaScript errors on desktop", not q.errs, str(q.errs[:2])); c.close()
     # --- tablet: header switches to the drawer before links become cramped ---
     ct,qt=page(820,1180); ready(qt)
+    capture_visual(qt,"tablet-hero.png")
+    qt.evaluate("document.getElementById('services').scrollIntoView({behavior:'instant',block:'start'})"); qt.wait_for_timeout(200)
+    capture_visual(qt,"tablet-services.png")
     tablet=qt.evaluate("""(()=>{
       const nav=getComputedStyle(document.querySelector('.desktop-nav'));
       const menu=getComputedStyle(document.querySelector('#menuToggle'));
@@ -160,14 +173,54 @@ with sync_playwright() as p:
     ok("Offline then online banners appear", "Connection lost" in off and "Back online" in on, f"{off[:16]!r} / {on[:12]!r}"); c.close()
     # --- mobile ---
     c,q=page(390,844,has_touch=True,is_mobile=True); ready(q)
+    capture_visual(q,"mobile-hero.png")
+    for section,name in [("services","mobile-services.png"),("pricing","mobile-pricing.png"),("contact","mobile-contact.png")]:
+        q.evaluate(f"document.getElementById('{section}').scrollIntoView({{behavior:'instant',block:'start'}})")
+        q.wait_for_timeout(650)
+        capture_visual(q,name)
+    contact_email=q.locator("#contact .contact-email").evaluate("""el => {
+        const range=document.createRange(); range.selectNodeContents(el);
+        const lineRects=[...range.getClientRects()];
+        const style=getComputedStyle(el);
+        return {lineCount:lineRects.length,whiteSpace:style.whiteSpace,
+                scrollWidth:el.scrollWidth,clientWidth:el.clientWidth};
+    }""")
+    ok("Contact email stays intact on one line on mobile",
+       contact_email["lineCount"]==1 and contact_email["whiteSpace"]=="nowrap"
+       and contact_email["scrollWidth"]<=contact_email["clientWidth"]+1,
+       str(contact_email))
+    q.evaluate("window.scrollTo({top:0,behavior:'instant'})")
+    q.wait_for_timeout(300)
     links=q.evaluate("[...document.querySelectorAll('#mobileNav .mobile-nav-links a')].map(a=>a.getAttribute('href'))")
     ok("Drawer lists every section (incl. Reviews, About)", all(x in links for x in ["#platform","#services","#pathways","#pricing","#stories","#about","#faq","#contact"]), str(links))
-    q.tap("#menuToggle"); q.wait_for_timeout(450)
-    ok("Drawer opens; page scroll locks", q.evaluate("document.getElementById('mobileNav').classList.contains('open') && document.body.classList.contains('nav-open')"))
+    q.locator("#menuToggle").focus()
+    q.keyboard.press("Enter")
+    q.wait_for_function("document.getElementById('mobileNav').classList.contains('open')", timeout=2500)
+    q.wait_for_function("getComputedStyle(document.getElementById('mobileNav')).visibility === 'visible' && getComputedStyle(document.querySelector('#mobileNav .mobile-nav-links a')).visibility === 'visible'", timeout=2500)
+    ok("Keyboard activation opens the drawer and keeps its toggle expanded",
+       q.evaluate("document.getElementById('menuToggle').getAttribute('aria-expanded')==='true' && document.body.classList.contains('nav-open')"))
+    q.keyboard.press("Tab")
+    tab_state=q.evaluate("document.activeElement === document.querySelector('#mobileNav .mobile-nav-links a')")
+    ok("Tab from the menu toggle enters the first drawer link", tab_state)
+    q.keyboard.press("Shift+Tab")
+    shift_state=q.evaluate("document.activeElement === [...document.querySelectorAll('#mobileNav a')].at(-1)")
+    ok("Shift+Tab wraps to the last drawer link", shift_state, str(shift_state))
+    q.keyboard.press("Tab")
+    tab_again=q.evaluate("document.activeElement === document.querySelector('#mobileNav .mobile-nav-links a')")
+    ok("Tab wraps to the first drawer link", tab_again, str(tab_again))
+    q.keyboard.press("Escape")
+    ok("Escape closes the drawer and restores focus to its toggle",
+       q.evaluate("!document.getElementById('mobileNav').classList.contains('open') && document.activeElement.id === 'menuToggle'"))
     bad=[]
     for href in links:
         if q.evaluate("!document.getElementById('mobileNav').classList.contains('open')"): q.tap("#menuToggle"); q.wait_for_timeout(400)
-        q.tap(f"#mobileNav .mobile-nav-links a[href='{href}']"); q.wait_for_timeout(1000)
+        q.tap(f"#mobileNav .mobile-nav-links a[href='{href}']")
+        # Wait for the actual smooth scroll and drawer close; a fixed sleep made
+        # longer mobile anchor jumps fail intermittently.
+        q.wait_for_function(
+            "href => { const drawer=document.getElementById('mobileNav'); const target=document.querySelector(href)||document.getElementById(href.slice(1)); if(!drawer||!target||drawer.classList.contains('open')) return false; const top=target.getBoundingClientRect().top; return top>-80&&top<500; }",
+            arg=href, timeout=7000
+        )
         t=q.evaluate(f"(()=>{{const e=document.querySelector('{href}')||document.getElementById('{href[1:]}');return e?e.getBoundingClientRect().top:null}})()")
         closed=q.evaluate("!document.getElementById('mobileNav').classList.contains('open')")
         if t is None or not(-80<t<500) or not closed: bad.append((href,t,closed))

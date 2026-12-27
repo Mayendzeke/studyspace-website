@@ -301,10 +301,15 @@ test("student feature cards are ordered into complete desktop rows", () => {
     "Classroom & homework support",
     "Messages & learner community",
     "Keep studying, even offline",
-    "Find your school or institution"
+    "Find your school or institution",
+    "Reading library & books",
+    "Notifications & quiet hours"
   ]);
-  assert.equal((services.match(/<article class="service-card/g) ?? []).length, 10);
+  assert.equal((services.match(/<article class="service-card/g) ?? []).length, 12);
   assert.doesNotMatch(services, /Study Space Monitor|Open Monitor/);
+  assert.match(services, /Reading library &amp; books/);
+  assert.match(services, /Notifications &amp; quiet hours/);
+  assert.match(services, /MIΛ encouragement/);
 });
 
 test("desktop and footer navigation expose all three audience paths", () => {
@@ -361,4 +366,107 @@ test("the logo sits at the far left outside a content-sized navigation bar", () 
   assert.ok(header.includes('id="menuToggle"'));
   assert.ok(html.includes("<b>Study Space</b>"));
   assert.ok(html.includes("Make room for your potential."));
+});
+
+
+
+test("hero is simplified around one offer, one clear message and one product preview", () => {
+  const heroStart = html.indexOf('<section class="hero"');
+  const heroEnd = html.indexOf('</section>', heroStart);
+  const hero = heroEnd >= 0 ? html.slice(heroStart, heroEnd + '</section>'.length) : '';
+  assert.ok(hero, "Hero section missing");
+  assert.match(hero, /class="hero-announcement"/);
+  assert.match(hero, /class="hero-eyebrow"/);
+  assert.doesNotMatch(hero, /class="hero-pill/);
+  assert.match(hero, /Make room for <span>your potential\.<\/span>/);
+  assert.match(hero, /Complimentary learner access through 31 January 2027/);
+  assert.match(hero, /7-day \(168-hour\) trial/);
+  assert.equal((hero.match(/class="device-shot"/g) ?? []).length, 1);
+  assert.doesNotMatch(hero, /float-plan|float-mia/);
+  assert.doesNotMatch(hero, /What could we do first to get the term with x on its own/);
+});
+
+test("redesigned landing page uses the warm Study Space 3D visual language responsively", () => {
+  for (const selector of [".hero-eyebrow", ".hero-announcement", ".hero-visual-orbit", ".hero-trust-chip"]) {
+    assert.ok(css.includes(selector), "Missing redesigned hero treatment: " + selector);
+  }
+  assert.match(css, /\.hero-stage[\s\S]*?perspective:/);
+  assert.match(css, /\.hero-announcement[\s\S]*?border-radius:/);
+  assert.match(css, /\.site-header \.header-bar[\s\S]*?width:max-content/);
+  assert.match(css, /@media\(max-width:980px\)/);
+  assert.match(css, /@media\(max-width:640px\)/);
+  assert.match(css, /@media\(prefers-reduced-motion:reduce\)/);
+  assert.match(css, /:focus-visible/);
+});
+
+
+test("desktop hero headline stays compact and the student-app preview remains unobscured", () => {
+  assert.match(css, /\.hero h1\{\s*max-width:100%;[\s\S]*?font-size:clamp\(3\.35rem,4\.8vw,4\.65rem\)/);
+  assert.match(css, /\.hero-stage \.device::before\{\s*display:none!important;?\s*\}/);
+});
+
+
+test("the hero displays the real app screenshot without a glass glare layer", () => {
+  const heroStart = html.indexOf('<div class="hero-stage"');
+  assert.ok(heroStart >= 0, "Hero screenshot stage is missing");
+  const hero = html.slice(heroStart, heroStart + 1800);
+  assert.ok(hero.includes('class="device"'));
+  assert.ok(!hero.includes('class="device glass-strong"'));
+  assert.ok(css.includes(".hero-stage .device::before,"));
+  assert.ok(css.includes("mix-blend-mode:normal"));
+});
+
+test("reading library and notification settings are described without claiming closed-app push delivery", () => {
+  assert.match(html, /Reading library &amp; books/);
+  assert.match(html, /Notifications &amp; quiet hours/);
+  assert.match(html, /Alerts while the app is fully closed require a separate push service/);
+});
+
+
+test("mobile hero prioritises the product preview without hiding safeguarding information", () => {
+  assert.ok(html.includes("Plan, learn, practise and read in one student workspace"));
+  assert.ok(html.includes("Guardian verification applies to learners under 18"));
+  assert.ok(css.includes(".hero-actions{grid-template-columns:repeat(2,minmax(0,1fr))"));
+  assert.ok(css.includes(".hero-trust-row{display:none}"));
+});
+
+
+test("pricing section keeps light copy on a dark local surface", () => {
+  assert.match(css, /main>section#pricing\{[\s\S]*?background-color:#263653;[\s\S]*?linear-gradient\(180deg,#263653 0%,#152744 31%,#0A1931 100%\)/);
+});
+
+
+test("hero uses one Student app screen without stacked floating previews", () => {
+  const start = html.indexOf('<div class="hero-stage"');
+  const end = html.indexOf('<div class="curricula"', start);
+  assert.ok(start >= 0 && end > start, "Hero stage could not be located");
+  const hero = html.slice(start, end);
+  assert.equal(hero.split("<img").length - 1, 1);
+  assert.ok(hero.includes('src="./assets/app/classroom.webp"'));
+  assert.doesNotMatch(hero, /float-plan|float-mia/);
+});
+
+
+test("contact email remains readable on narrow phones", () => {
+  assert.ok(html.includes('class="contact-email">ayandaagustozwane@gmail.com</b>'));
+  assert.ok(css.includes("#contact .contact-email{") && css.includes("white-space:nowrap;"));
+});
+
+test("mobile navigation manages keyboard focus while open", () => {
+  assert.match(script, /syncDrawerFocus\(open\)/);
+  assert.match(script, /link\.style\.visibility = open \? "visible" : "hidden"/);
+  assert.doesNotMatch(script, /drawerLinks\(\)\[0\]\?\.focus/);
+  assert.match(script, /link\.setAttribute\("tabindex", open \? "0" : "-1"\)/);
+  assert.match(script, /window\.addEventListener\("keydown", event =>/);
+  assert.match(script, /event\.key !== "Tab"/);
+  assert.match(script, /doc\.activeElement === menuToggle/);
+  assert.match(script, /\}, true\);[\s\S]*?window\.matchMedia/);
+  assert.match(script, /event\.shiftKey && doc\.activeElement === first/);
+  assert.match(script, /!event\.shiftKey && doc\.activeElement === last/);
+  assert.ok(css.includes("transition:opacity .3s ease,transform .3s ease;"), "Drawer visibility must switch immediately, not wait for an animation");
+  assert.match(css, /\.mobile-nav\.open\{[^}]*visibility:visible/);
+  assert.ok(css.includes(".mobile-nav.open .mobile-nav-links a,") && css.includes("visibility:visible!important;"), "Open mobile navigation must explicitly expose its links");
+  assert.doesNotMatch(css, /\.mobile-nav\{[^}]*transition:[^}]*visibility/);
+  assert.match(script, /setMenu\(false, true\)/);
+  assert.doesNotMatch(script, /const stage = doc\.getElementById\("heroStage"\)/);
 });

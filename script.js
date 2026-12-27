@@ -51,28 +51,65 @@
   const header = doc.querySelector(".site-header");
   const menuToggle = doc.getElementById("menuToggle");
   const mobileNav = doc.getElementById("mobileNav");
-  const setMenu = open => {
+  const drawerLinks = () => [...(mobileNav?.querySelectorAll("a[href]") ?? [])];
+  const syncDrawerFocus = open => {
+    drawerLinks().forEach(link => {
+      link.setAttribute("tabindex", open ? "0" : "-1");
+      // Set the link state directly so inherited hidden state cannot block
+      // keyboard focus during the drawer's fade-in transition.
+      link.style.visibility = open ? "visible" : "hidden";
+    });
+  };
+  const setMenu = (open, returnFocus = false) => {
     if (!menuToggle || !mobileNav) return;
     mobileNav.classList.toggle("open", open);
     doc.body.classList.toggle("nav-open", open);
     menuToggle.setAttribute("aria-expanded", String(open));
     menuToggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+    syncDrawerFocus(open);
+    if (!open && returnFocus) {
+      menuToggle.focus({ preventScroll: true });
+    }
   };
-  menuToggle?.addEventListener("click", () => setMenu(!mobileNav.classList.contains("open")));
-  mobileNav?.querySelectorAll("a").forEach(link => link.addEventListener("click", () => setMenu(false)));
-  doc.addEventListener("keydown", event => {
-    if (event.key === "Escape" && mobileNav?.classList.contains("open")) { setMenu(false); menuToggle.focus(); }
+  menuToggle?.addEventListener("click", () => {
+    const opening = !mobileNav.classList.contains("open");
+    setMenu(opening, !opening);
   });
-  window.matchMedia("(min-width: 1201px)").addEventListener("change", event => { if (event.matches) setMenu(false); });
-  // Keep links out of the tab order while the drawer is closed.
-  const syncDrawerFocus = () => {
-    const open = mobileNav?.classList.contains("open");
-    mobileNav?.querySelectorAll("a").forEach(a => a.setAttribute("tabindex", open ? "0" : "-1"));
-  };
-  if (mobileNav) {
-    new MutationObserver(syncDrawerFocus).observe(mobileNav, { attributes: true, attributeFilter: ["class"] });
-    syncDrawerFocus();
-  }
+  mobileNav?.querySelectorAll("a").forEach(link => link.addEventListener("click", () => setMenu(false, true)));
+  syncDrawerFocus(false);
+  window.addEventListener("keydown", event => {
+    if (!mobileNav?.classList.contains("open")) return;
+    if (event.key === "Escape") {
+      event.preventDefault();
+      setMenu(false, true);
+      return;
+    }
+    if (event.key !== "Tab") return;
+    const links = drawerLinks();
+    const first = links[0];
+    const last = links[links.length - 1];
+    if (!first || !last) {
+      event.preventDefault();
+      menuToggle?.focus({ preventScroll: true });
+    } else if (doc.activeElement === menuToggle) {
+      // Explicitly enter the fixed drawer from its toggle; transformed panels
+      // do not always participate in native tab order consistently.
+      event.preventDefault();
+      (event.shiftKey ? last : first).focus({ preventScroll: true });
+    } else if (event.shiftKey && doc.activeElement === first) {
+      event.preventDefault();
+      last.focus({ preventScroll: true });
+    } else if (!event.shiftKey && doc.activeElement === last) {
+      event.preventDefault();
+      first.focus({ preventScroll: true });
+    }
+  }, true);
+  window.matchMedia("(min-width: 1201px)").addEventListener("change", event => {
+    if (event.matches) {
+      setMenu(false);
+      doc.querySelector(".desktop-nav a")?.focus({ preventScroll: true });
+    }
+  });
 
   /* ---------- Accessible tabs (product showcase and audience switcher) ---------- */
   const initTabs = root => {
@@ -177,30 +214,6 @@
 
   /* ---------- Efficient pointer depth: one animation-frame update per visual layer ---------- */
   if (!reducedMotion) {
-    const stage = doc.getElementById("heroStage");
-    if (stage && window.matchMedia("(min-width: 981px)").matches) {
-      let stageFrame = 0;
-      let stagePoint = null;
-      stage.addEventListener("pointermove", event => {
-        stagePoint = { x: event.clientX, y: event.clientY };
-        if (stageFrame) return;
-        stageFrame = requestAnimationFrame(() => {
-          stageFrame = 0;
-          if (!stagePoint) return;
-          const rect = stage.getBoundingClientRect();
-          const x = (stagePoint.x - rect.left) / rect.width - .5;
-          const y = (stagePoint.y - rect.top) / rect.height - .5;
-          stage.style.setProperty("--ry", (-7 + x * 5).toFixed(2) + "deg");
-          stage.style.setProperty("--rx", (3 - y * 4).toFixed(2) + "deg");
-        });
-      }, { passive: true });
-      stage.addEventListener("pointerleave", () => {
-        stagePoint = null;
-        stage.style.removeProperty("--ry");
-        stage.style.removeProperty("--rx");
-      });
-    }
-
     doc.querySelectorAll(".glass,.glass-strong").forEach(el => {
       let frame = 0;
       let point = null;
