@@ -445,3 +445,13 @@ test("hero uses one Student app screen without stacked floating previews", () =>
   assert.ok(hero.includes('src="./assets/app/classroom.webp"'));
   assert.doesNotMatch(hero, /float-plan|float-mia/);
 });
+
+
+test("mobile navigation manages keyboard focus while open", () => {
+  assert.match(script, /requestAnimationFrame\(\(\) => drawerLinks\(\)\[0\]\?\.focus/);
+  assert.match(script, /event\.key !== "Tab"/);
+  assert.match(script, /event\.shiftKey && doc\.activeElement === first/);
+  assert.match(script, /!event\.shiftKey && doc\.activeElement === last/);
+  assert.match(script, /setMenu\(false, true\)/);
+  assert.doesNotMatch(script, /const stage = doc\.getElementById\("heroStage"\)/);
+});
