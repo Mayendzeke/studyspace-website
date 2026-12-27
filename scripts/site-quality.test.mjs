@@ -451,8 +451,10 @@ test("mobile navigation manages keyboard focus while open", () => {
   assert.match(script, /syncDrawerFocus\(open\)/);
   assert.doesNotMatch(script, /drawerLinks\(\)\[0\]\?\.focus/);
   assert.match(script, /link\.setAttribute\("tabindex", open \? "0" : "-1"\)/);
+  assert.match(script, /window\.addEventListener\("keydown", event =>/);
   assert.match(script, /event\.key !== "Tab"/);
   assert.match(script, /doc\.activeElement === menuToggle/);
+  assert.match(script, /\}, true\);[\s\S]*?window\.matchMedia/);
   assert.match(script, /event\.shiftKey && doc\.activeElement === first/);
   assert.match(script, /!event\.shiftKey && doc\.activeElement === last/);
   assert.match(script, /setMenu\(false, true\)/);
