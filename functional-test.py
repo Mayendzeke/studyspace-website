@@ -189,8 +189,23 @@ with sync_playwright() as p:
     ok("Keyboard activation opens the drawer and keeps its toggle expanded",
        q.evaluate("document.getElementById('menuToggle').getAttribute('aria-expanded')==='true' && document.body.classList.contains('nav-open')"))
     q.keyboard.press("Tab")
-    tab_state=q.evaluate("document.activeElement === document.querySelector('#mobileNav .mobile-nav-links a')")
-    ok("Tab from the menu toggle enters the first drawer link", tab_state)
+    focus_report=q.evaluate("""(() => {
+      const nav=document.getElementById('mobileNav');
+      const first=nav.querySelector('.mobile-nav-links a');
+      const chain=[];
+      for(let el=first;el&&el!==document.documentElement;el=el.parentElement){
+        const cs=getComputedStyle(el);
+        chain.push({tag:el.tagName,id:el.id,cls:el.className,visibility:cs.visibility,display:cs.display,opacity:cs.opacity,tabIndex:el.tabIndex,hidden:el.hidden,style:el.getAttribute('style')});
+      }
+      const links=[...nav.querySelectorAll('a')].map(a=>({text:a.textContent.trim(),href:a.getAttribute('href'),visibility:getComputedStyle(a).visibility,display:getComputedStyle(a).display,tabIndex:a.tabIndex,active:document.activeElement===a}));
+      const rules=[];
+      const inspect=rulesList=>{for(const rule of [...rulesList]){if(rule.cssRules)inspect(rule.cssRules);else if(rule.selectorText&&rule.style&&rule.style.getPropertyValue('visibility')&&first.matches(rule.selectorText))rules.push({selector:rule.selectorText,visibility:rule.style.getPropertyValue('visibility')});}};
+      for(const sheet of [...document.styleSheets]){try{inspect(sheet.cssRules)}catch(e){}}
+      return {activeId:document.activeElement?.id||'',activeHref:document.activeElement?.getAttribute('href')||'',navVisibility:getComputedStyle(nav).visibility,navOpen:nav.classList.contains('open'),chain,links,rules};
+    })()""")
+    direct_focus=q.evaluate("""(() => {const a=document.querySelector('#mobileNav .mobile-nav-links a');a.focus({preventScroll:true});return document.activeElement===a;})()""")
+    print("FIRST LINK TRACE:", focus_report, "directFocus:", direct_focus)
+    ok("Tab from the menu toggle enters the first drawer link", focus_report["links"][0]["active"], str(focus_report))
     q.keyboard.press("Shift+Tab")
     shift_state=q.evaluate("document.activeElement === [...document.querySelectorAll('#mobileNav a')].at(-1)")
     ok("Shift+Tab wraps to the last drawer link", shift_state, str(shift_state))
