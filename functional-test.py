@@ -182,8 +182,20 @@ with sync_playwright() as p:
     q.wait_for_timeout(300)
     links=q.evaluate("[...document.querySelectorAll('#mobileNav .mobile-nav-links a')].map(a=>a.getAttribute('href'))")
     ok("Drawer lists every section (incl. Reviews, About)", all(x in links for x in ["#platform","#services","#pathways","#pricing","#stories","#about","#faq","#contact"]), str(links))
-    q.tap("#menuToggle"); q.wait_for_timeout(450)
+    q.tap("#menuToggle")
+    q.wait_for_function("document.activeElement === document.querySelector('#mobileNav .mobile-nav-links a')", timeout=2500)
+    ok("Opening the mobile drawer moves keyboard focus into navigation",
+       q.evaluate("document.activeElement === document.querySelector('#mobileNav .mobile-nav-links a')"))
     ok("Drawer opens; page scroll locks", q.evaluate("document.getElementById('mobileNav').classList.contains('open') && document.body.classList.contains('nav-open')"))
+    q.keyboard.press("Shift+Tab")
+    ok("Shift+Tab wraps to the last drawer link",
+       q.evaluate("document.activeElement === [...document.querySelectorAll('#mobileNav a')].at(-1)"))
+    q.keyboard.press("Tab")
+    ok("Tab wraps to the first drawer link",
+       q.evaluate("document.activeElement === document.querySelector('#mobileNav .mobile-nav-links a')"))
+    q.keyboard.press("Escape")
+    ok("Escape closes the drawer and restores focus to its toggle",
+       q.evaluate("!document.getElementById('mobileNav').classList.contains('open') && document.activeElement.id === 'menuToggle'"))
     bad=[]
     for href in links:
         if q.evaluate("!document.getElementById('mobileNav').classList.contains('open')"): q.tap("#menuToggle"); q.wait_for_timeout(400)
