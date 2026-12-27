@@ -434,3 +434,14 @@ test("mobile hero prioritises the product preview without hiding safeguarding in
 test("pricing section keeps light copy on a dark local surface", () => {
   assert.match(css, /main>section#pricing\{[\s\S]*?background-color:#263653;[\s\S]*?linear-gradient\(180deg,#263653 0%,#152744 31%,#0A1931 100%\)/);
 });
+
+
+test("hero uses one Student app screen without stacked floating previews", () => {
+  const start = html.indexOf('<div class="hero-stage"');
+  const end = html.indexOf('<div class="curricula"', start);
+  assert.ok(start >= 0 && end > start, "Hero stage could not be located");
+  const hero = html.slice(start, end);
+  assert.equal((hero.match(/<img\\b/g) ?? []).length, 1);
+  assert.match(hero, /src="\\.\\/assets\\/app\\/classroom\\.webp"/);
+  assert.doesNotMatch(hero, /float-plan|float-mia/);
+});
