@@ -178,6 +178,17 @@ with sync_playwright() as p:
         q.evaluate(f"document.getElementById('{section}').scrollIntoView({{behavior:'instant',block:'start'}})")
         q.wait_for_timeout(650)
         capture_visual(q,name)
+    contact_email=q.locator("#contact .contact-email").evaluate("""el => {
+        const range=document.createRange(); range.selectNodeContents(el);
+        const lineRects=[...range.getClientRects()];
+        const style=getComputedStyle(el);
+        return {lineCount:lineRects.length,whiteSpace:style.whiteSpace,
+                scrollWidth:el.scrollWidth,clientWidth:el.clientWidth};
+    }""")
+    ok("Contact email stays intact on one line on mobile",
+       contact_email["lineCount"]==1 and contact_email["whiteSpace"]=="nowrap"
+       and contact_email["scrollWidth"]<=contact_email["clientWidth"]+1,
+       str(contact_email))
     q.evaluate("window.scrollTo({top:0,behavior:'instant'})")
     q.wait_for_timeout(300)
     links=q.evaluate("[...document.querySelectorAll('#mobileNav .mobile-nav-links a')].map(a=>a.getAttribute('href'))")
