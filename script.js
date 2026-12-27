@@ -53,7 +53,12 @@
   const mobileNav = doc.getElementById("mobileNav");
   const drawerLinks = () => [...(mobileNav?.querySelectorAll("a[href]") ?? [])];
   const syncDrawerFocus = open => {
-    drawerLinks().forEach(link => link.setAttribute("tabindex", open ? "0" : "-1"));
+    drawerLinks().forEach(link => {
+      link.setAttribute("tabindex", open ? "0" : "-1");
+      // Set the link state directly so inherited hidden state cannot block
+      // keyboard focus during the drawer's fade-in transition.
+      link.style.visibility = open ? "visible" : "hidden";
+    });
   };
   const setMenu = (open, returnFocus = false) => {
     if (!menuToggle || !mobileNav) return;
