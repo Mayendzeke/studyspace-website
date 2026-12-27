@@ -189,32 +189,8 @@ with sync_playwright() as p:
     ok("Keyboard activation opens the drawer and keeps its toggle expanded",
        q.evaluate("document.getElementById('menuToggle').getAttribute('aria-expanded')==='true' && document.body.classList.contains('nav-open')"))
     q.keyboard.press("Tab")
-    tab_state=q.evaluate("""(() => {
-      const nav=document.getElementById('mobileNav');
-      const first=nav.querySelector('.mobile-nav-links a');
-      const rect=first.getBoundingClientRect();
-      return {
-        activeIsFirst:document.activeElement===first,
-        activeId:document.activeElement?.id||'',
-        activeHref:document.activeElement?.getAttribute('href')||'',
-        tabIndex:first.tabIndex,
-        navVisibility:getComputedStyle(nav).visibility,
-        navOpacity:getComputedStyle(nav).opacity,
-        firstDisplay:getComputedStyle(first).display,
-        firstVisibility:getComputedStyle(first).visibility,
-        firstOpacity:getComputedStyle(first).opacity,
-        firstRect:{x:rect.x,y:rect.y,width:rect.width,height:rect.height},
-        ariaHidden:nav.getAttribute('aria-hidden'),
-        inert:nav.inert
-      };
-    })()""")
-    direct_focus=q.evaluate("""(() => {
-      const first=document.querySelector('#mobileNav .mobile-nav-links a');
-      first.focus({preventScroll:true});
-      return document.activeElement===first;
-    })()""")
-    print("FIRST DRAWER LINK FOCUS:", tab_state, "directFocus:", direct_focus)
-    ok("Tab from the menu toggle enters the first drawer link", tab_state["activeIsFirst"], str(tab_state))
+    tab_state=q.evaluate("document.activeElement === document.querySelector('#mobileNav .mobile-nav-links a')")
+    ok("Tab from the menu toggle enters the first drawer link", tab_state)
     q.keyboard.press("Shift+Tab")
     shift_state=q.evaluate("document.activeElement === [...document.querySelectorAll('#mobileNav a')].at(-1)")
     ok("Shift+Tab wraps to the last drawer link", shift_state, str(shift_state))
