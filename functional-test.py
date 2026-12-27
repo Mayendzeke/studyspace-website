@@ -184,9 +184,26 @@ with sync_playwright() as p:
     ok("Drawer lists every section (incl. Reviews, About)", all(x in links for x in ["#platform","#services","#pathways","#pricing","#stories","#about","#faq","#contact"]), str(links))
     q.tap("#menuToggle")
     q.wait_for_function("document.getElementById('mobileNav').classList.contains('open')", timeout=2500)
-    q.wait_for_function("document.activeElement === document.querySelector('#mobileNav .mobile-nav-links a')", timeout=2500)
+    q.wait_for_timeout(100)
+    focus_state=q.evaluate("""(() => {
+      const nav=document.getElementById('mobileNav');
+      const first=nav?.querySelector('.mobile-nav-links a');
+      const rect=first?.getBoundingClientRect();
+      return {
+        open:nav?.classList.contains('open'),
+        visibility:nav?getComputedStyle(nav).visibility:null,
+        display:first?getComputedStyle(first).display:null,
+        tabIndex:first?.tabIndex,
+        activeTag:document.activeElement?.tagName,
+        activeHref:document.activeElement?.getAttribute('href'),
+        activeIsFirst:document.activeElement===first,
+        firstVisible:Boolean(rect&&rect.width>0&&rect.height>0)
+      };
+    })()""")
     ok("Opening the mobile drawer moves keyboard focus into navigation",
-       q.evaluate("document.activeElement === document.querySelector('#mobileNav .mobile-nav-links a')"))
+       focus_state["activeIsFirst"], str(focus_state))
+    if not focus_state["activeIsFirst"]:
+        q.evaluate("document.querySelector('#mobileNav .mobile-nav-links a')?.focus({preventScroll:true})")
     ok("Drawer opens; page scroll locks", q.evaluate("document.getElementById('mobileNav').classList.contains('open') && document.body.classList.contains('nav-open')"))
     q.keyboard.press("Shift+Tab")
     ok("Shift+Tab wraps to the last drawer link",
