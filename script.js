@@ -72,7 +72,7 @@
   });
   mobileNav?.querySelectorAll("a").forEach(link => link.addEventListener("click", () => setMenu(false, true)));
   syncDrawerFocus(false);
-  doc.addEventListener("keydown", event => {
+  window.addEventListener("keydown", event => {
     if (!mobileNav?.classList.contains("open")) return;
     if (event.key === "Escape") {
       event.preventDefault();
@@ -98,7 +98,7 @@
       event.preventDefault();
       first.focus({ preventScroll: true });
     }
-  });
+  }, true);
   window.matchMedia("(min-width: 1201px)").addEventListener("change", event => {
     if (event.matches) {
       setMenu(false);
