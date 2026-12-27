@@ -447,6 +447,11 @@ test("hero uses one Student app screen without stacked floating previews", () =>
 });
 
 
+test("contact email remains readable on narrow phones", () => {
+  assert.ok(html.includes('class="contact-email">ayandaagustozwane@gmail.com</b>'));
+  assert.ok(css.includes("#contact .contact-email{") && css.includes("white-space:nowrap;"));
+});
+
 test("mobile navigation manages keyboard focus while open", () => {
   assert.match(script, /syncDrawerFocus\(open\)/);
   assert.match(script, /link\.style\.visibility = open \? "visible" : "hidden"/);
