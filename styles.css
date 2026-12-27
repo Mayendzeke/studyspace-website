@@ -2065,8 +2065,7 @@ main>section[id]{scroll-margin-top:calc(var(--header-h) + 28px)}
 }
 .mobile-nav{
   transition:opacity var(--ss-motion-base) var(--ss-motion-ease),
-             transform var(--ss-motion-base) var(--ss-motion-ease),
-             visibility var(--ss-motion-base) var(--ss-motion-ease);
+             transform var(--ss-motion-base) var(--ss-motion-ease);
 }
 .mobile-nav-links a,.menu-toggle span{
   transition-duration:var(--ss-motion-base);
