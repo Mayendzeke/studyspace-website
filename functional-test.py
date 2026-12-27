@@ -183,6 +183,7 @@ with sync_playwright() as p:
     links=q.evaluate("[...document.querySelectorAll('#mobileNav .mobile-nav-links a')].map(a=>a.getAttribute('href'))")
     ok("Drawer lists every section (incl. Reviews, About)", all(x in links for x in ["#platform","#services","#pathways","#pricing","#stories","#about","#faq","#contact"]), str(links))
     q.tap("#menuToggle")
+    q.wait_for_function("document.getElementById('mobileNav').classList.contains('open')", timeout=2500)
     q.wait_for_function("document.activeElement === document.querySelector('#mobileNav .mobile-nav-links a')", timeout=2500)
     ok("Opening the mobile drawer moves keyboard focus into navigation",
        q.evaluate("document.activeElement === document.querySelector('#mobileNav .mobile-nav-links a')"))
