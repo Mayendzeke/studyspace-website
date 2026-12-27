@@ -3940,3 +3940,13 @@ body{
   .hero-announcement{margin-top:12px}
   .hero-note{max-width:34rem}
 }
+
+
+/* Pricing is a high-information decision area. Override the shared page
+   gradient here so all pricing copy sits on a reliably dark, readable field. */
+main>section#pricing{
+  background-color:#263653;
+  background-image:
+    radial-gradient(ellipse at 84% 4%,rgba(146,125,245,.17),transparent 38%),
+    linear-gradient(180deg,#263653 0%,#152744 31%,#0A1931 100%);
+}
