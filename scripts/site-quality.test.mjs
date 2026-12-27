@@ -457,6 +457,8 @@ test("mobile navigation manages keyboard focus while open", () => {
   assert.match(script, /\}, true\);[\s\S]*?window\.matchMedia/);
   assert.match(script, /event\.shiftKey && doc\.activeElement === first/);
   assert.match(script, /!event\.shiftKey && doc\.activeElement === last/);
+  assert.ok(css.includes("transition:opacity .3s ease,transform .3s ease;"), "Drawer visibility must switch immediately, not wait for an animation");
+  assert.match(css, /\.mobile-nav\.open\{[^}]*visibility:visible/);
   assert.match(script, /setMenu\(false, true\)/);
   assert.doesNotMatch(script, /const stage = doc\.getElementById\("heroStage"\)/);
 });
