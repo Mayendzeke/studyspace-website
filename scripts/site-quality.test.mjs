@@ -448,7 +448,8 @@ test("hero uses one Student app screen without stacked floating previews", () =>
 
 
 test("mobile navigation manages keyboard focus while open", () => {
-  assert.match(script, /requestAnimationFrame\(\(\) => drawerLinks\(\)\[0\]\?\.focus/);
+  assert.match(script, /syncDrawerFocus\(open\);[\s\S]*?drawerLinks\(\)\[0\]\?\.focus/);
+  assert.match(script, /link\.setAttribute\("tabindex", open \? "0" : "-1"\)/);
   assert.match(script, /event\.key !== "Tab"/);
   assert.match(script, /event\.shiftKey && doc\.activeElement === first/);
   assert.match(script, /!event\.shiftKey && doc\.activeElement === last/);
