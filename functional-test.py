@@ -183,19 +183,56 @@ with sync_playwright() as p:
     links=q.evaluate("[...document.querySelectorAll('#mobileNav .mobile-nav-links a')].map(a=>a.getAttribute('href'))")
     ok("Drawer lists every section (incl. Reviews, About)", all(x in links for x in ["#platform","#services","#pathways","#pricing","#stories","#about","#faq","#contact"]), str(links))
     q.locator("#menuToggle").focus()
+    q.evaluate("""() => {
+      window.__navFocusProbe = [];
+      document.addEventListener("keydown", event => {
+        if (event.key === "Tab") window.__navFocusProbe.push({
+          shift: event.shiftKey,
+          activeId: document.activeElement?.id || "",
+          activeHref: document.activeElement?.getAttribute("href") || "",
+          activeTag: document.activeElement?.tagName || ""
+        });
+      }, true);
+    }""")
     q.keyboard.press("Enter")
     q.wait_for_function("document.getElementById('mobileNav').classList.contains('open')", timeout=2500)
+    open_state=q.evaluate("""(() => {
+      const nav=document.getElementById('mobileNav');
+      const first=nav.querySelector('.mobile-nav-links a');
+      const last=[...nav.querySelectorAll('a')].at(-1);
+      return {expanded:document.getElementById('menuToggle').getAttribute('aria-expanded'),
+              activeId:document.activeElement?.id||'',activeTag:document.activeElement?.tagName||'',
+              firstTabIndex:first?.tabIndex,lastTabIndex:last?.tabIndex,
+              visibility:getComputedStyle(nav).visibility,transform:getComputedStyle(nav).transform};
+    })()""")
     ok("Keyboard activation opens the drawer and keeps its toggle expanded",
-       q.evaluate("document.getElementById('menuToggle').getAttribute('aria-expanded')==='true' && document.body.classList.contains('nav-open')"))
+       open_state["expanded"]=="true" and q.evaluate("document.body.classList.contains('nav-open')"), str(open_state))
     q.keyboard.press("Tab")
+    tab_state=q.evaluate("""(() => {
+      const nav=document.getElementById('mobileNav');
+      const first=nav.querySelector('.mobile-nav-links a');
+      return {activeIsFirst:document.activeElement===first,activeId:document.activeElement?.id||'',
+              activeHref:document.activeElement?.getAttribute('href')||'',activeTag:document.activeElement?.tagName||'',
+              firstTabIndex:first?.tabIndex,probe:window.__navFocusProbe};
+    })()""")
     ok("Tab from the menu toggle enters the first drawer link",
-       q.evaluate("document.activeElement === document.querySelector('#mobileNav .mobile-nav-links a')"))
+       tab_state["activeIsFirst"], str(tab_state))
     q.keyboard.press("Shift+Tab")
-    ok("Shift+Tab wraps to the last drawer link",
-       q.evaluate("document.activeElement === [...document.querySelectorAll('#mobileNav a')].at(-1)"))
+    shift_state=q.evaluate("""(() => {
+      const nav=document.getElementById('mobileNav');
+      const last=[...nav.querySelectorAll('a')].at(-1);
+      return {activeIsLast:document.activeElement===last,activeHref:document.activeElement?.getAttribute('href')||'',
+              probe:window.__navFocusProbe};
+    })()""")
+    ok("Shift+Tab wraps to the last drawer link", shift_state["activeIsLast"], str(shift_state))
     q.keyboard.press("Tab")
-    ok("Tab wraps to the first drawer link",
-       q.evaluate("document.activeElement === document.querySelector('#mobileNav .mobile-nav-links a')"))
+    tab_again=q.evaluate("""(() => {
+      const nav=document.getElementById('mobileNav');
+      const first=nav.querySelector('.mobile-nav-links a');
+      return {activeIsFirst:document.activeElement===first,activeHref:document.activeElement?.getAttribute('href')||'',
+              probe:window.__navFocusProbe};
+    })()""")
+    ok("Tab wraps to the first drawer link", tab_again["activeIsFirst"], str(tab_again))
     q.keyboard.press("Escape")
     ok("Escape closes the drawer and restores focus to its toggle",
        q.evaluate("!document.getElementById('mobileNav').classList.contains('open') && document.activeElement.id === 'menuToggle'"))
