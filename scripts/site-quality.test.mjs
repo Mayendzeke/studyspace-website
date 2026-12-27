@@ -441,7 +441,7 @@ test("hero uses one Student app screen without stacked floating previews", () =>
   const end = html.indexOf('<div class="curricula"', start);
   assert.ok(start >= 0 && end > start, "Hero stage could not be located");
   const hero = html.slice(start, end);
-  assert.equal((hero.match(/<img\\b/g) ?? []).length, 1);
-  assert.match(hero, /src="\\.\\/assets\\/app\\/classroom\\.webp"/);
+  assert.equal(hero.split("<img").length - 1, 1);
+  assert.ok(hero.includes('src="./assets/app/classroom.webp"'));
   assert.doesNotMatch(hero, /float-plan|float-mia/);
 });
