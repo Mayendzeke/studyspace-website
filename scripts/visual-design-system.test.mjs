@@ -13,11 +13,12 @@ test("public website defines a syntactically valid display-font token and self-h
   assert.match(css, /font-display:swap/);
 });
 
-test("public website uses a premium glass surface system", () => {
-  assert.match(css, /Study Space premium glass interactions/);
-  assert.match(css, /--glass-depth/);
-  assert.match(css, /backdrop-filter:\s*blur/);
-  assert.match(css, /@supports not/, "glass needs a fallback where backdrop-filter is unsupported");
+test("public website uses crisp Platinum surfaces and a restrained 3D material system", () => {
+  assert.match(css, /Study Space family visual system/);
+  assert.match(css, /--ss-neo-raised/);
+  assert.match(css, /--ss-neo-inset/);
+  assert.match(css, /html body :where\(\*\)[\s\S]*?backdrop-filter:none!important/);
+  assert.match(css, /background:linear-gradient\(145deg,#F4F0EC 0%,#D9D9D9 100%\)!important/);
 });
 
 test("public website uses the approved purple palette", () => {
@@ -35,8 +36,9 @@ test("public website shares Study Space motion timing with Student and Monitor",
   assert.match(css, /prefers-reduced-motion:reduce/);
 });
 
-test("public website has responsive 3D interaction and accessible focus states", () => {
-  assert.match(css, /perspective:1600px/);
+test("public website avoids pointer-driven tilt and keeps responsive accessible controls", () => {
+  assert.doesNotMatch(readFileSync(new URL("../script.js", import.meta.url), "utf8"), /pointermove|IntersectionObserver/);
+  assert.match(css, /\.reveal,\.reveal\.is-visible\{[\s\S]*?opacity:1!important/);
   assert.match(css, /:focus-visible/);
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
   assert.match(css, /max-width:\s*760px/);
@@ -93,10 +95,9 @@ test("public website follows the shared 3D neumorphic material system", () => {
   assert.match(css, /\.field input[\s\S]*?box-shadow:var\(--ss-neo-inset\)/);
 });
 
-test("public website keeps a light glass touch on the header and selected panels", () => {
-  assert.match(css, /\.glass,\.glass-strong\{[\s\S]*?blur\(9px\)/);
-  assert.match(css, /\.site-header \.header-bar[\s\S]*?blur\(11px\)/);
-  assert.match(css, /\.mobile-nav[\s\S]*?blur\(10px\)/);
+test("public website uses solid header and mobile surfaces with the approved palette", () => {
+  assert.match(css, /\.site-header \.header-bar[\s\S]*?background:#D9D9D9!important/);
+  assert.match(css, /\.mobile-nav\{[\s\S]*?background:#F4F0EC!important/);
   assert.match(css, /prefers-reduced-transparency:reduce/);
   assert.match(css, /--night:#D9D9D9/);
   assert.match(css, /--violet:#5d45c8/);
