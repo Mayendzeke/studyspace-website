@@ -360,5 +360,5 @@ test("the logo sits at the far left outside a content-sized navigation bar", () 
   assert.ok(bar.includes('class="header-actions"'));
   assert.ok(header.includes('id="menuToggle"'));
   assert.ok(html.includes("<b>Study Space</b>"));
-  assert.ok(html.includes("Make room for your potential."));
+  assert.ok(html.includes("Your study week, in one place."));
 });
