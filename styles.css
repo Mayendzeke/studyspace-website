@@ -3047,3 +3047,18 @@ img.media-pending::after{display:none!important}
     backdrop-filter:none!important;
   }
 }
+
+
+/* Keep the website's feature list editorial: rows and dividers, not cards. */
+#services .service-suite-grid .service-card,
+#services .service-suite-grid .service-card:hover,
+#services .service-suite-grid .service-card:focus-within{
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  transform:none!important;
+}
+#services .service-suite-grid .service-card{
+  border:0!important;
+  border-bottom:1px solid rgba(10,25,49,.16)!important;
+}
