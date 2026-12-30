@@ -2970,3 +2970,80 @@ body.nav-open::after{
     touch-action:manipulation;
   }
 }
+
+
+/* ==========================================================================
+   Study Space clarity pass — 30 December 2026
+   Preserve the warm editorial page, brand gradient and restrained 3D depth.
+   Surfaces use solid tonal layering rather than blurred glass.
+   ========================================================================== */
+:root{
+  --ss-glass-blur:0px;
+  --glass-depth:0 12px 28px rgba(10,25,49,.075);
+  --ss-neo-raised:6px 6px 13px rgba(10,25,49,.09),-6px -6px 13px rgba(255,255,255,.72),inset 1px 1px 2px rgba(255,255,255,.5);
+}
+.glass,.glass-strong{
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  background:linear-gradient(145deg,rgba(244,240,236,.98),rgba(217,217,217,.88));
+  box-shadow:var(--glass-edge),var(--ss-neo-raised);
+}
+.site-header .header-inner,
+.site-header .header-bar,
+.site-header.is-scrolled .header-inner,
+.site-header.is-scrolled .header-bar{
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+.site-header .header-inner{
+  background:transparent;
+  box-shadow:none;
+}
+.site-header .header-bar{
+  background:#D9D9D9;
+  border-color:rgba(10,25,49,.14);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.82),0 5px 14px rgba(10,25,49,.055);
+}
+.site-header.is-scrolled .header-bar{
+  background:#F4F0EC;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 7px 18px rgba(10,25,49,.075);
+}
+.mobile-nav{
+  background:#F4F0EC!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  box-shadow:-12px 0 30px rgba(10,25,49,.12),inset 0 1px 0 rgba(255,255,255,.7);
+}
+body.nav-open::after,.privacy-choices-dialog::backdrop{
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+.button-ghost{
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  background:#D9D9D9;
+}
+.button-ghost:hover{background:#F4F0EC}
+.brand-mark img,
+.site-header .header-logo-only .brand-mark img{
+  box-shadow:none!important;
+}
+.site-header .header-logo-only:hover{
+  transform:none;
+  filter:none!important;
+}
+.splash .splash-mark .studyspace-splash-logo{
+  filter:none!important;
+}
+img.media-pending{
+  animation:none!important;
+  background-image:linear-gradient(145deg,#D9D9D9,#F4F0EC)!important;
+  background-size:100% 100%!important;
+}
+img.media-pending::after{display:none!important}
+@media(max-width:760px){
+  .glass,.glass-strong,.header-inner,.header-bar,.mobile-nav{
+    -webkit-backdrop-filter:none!important;
+    backdrop-filter:none!important;
+  }
+}
