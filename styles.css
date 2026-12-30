@@ -3049,3 +3049,18 @@ img.media-pending{
 .brand-mark img,.site-header .header-logo-only .brand-mark img{
   box-shadow:0 4px 10px rgba(10,25,49,.08)!important;
 }
+
+
+/* Reduced-motion preference also applies to the clarity-pass interaction layer. */
+@media(prefers-reduced-motion:reduce){
+  .service-card,.pathway,.price-card,.testimonial,.contact-link,
+  .button,.tab,.footer-nav a,.footer-contact a{
+    transition:none!important;
+    animation:none!important;
+  }
+  .service-card:hover,.pathway:hover,.price-card:hover,.testimonial:hover,
+  .contact-link:hover,.curricula li:hover,.float:hover,.device:hover,
+  .button-primary:hover,.button-ghost:hover{
+    transform:none!important;
+  }
+}
