@@ -747,7 +747,7 @@ a:hover{color:#0A1931}
 }
 .mobile-nav-links a{border-color:var(--stroke);color:#0A1931}
 
-/* Purple is a deliberate lighting accent, not a full-page colour wash. */
+/* Hero typography stays navy; violet is reserved for small, useful accents. */
 .hero{isolation:isolate}
 .hero h1{
   color:#0A1931;
@@ -1968,7 +1968,7 @@ main>section[id]{scroll-margin-top:calc(var(--header-h) + 28px)}
 .site-header .header-logo-only .brand-copy{display:none}
 
 /* Minimal website splash: logo mark, one brand wordmark and one slim loader. */
-.splash-orbit,.splash .splash-mark::after { display:none !important; }
+.splash .splash-mark::after { display:none !important; }
 .splash .splash-mark::before {
   border-radius:25px;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.72),inset 0 -5px 9px rgba(45,31,111,.34),0 4px 0 rgba(72,52,157,.96),0 10px 20px rgba(18,17,48,.24);
