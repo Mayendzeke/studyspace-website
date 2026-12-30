@@ -158,7 +158,7 @@ test("one logo is used everywhere: header, footer, favicon, splash and error pag
 test("homepage explains the separate central assessment engine and the complete student service set", () => {
   assert.match(html, /central assessment engine/);
   assert.match(html, /separate from MIΛ chat/);
-  for (const service of ["Interactive subject labs", "Study materials &amp; flashcards", "Classroom &amp; homework support", "Messages &amp; learner community", "Study Space Monitor"]) {
+  for (const service of ["Interactive subject labs", "Study materials &amp; flashcards", "Classroom &amp; homework support", "Messages &amp; learner community", "Keep studying, even offline"]) {
     assert.ok(html.includes(service), "Missing service description: " + service);
   }
   assert.match(html, /id="services"/);
@@ -272,7 +272,7 @@ test("learner feature catalogue contains learner tools only; staff Monitor is cl
   assert.ok(services.includes("Classroom &amp; homework support"));
   assert.doesNotMatch(services, /Study Space Monitor|Open Monitor/);
   const educators = html.match(/id="teachers"[\s\S]*?<\/div>\s*<\/div>/)?.[0] ?? "";
-  assert.match(educators, /internal workspace reserved for authorised Study Space staff/);
+  assert.doesNotMatch(educators, /internal workspace|Study Space Monitor|studyspace-monitor/);
   assert.match(html, /Monitor \(staff\)/);
   assert.doesNotMatch(educators, /studyspace-monitor/);
 });
