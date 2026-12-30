@@ -236,16 +236,7 @@ body.nav-open{overflow:hidden}
 .shot img{width:100%;border-radius:calc(var(--r-lg) - 8px)}
 .shot figcaption{padding:10px 8px 4px;font-size:.82rem;color:var(--faint)}
 
-/* ---------- Services (bento) ---------- */
-.service-suite-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
-.service-card{grid-column:span 2;padding:28px;transition:transform .3s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .3s}
-.service-card{grid-column:span 4}
-.service-card:hover{transform:translateY(-5px);border-color:rgba(196,184,255,.4);box-shadow:var(--glass-edge),0 30px 70px rgba(2,4,24,.6)}
-.service-card:hover::before{opacity:1}
-.service-icon{width:46px;height:46px;padding:11px;border-radius:15px;margin-bottom:20px;color:var(--mint);background:rgba(94,226,187,.12);border:1px solid rgba(94,226,187,.25)}
-.service-card h3{font-size:1.28rem;font-weight:800;letter-spacing:-.025em;line-height:1.2}
-.service-card p{margin-top:12px;color:var(--muted);font-size:.98rem}
-.service-card .chips{margin-top:18px}
+/* Service features use the consolidated editorial row layout below. */
 
 /* ---------- How it works ---------- */
 .how-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,88px);align-items:start}
@@ -1379,40 +1370,6 @@ main>section .wrap{position:relative;z-index:1}
   background-color:transparent;
   background-image:none;
 }
-/* More dimensional service cards with readable surfaces and subtle violet edge-light. */
-.service-card{
-  position:relative;
-  border-color:rgba(93,69,200,.14);
-  background:
-    linear-gradient(145deg,rgba(255,255,255,.78),rgba(217,217,217,.53) 64%,rgba(146,125,245,.055)),
-    var(--panel,rgba(244,240,236,.86));
-  box-shadow:
-    inset 1px 1px 0 rgba(255,255,255,.78),
-    inset -1px -1px 0 rgba(10,25,49,.045),
-    0 14px 36px rgba(10,25,49,.075);
-  -webkit-backdrop-filter:blur(14px);
-  backdrop-filter:blur(14px);
-  transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease;
-}
-.service-card:hover{
-  transform:translateY(-4px);
-  border-color:rgba(93,69,200,.34);
-  box-shadow:
-    inset 1px 1px 0 rgba(255,255,255,.82),
-    0 20px 44px rgba(10,25,49,.13),
-    0 0 0 1px rgba(146,125,245,.10);
-}
-.service-card-reader{
-  background:
-    radial-gradient(ellipse at 88% 0%,rgba(146,125,245,.22),transparent 62%),
-    linear-gradient(140deg,rgba(255,255,255,.88),rgba(217,217,217,.60));
-  border-color:rgba(93,69,200,.28);
-}
-.service-card-reader .service-icon{color:#5D45C8}
-.service-card .chips li{
-  border-color:rgba(93,69,200,.16);
-  background:linear-gradient(145deg,rgba(255,255,255,.8),rgba(217,217,217,.48));
-}
 .hero-pill-trial{
   border-color:rgba(93,69,200,.12);
   background:rgba(217,217,217,.30);
@@ -1430,12 +1387,7 @@ main>section .wrap{position:relative;z-index:1}
   backdrop-filter:blur(18px);
   box-shadow:inset 1px 1px 0 rgba(255,255,255,.16),0 20px 46px rgba(0,0,0,.23);
 }
-@media(prefers-reduced-motion:reduce){
-  main>section::before{content:none}
-@media(max-width:760px){
-  body{background-attachment:scroll}
-  main>section::before{content:none}
-
+@media(max-width:760px){body{background-attachment:scroll}}
 
 /* ---------- Seamless full-page Platinum-to-Midnight fog ---------- */
 :root{
@@ -1446,10 +1398,6 @@ html{background:var(--ss-page-top)}
 body{
   background-color:var(--ss-page-deep);
   background-image:
-    radial-gradient(ellipse 74rem 48rem at 9% 4%,rgba(146,125,245,.17),transparent 76%),
-    radial-gradient(ellipse 70rem 46rem at 93% 27%,rgba(93,69,200,.13),transparent 79%),
-    radial-gradient(ellipse 68rem 52rem at 18% 58%,rgba(82,105,137,.18),transparent 78%),
-    radial-gradient(ellipse 76rem 52rem at 84% 84%,rgba(93,69,200,.11),transparent 80%),
     linear-gradient(180deg,
       var(--ss-page-top) 0%,
       #D5D3DA 12%,
@@ -1465,8 +1413,7 @@ body{
   background-size:100% 100%;
   background-attachment:scroll;
 }
-/* Remove decorative section stripes and local colour panels. The shared
-   page gradient and broad radial lights now flow behind every section. */
+/* Sections share one continuous page gradient; no local glow panels or divider stripes. */
 main>section{
   border:0;
   border-image:none;
@@ -1744,42 +1691,6 @@ main>section[id]{scroll-margin-top:calc(var(--header-h) + 28px)}
   transform-style:preserve-3d;
 }
 .shot img{width:100%;height:auto;max-height:560px;object-fit:contain;object-position:center}
-.service-suite-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  grid-auto-flow:row;
-  align-items:start;
-  gap:0 clamp(28px,4vw,52px);
-  border-top:1px solid rgba(10,25,49,.16);
-}
-.service-card{
-  grid-column:auto;
-  position:relative;
-  display:grid;
-  grid-template-columns:44px minmax(0,1fr);
-  align-items:start;
-  gap:0 16px;
-  min-width:0;
-  min-height:0;
-  height:auto;
-  overflow:visible;
-  padding:24px 0;
-  border:0;
-  border-bottom:1px solid rgba(10,25,49,.16);
-  border-radius:0;
-  background:transparent;
-  box-shadow:none;
-  transform:none;
-  transform-style:flat;
-  transition:border-color var(--ss-motion-base) var(--ss-motion-ease);
-}
-.service-card::after{display:none!important;content:none!important}
-.service-card>*{position:static;z-index:auto}
-.service-card .service-icon{grid-column:1;grid-row:1 / span 3;transform:none;margin:2px 0 0}
-.service-card h3{grid-column:2;max-width:none;line-height:1.25;transform:none}
-.service-card p{grid-column:2;flex:none;min-width:0;margin-top:8px}
-.service-card .chips{grid-column:2;margin-top:10px;padding-top:0}
-.service-card .text-link{grid-column:2;margin-top:12px;padding-top:0}
 .pathway{
   transform-style:preserve-3d;
   box-shadow:var(--glass-edge),var(--ss-depth-raised),0 12px 24px rgba(10,25,49,.055);
@@ -2612,55 +2523,68 @@ body.nav-open::after{
   .showcase-panel{padding:14px;border-radius:21px}
 }
 
-/* Consistent 3D raised cards across learner features, pathways and pricing. */
+/* Study tools use an editorial list instead of a repeated bento-card grid. */
 .service-suite-grid{
   display:grid;
-  grid-template-columns:repeat(6,minmax(0,1fr));
-  gap:18px;
-  align-items:stretch;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:0 clamp(28px,4vw,52px);
+  align-items:start;
+  border-top:1px solid rgba(10,25,49,.16);
 }
-.service-card,.service-card{
-  grid-column:span 2;
-  display:flex;
-  flex-direction:column;
+.service-card{
+  display:grid;
+  grid-template-columns:44px minmax(0,1fr);
+  align-items:start;
+  gap:0 16px;
   min-width:0;
-  min-height:100%;
-  height:100%;
-  padding:clamp(22px,2vw,29px);
-  border:1px solid rgba(93,69,200,.15);
-  border-radius:var(--ss-card-radius);
-  background:linear-gradient(145deg,rgba(250,248,245,.96),rgba(217,217,217,.84));
+  min-height:0;
+  height:auto;
+  padding:24px 0;
+  border:0;
+  border-bottom:1px solid rgba(10,25,49,.16);
+  border-radius:0;
+  background:transparent;
   color:#0A1931;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.92),7px 7px 18px rgba(10,25,49,.09),-6px -6px 16px rgba(255,255,255,.48);
-  transition:transform var(--ss-motion-base) var(--ss-motion-ease),box-shadow var(--ss-motion-base) var(--ss-motion-ease),border-color var(--ss-motion-base) var(--ss-motion-ease);
+  box-shadow:none;
+  transform:none;
+  transform-style:flat;
+  transition:border-color var(--ss-motion-base) var(--ss-motion-ease);
 }
-.service-card{grid-column:span 4}
 .service-card .service-icon{
-  display:block;
-  width:48px;
-  height:48px;
-  padding:11px;
-  margin:0 0 18px;
-  border-radius:15px;
-  border:1px solid rgba(93,69,200,.15);
-  background:rgba(93,69,200,.08);
+  grid-column:1;
+  grid-row:1 / span 3;
+  display:grid;
+  place-items:center;
+  width:40px;
+  height:40px;
+  padding:9px;
+  margin:2px 0 0;
+  border:1px solid rgba(93,69,200,.16);
+  border-radius:12px;
+  background:rgba(93,69,200,.07);
   color:#5D45C8;
 }
 .service-card h3{
-  max-width:29ch;
+  grid-column:2;
+  max-width:none;
   color:#0A1931;
-  font-size:1.19rem;
-  line-height:1.24;
-  letter-spacing:-.025em;
+  font-size:1.12rem;
+  line-height:1.25;
+  letter-spacing:-.02em;
 }
 .service-card p{
-  flex:1 1 auto;
-  margin-top:11px;
+  grid-column:2;
+  margin-top:8px;
   color:#52617A;
   font-size:.94rem;
   line-height:1.68;
 }
-.service-card .chips{margin-top:auto;padding-top:17px;gap:7px}
+.service-card .chips{
+  grid-column:2;
+  margin-top:10px;
+  padding-top:0;
+  gap:7px;
+}
 .service-card .chips li{
   border-color:rgba(93,69,200,.13);
   background:rgba(217,217,217,.6);
@@ -2668,30 +2592,29 @@ body.nav-open::after{
   font-size:.76rem;
 }
 .service-card-reader{
-  border-color:rgba(93,69,200,.28);
-  background:
-    radial-gradient(ellipse at 92% 0%,rgba(146,125,245,.15),transparent 58%),
-    linear-gradient(145deg,#F8F5F1,#D9D9D9);
+  padding-left:16px;
+  border-left:3px solid #5D45C8;
+  background:transparent;
+}
+.service-card:focus-within{
+  outline:2px solid rgba(93,69,200,.35);
+  outline-offset:4px;
+  box-shadow:none;
 }
 @media(any-hover:hover) and (any-pointer:fine){
   .service-card:hover{
-    transform:translateY(-4px);
-    border-color:rgba(93,69,200,.3);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.95),10px 14px 26px rgba(10,25,49,.13),-5px -5px 14px rgba(255,255,255,.56);
+    transform:none;
+    border-color:rgba(93,69,200,.32);
+    box-shadow:none;
   }
 }
-.service-card:focus-within{
-  border-color:rgba(93,69,200,.4);
-  box-shadow:0 0 0 3px rgba(93,69,200,.09),var(--ss-neo-raised);
-}
 @media(max-width:980px){
-  .service-suite-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-  .service-card,.service-card{grid-column:span 1}
-  .service-card{grid-column:1/-1}
+  .service-suite-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+  .service-card{grid-column:auto}
 }
 @media(max-width:640px){
-  .service-suite-grid{grid-template-columns:minmax(0,1fr);gap:13px}
-  .service-card,.service-card{grid-column:1/-1;padding:22px}
+  .service-suite-grid{grid-template-columns:minmax(0,1fr);gap:0}
+  .service-card{grid-column:auto;padding:20px 0}
 }
 
 /* Journey and learning companion. */
@@ -3014,8 +2937,7 @@ body.nav-open::after{
   .how-grid,.mia-grid,.about-grid,.faq-grid,.contact-grid{grid-template-columns:minmax(0,1fr)}
   .how-head,.faq-grid .section-head{position:static}
   .service-suite-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .service-card,.service-card{grid-column:span 1}
-  .service-card{grid-column:1/-1}
+  .service-card{grid-column:auto}
   .pathway-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .pathway,.pathway:nth-child(n){min-height:190px}
   .pricing-grid{grid-template-columns:minmax(0,1fr);max-width:600px}
@@ -3029,7 +2951,7 @@ body.nav-open::after{
   .hero-grid{gap:28px}
   .hero-stage{max-width:100%;margin-top:0}
   .service-suite-grid{grid-template-columns:minmax(0,1fr)}
-  .service-card,.service-card{grid-column:1/-1}
+  .service-card{grid-column:auto}
   .pathway-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .pathway,.pathway:nth-child(n){min-height:175px}
   .stories-grid{grid-template-columns:minmax(0,1fr)}
