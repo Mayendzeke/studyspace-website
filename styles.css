@@ -182,8 +182,6 @@ body.nav-open{overflow:hidden}
 .hero h1{margin-top:22px;font-family:var(--font-display);font-size:clamp(2.55rem,5.9vw,4.7rem);line-height:1.03;font-weight:800;letter-spacing:-.04em;text-wrap:balance}
 .hero-lede{margin-top:22px;max-width:34rem;font-size:clamp(1.05rem,1.6vw,1.2rem);color:var(--muted)}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.hero-note{margin-top:22px;max-width:32rem;font-size:.9rem;color:var(--faint)}
-
 .hero-stage{position:relative;padding:3% 0 9%;--rx:4deg;--ry:-9deg;perspective:1600px}
 .device{position:relative;border-radius:var(--r-lg);overflow:hidden;transform:rotateY(var(--ry)) rotateX(var(--rx));transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.7,.2,1);
   box-shadow:var(--glass-edge),0 40px 90px rgba(2,4,24,.65),0 0 0 1px rgba(146,125,245,.18)}
@@ -495,7 +493,6 @@ html.js body:not(.splash-dismissed) .hero-stage{opacity:0;transform:translateY(1
 .brand-powered{font-size:.64rem;letter-spacing:.12em}
 
 /* ---------- Cursor glow (fine pointers only) and drawer extras ---------- */
-.mobile-nav-actions .mobile-monitor{justify-self:center;margin-top:6px}
 .service-card.tilting{transition:border-color .3s,box-shadow .3s}
 
 /* Without JavaScript every tab panel stays readable and the tab buttons are hidden. */
@@ -569,7 +566,7 @@ a:hover{color:#0A1931}
 .mobile-nav-links a{border-color:var(--stroke);color:#0A1931}
 .hero-pill{border-color:var(--stroke-strong);background:rgba(217,217,217,.7);color:#0A1931}
 .dot{background:#5d45c8;box-shadow:0 0 0 4px rgba(93,69,200,.12)}
-.hero-lede,.hero-note,.section-head p,.lead,.fine,.showcase-copy p,.service-card p,.steps p,.pathway p,.audience-panel>p,.review-invite p,.price-text,.price-amount span,.payment p,.cta-copy p,.install p,.about-copy,.faq-answer,.contact-form .fine,.footer-brand p,.footer-contact{color:var(--muted)}
+.hero-lede,.section-head p,.lead,.fine,.showcase-copy p,.service-card p,.steps p,.pathway p,.audience-panel>p,.review-invite p,.price-text,.price-amount span,.payment p,.cta-copy p,.install p,.about-copy,.faq-answer,.contact-form .fine,.footer-brand p,.footer-contact{color:var(--muted)}
 .device{box-shadow:var(--glass-edge),0 40px 90px rgba(10,25,49,.18),0 0 0 1px rgba(93,69,200,.18)}
 .device-bar{background:rgba(10,25,49,.94);color:#D9D9D9}
 .curricula{border-color:var(--stroke)}
@@ -783,7 +780,7 @@ a:hover{color:#0A1931}
   color:#0A1931;
 }
 .dot{background:#5D45C8;box-shadow:0 0 0 4px rgba(93,69,200,.13)}
-.hero-lede,.hero-note,.section-head p,.lead,.fine,.showcase-copy p,.service-card p,
+.hero-lede,.section-head p,.lead,.fine,.showcase-copy p,.service-card p,
 .steps p,.pathway p,.audience-panel>p,.review-invite p,.price-text,.price-amount span,
 .payment p,.cta-copy p,.install p,.about-copy,.faq-answer,.contact-form .fine,
 .footer-brand p,.footer-contact{color:var(--muted)}
@@ -1182,7 +1179,7 @@ body{
 .hero::before{opacity:.8}
 .section-head h2,.showcase-copy h3,.how-head h2,.mia-copy h2,.about-grid h2,.cta-copy h2{color:#0A1931}
 .hero h1{color:#0A1931}
-.hero-lede,.hero-note,.section-head p,.lead,.fine,.showcase-copy p,.service-card p,
+.hero-lede,.section-head p,.lead,.fine,.showcase-copy p,.service-card p,
 .steps p,.pathway p,.audience-panel>p,.review-invite p,.price-text,.price-amount span,
 .payment p,.cta-copy p,.install p,.about-copy,.faq-answer,.contact-form .fine,
 .footer-brand p,.footer-contact{color:rgba(10,25,49,.72)}
@@ -1370,12 +1367,6 @@ main>section .wrap{position:relative;z-index:1}
   background-color:transparent;
   background-image:none;
 }
-.hero-pill-trial{
-  border-color:rgba(93,69,200,.12);
-  background:rgba(217,217,217,.30);
-  color:#34445D;
-}
-.hero-pill-trial .dot{background:#8F7AF0}
 #pricing .price-card{
   background:
     
@@ -2357,10 +2348,6 @@ body.nav-open::after{
   background:#5D45C8;
   box-shadow:0 0 0 4px rgba(93,69,200,.10);
 }
-.hero-pill-trial{
-  background:rgba(217,217,217,.44);
-  border-color:rgba(10,25,49,.10);
-}
 .hero h1{
   max-width:12ch;
   margin-top:22px;
@@ -2385,13 +2372,6 @@ body.nav-open::after{
   margin-top:30px;
 }
 .hero-actions .button{min-height:52px}
-.hero-note{
-  max-width:38rem;
-  margin-top:18px;
-  color:rgba(10,25,49,.64);
-  font-size:.88rem;
-  line-height:1.65;
-}
 .hero-stage{width:100%;min-width:0;perspective:1450px}
 .device{
   overflow:hidden;
