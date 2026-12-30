@@ -117,3 +117,13 @@ test("public website globally overrides legacy backdrop blur in all sections", (
   assert.match(finalPolicy, /dialog::backdrop/);
   assert.match(finalPolicy, /backdrop-filter:none!important/);
 });
+
+
+test("mobile public-site controls use thumb-size targets and prevent form auto-zoom", () => {
+  const mobile = css.slice(css.lastIndexOf("Mobile refinement: touch targets"));
+  assert.match(mobile, /100dvh/);
+  assert.match(mobile, /env\(safe-area-inset-bottom\)/);
+  assert.match(mobile, /min-height:44px/);
+  assert.match(mobile, /font-size:16px!important/);
+  assert.match(mobile, /backdrop-filter:none!important/);
+});
