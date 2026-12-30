@@ -12,8 +12,8 @@ const site = "https://mayendzeke.github.io/studyspace-website/";
 const jsonLd = () => JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
 const textOf = fragment => fragment.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&#x27;|&#39;/g, "'").replace(/\s+/g, " ").trim();
 
-test("website consistently describes the 7-day free trial", () => {
-  assert.match(html, /7-day(?: \(168-hour\))? free trial|7 days of free access/i);
+test("website consistently describes the 30-day free trial", () => {
+  assert.match(html, /30-day(?: \(720-hour\))? free trial|30 days of free access/i);
 });
 
 test("pricing is preserved exactly: E100 for 7 days, E180 for 14 days, E350 for 28 days", () => {
@@ -158,17 +158,20 @@ test("one logo is used everywhere: header, footer, favicon, splash and error pag
 test("homepage explains the separate central assessment engine and the complete student service set", () => {
   assert.match(html, /central assessment engine/);
   assert.match(html, /separate from MIΛ chat/);
-  for (const service of ["Interactive subject labs", "Study materials &amp; flashcards", "Classroom &amp; homework support", "Messages &amp; learner community", "Study Space Monitor"]) {
+  for (const service of ["Interactive subject labs", "Study materials &amp; flashcards", "Classroom &amp; homework support", "Messages &amp; learner community", "Keep studying, even offline"]) {
     assert.ok(html.includes(service), "Missing service description: " + service);
   }
   assert.match(html, /id="services"/);
   assert.match(html, /href="#services"/);
 });
 
-test("service cards use responsive glass styling and respect reduced motion", () => {
-  assert.match(css, /\.service-suite-grid/);
-  assert.match(css, /\.service-card:hover/);
-  assert.match(css, /@media \(max-width:640px\)/);
+test("service features use an editorial two-column list that adapts to mobile", () => {
+  const serviceStyles = css.slice(css.indexOf("/* Study tools use an editorial list"));
+  assert.match(serviceStyles, /grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
+  assert.match(serviceStyles, /\.service-card\{[\s\S]*?display:grid[\s\S]*?border-bottom:1px solid/);
+  assert.match(serviceStyles, /\.service-card:hover\{[\s\S]*?transform:none[\s\S]*?box-shadow:none/);
+  assert.doesNotMatch(serviceStyles, /\.service-card::after[\s\S]*?radial-gradient/);
+  assert.match(css, /@media\(max-width:760px\)[\s\S]*?\.service-suite-grid\{grid-template-columns:minmax\(0,1fr\)/);
   assert.match(css, /prefers-reduced-motion:reduce/);
 });
 
@@ -219,11 +222,12 @@ test("large product screenshots have a lightweight loading skeleton", () => {
   assert.match(css, /prefers-reduced-motion:reduce/);
 });
 
-test("pointer depth is retained but updated through animation frames", () => {
+test("pointer depth is limited to interactive cards without a cursor glow", () => {
   assert.match(script, /requestAnimationFrame/);
   assert.match(script, /perspective\(950px\)/);
-  assert.match(css, /\.cursor-glow/);
-  assert.doesNotMatch(css, /\.cursor-glow\s*\{\s*display:none!important/);
+  assert.doesNotMatch(script, /cursorGlow|\.cursor-glow/);
+  assert.doesNotMatch(html, /id="cursorGlow"|class="cursor-glow"|class="aurora"/);
+  assert.doesNotMatch(css, /\.cursor-glow|\.aurora|ss-section-aurora/);
 });
 
 
@@ -268,7 +272,7 @@ test("learner feature catalogue contains learner tools only; staff Monitor is cl
   assert.ok(services.includes("Classroom &amp; homework support"));
   assert.doesNotMatch(services, /Study Space Monitor|Open Monitor/);
   const educators = html.match(/id="teachers"[\s\S]*?<\/div>\s*<\/div>/)?.[0] ?? "";
-  assert.match(educators, /internal workspace reserved for authorised Study Space staff/);
+  assert.doesNotMatch(educators, /internal workspace|Study Space Monitor|studyspace-monitor/);
   assert.match(html, /Monitor \(staff\)/);
   assert.doesNotMatch(educators, /studyspace-monitor/);
 });
@@ -323,12 +327,11 @@ test("pricing notice spans the pricing section rather than sitting inside the he
   assert.doesNotMatch(head, /pricing-note/);
 });
 
-test("the public website uses the shared 3D elevation and motion contract", () => {
+test("the public website uses restrained 3D elevation and motion", () => {
   for (const token of ["--ss-motion-fast:140ms", "--ss-motion-base:220ms", "--ss-motion-slow:420ms", "--ss-depth-raised:", "--ss-depth-inset:"]) {
     assert.ok(css.includes(token), "Missing design token " + token);
   }
-  assert.match(css, /\.service-card\{[\s\S]*?transform-style:preserve-3d/);
-  assert.match(css, /\.service-card:hover::after\{opacity:/);
+  assert.match(css, /\.pathway\{[\s\S]*?transform-style:preserve-3d/);
   assert.match(css, /\.tab\[aria-selected="true"\]\{[\s\S]*?transform:translateY\(-1px\)/);
   assert.match(css, /@media\(any-hover:hover\) and \(any-pointer:fine\)/);
   assert.match(css, /@media\(prefers-reduced-motion:reduce\)/);
@@ -360,5 +363,16 @@ test("the logo sits at the far left outside a content-sized navigation bar", () 
   assert.ok(bar.includes('class="header-actions"'));
   assert.ok(header.includes('id="menuToggle"'));
   assert.ok(html.includes("<b>Study Space</b>"));
-  assert.ok(html.includes("Make room for your potential."));
+  assert.ok(html.includes("Your study week, in one place."));
+});
+
+test("public navigation keeps staff access in the footer and avoids internal workspace jargon", () => {
+  const mainContent = html.slice(html.indexOf("<main"), html.indexOf("<footer"));
+  assert.doesNotMatch(mainContent, /Monitor\s*\(staff\)|internal workspace|in Monitor/);
+  assert.match(html, /Monitor\s*\(staff\)/);
+});
+
+test("the public website uses no ambient radial glow or hero bloom", () => {
+  assert.doesNotMatch(css, /radial-gradient|\.hero::before|\.splash-orbit\s*\{/);
+  assert.match(css, /\.hero h1\{[\s\S]*?color:#0A1931/);
 });
