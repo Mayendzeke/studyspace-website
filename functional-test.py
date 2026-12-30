@@ -186,9 +186,10 @@ with sync_playwright() as p:
               buttonTransition:getComputedStyle(button).transitionDuration,
               heroOpacity:getComputedStyle(document.querySelector('.hero h1')).opacity};
     })()""")
+    duration_values = lambda value: [float(part.strip().replace("s", "")) for part in value.split(",")]
     ok("Reduced motion removes reveal effects and suppresses interaction transitions",
-       reduced["reveals"]==0 and float(reduced["cardTransition"].replace("s",""))<0.001
-       and float(reduced["buttonTransition"].replace("s",""))<0.001
+       reduced["reveals"]==0 and all(value < 0.001 for value in duration_values(reduced["cardTransition"]))
+       and all(value < 0.001 for value in duration_values(reduced["buttonTransition"]))
        and reduced["heroOpacity"]=="1",str(reduced)); c.close()
 w=max(len(r[0]) for r in R)
 for n,c,d in R: print(("PASS " if c else "FAIL ")+n+(f"  [{d}]" if (d and not c) else ""))
