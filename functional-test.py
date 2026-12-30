@@ -17,6 +17,11 @@ with sync_playwright() as p:
     def ready(q): q.goto(B); q.wait_for_selector("body.splash-dismissed",timeout=8000); q.wait_for_timeout(500)
     # --- desktop ---
     c,q=page(); ready(q)
+    blur_state=q.evaluate("""(()=>Array.from(document.querySelectorAll('body *')).filter(e=>{
+      const value=getComputedStyle(e).backdropFilter;
+      return value && value!=='none';
+    }).slice(0,12).map(e=>({tag:e.tagName,cls:typeof e.className==='string'?e.className:'',blur:getComputedStyle(e).backdropFilter})) )()""")
+    ok("All visible website elements render without backdrop blur", len(blur_state)==0, str(blur_state))
     ok("Splash plays then hides, header logo present", q.evaluate("getComputedStyle(document.getElementById('splash')).visibility")=="hidden" and q.locator(".site-header .brand-mark img").count()==1)
     # Desktop geometry and the shared Study Space dimensional design.
     design=q.evaluate("""(()=>{
