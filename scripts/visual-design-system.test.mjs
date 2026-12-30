@@ -107,3 +107,13 @@ test("public website content and navigation stay sharp without glass blur or log
   assert.match(css, /--night:#D9D9D9/);
   assert.match(css, /--violet:#5d45c8/);
 });
+
+
+test("public website globally overrides legacy backdrop blur in all sections", () => {
+  const index = css.lastIndexOf("Final all-surface clarity rule:");
+  assert.ok(index > 0);
+  const finalPolicy = css.slice(index);
+  assert.match(finalPolicy, /html body :where\(\*\)/);
+  assert.match(finalPolicy, /dialog::backdrop/);
+  assert.match(finalPolicy, /backdrop-filter:none!important/);
+});

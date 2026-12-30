@@ -381,3 +381,14 @@ test("public copy names the Study Space Tutor instead of using generic companion
   assert.match(html, /Study Space tutor/i);
   assert.doesNotMatch(html, /learning companion/i);
 });
+
+
+test("the entire public website is blur-free and never hides reveal content", () => {
+  const index = css.lastIndexOf("Final all-surface clarity rule:");
+  assert.ok(index > 0);
+  const finalPolicy = css.slice(index);
+  assert.match(finalPolicy, /html body :where\(\*\)/);
+  assert.match(finalPolicy, /backdrop-filter:none!important/);
+  assert.match(css, /\.reveal,\.reveal\.is-visible\{[\s\S]*?opacity:1!important/);
+  assert.match(css, /img\.media-pending\{[\s\S]*?animation:none!important/);
+});
