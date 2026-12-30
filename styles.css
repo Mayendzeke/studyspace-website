@@ -1378,13 +1378,13 @@ main>section .wrap{position:relative;z-index:1}
 .hero-pill-trial .dot{background:#8F7AF0}
 #pricing .price-card{
   background:
-    radial-gradient(ellipse at 100% 0%,rgba(146,125,245,.13),transparent 52%),
+    
     linear-gradient(150deg,rgba(244,240,236,.99),rgba(217,217,217,.95));
 }
 #contact .contact-form,
 #contact .contact-link{
-  -webkit-backdrop-filter:blur(18px);
-  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
   box-shadow:inset 1px 1px 0 rgba(255,255,255,.16),0 20px 46px rgba(0,0,0,.23);
 }
 @media(max-width:760px){body{background-attachment:scroll}}
