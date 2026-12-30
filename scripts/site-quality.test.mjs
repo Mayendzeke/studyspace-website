@@ -12,8 +12,8 @@ const site = "https://mayendzeke.github.io/studyspace-website/";
 const jsonLd = () => JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
 const textOf = fragment => fragment.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&#x27;|&#39;/g, "'").replace(/\s+/g, " ").trim();
 
-test("website consistently describes the 7-day free trial", () => {
-  assert.match(html, /7-day(?: \(168-hour\))? free trial|7 days of free access/i);
+test("website consistently describes the 30-day free trial", () => {
+  assert.match(html, /30-day(?: \(720-hour\))? free trial|30 days of free access/i);
 });
 
 test("pricing is preserved exactly: E100 for 7 days, E180 for 14 days, E350 for 28 days", () => {
