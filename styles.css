@@ -3087,3 +3087,48 @@ img.media-pending{
   background-image:linear-gradient(145deg,#E7E4E0,#D9D9D9)!important;
   background-size:100% 100%!important;
 }
+
+
+/* Mobile refinement: touch targets, form focus and gesture-safe space. */
+@media(max-width:760px){
+  html{
+    min-height:100dvh;
+    scroll-padding-top:calc(var(--header-h) + env(safe-area-inset-top) + 16px);
+  }
+  body{min-height:100dvh}
+  .site-header{top:max(8px,env(safe-area-inset-top))}
+  .mobile-nav{
+    height:100dvh;
+    min-height:100dvh;
+    padding-top:calc(var(--header-h) + max(30px,env(safe-area-inset-top)));
+    padding-bottom:max(24px,env(safe-area-inset-bottom));
+    -webkit-backdrop-filter:none!important;
+    backdrop-filter:none!important;
+  }
+  .mobile-nav-links a,
+  .mobile-nav-actions .button,
+  .menu-toggle,
+  .button,
+  .tab,
+  .back-top,
+  #contact .contact-link{
+    min-height:44px;
+    touch-action:manipulation;
+  }
+  .mobile-nav-links a{min-height:52px}
+  input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),
+  select,textarea{
+    min-height:48px;
+    font-size:16px!important;
+    line-height:1.4;
+  }
+  textarea{min-height:112px}
+  .button,.tab{padding-block:11px}
+  #contact .contact-link{padding-block:12px}
+  #get-started .qr img{max-width:min(146px,42vw);height:auto}
+}
+@media(max-width:380px){
+  .site-header .header-inner{gap:8px}
+  .mobile-nav{padding-inline:18px}
+  .mobile-nav-actions .button{width:100%}
+}
