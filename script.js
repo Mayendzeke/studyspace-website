@@ -201,44 +201,9 @@
       });
     }
 
-    doc.querySelectorAll(".glass,.glass-strong").forEach(el => {
-      let frame = 0;
-      let point = null;
-      el.addEventListener("pointermove", event => {
-        point = { x: event.clientX, y: event.clientY };
-        if (frame) return;
-        frame = requestAnimationFrame(() => {
-          frame = 0;
-          if (!point) return;
-          const rect = el.getBoundingClientRect();
-          el.style.setProperty("--mx", (point.x - rect.left) + "px");
-          el.style.setProperty("--my", (point.y - rect.top) + "px");
-        });
-      }, { passive: true });
-    });
 
-    const glow = doc.getElementById("cursorGlow");
-    if (glow) {
-      let glowFrame = 0;
-      let pointer = null;
-      doc.addEventListener("pointermove", event => {
-        if (event.pointerType === "touch") return;
-        pointer = { x: event.clientX, y: event.clientY };
-        if (glowFrame) return;
-        glowFrame = requestAnimationFrame(() => {
-          glowFrame = 0;
-          if (!pointer) return;
-          glow.style.transform = "translate3d(" + pointer.x + "px," + pointer.y + "px,0) translate3d(-50%,-50%,0)";
-          glow.style.opacity = ".9";
-        });
-      }, { passive: true });
-      doc.documentElement.addEventListener("pointerleave", () => {
-        pointer = null;
-        glow.style.opacity = "0";
-      });
-    }
 
-    doc.querySelectorAll(".service-card,.price-card,.testimonial,.contact-link,.pathway").forEach(card => {
+    doc.querySelectorAll(".price-card,.testimonial,.contact-link,.pathway").forEach(card => {
       let frame = 0;
       let point = null;
       card.addEventListener("pointermove", event => {
