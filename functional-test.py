@@ -36,9 +36,10 @@ with sync_playwright() as p:
       const rows=[...new Set(cards.map(r=>Math.round(r.top)))];
       const overlap=cards.some((a,i)=>cards.slice(i+1).some(b=>a.left<b.right-1&&a.right>b.left+1&&a.top<b.bottom-1&&a.bottom>b.top+1));
       return {
-        card3d:cs.transformStyle==='preserve-3d',
-        cardShadow:cs.boxShadow!=='none',
-        cardRadius:parseFloat(cs.borderTopLeftRadius)>=16,
+        cardGrid:cs.display==='grid',
+        cardShadow:cs.boxShadow==='none',
+        cardRadius:parseFloat(cs.borderTopLeftRadius)===0,
+        cardDivider:cs.borderBottomWidth==='1px',
         buttonMotion:parseFloat(bs.transitionDuration)>0.05,
         panelAnimation:ps.animationName!=='none',
         headerSeparated:brand.right<=nav.left+2&&nav.right<=actions.left+2,
@@ -51,12 +52,12 @@ with sync_playwright() as p:
         sectionsFit:[...document.querySelectorAll('main>.section .wrap')].every(e=>{const r=e.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1})
       };
     })()""")
-    ok("3D cards use raised surfaces, rounded corners and preserved depth", design["card3d"] and design["cardShadow"] and design["cardRadius"], str(design))
+    ok("Service features use editorial rows with clear dividers", design["cardGrid"] and design["cardShadow"] and design["cardRadius"] and design["cardDivider"], str(design))
     ok("Buttons and tab panels have purposeful transitions", design["buttonMotion"] and design["panelAnimation"], str(design))
     ok("Desktop header groups do not overlap", design["headerSeparated"], str(design))
     ok("Logo stays on the far left outside the navigation bar", design["logoOutsideBar"], str(design))
     ok("Navigation bar fits its links and account actions", design["headerBarFits"] and design["navAndActionsInsideBar"], str(design))
-    ok("Feature cards form four balanced, non-overlapping rows", design["gridRows"]==4 and not design["gridOverlap"], str(design))
+    ok("Feature rows form five balanced, non-overlapping pairs", design["gridRows"]==5 and not design["gridOverlap"], str(design))
     ok("Desktop sections fit the viewport without horizontal overflow", design["noPageOverflow"] and design["sectionsFit"], str(design))
     # nav links scroll to their sections
     for label,href in [("Platform","#platform"),("Pathways","#pathways"),("Pricing","#pricing"),("FAQ","#faq")]:
@@ -110,28 +111,25 @@ with sync_playwright() as p:
     ok("Back-to-top appears and scroll-progress bar grows", vis and w>5, f"progress={w:.0f}%")
     q.click("#backTop"); q.wait_for_timeout(1200)
     ok("Back-to-top returns to the top", q.evaluate("window.scrollY")<20)
-    # glow + tilt
+    # Confirm decorative cursor glow and card tilt are absent.
     q.evaluate("document.getElementById('services').scrollIntoView()"); q.wait_for_timeout(900)
     hover_card=q.locator("#services .service-card").nth(2)
     hover_card.scroll_into_view_if_needed(); q.wait_for_timeout(350)
     box=hover_card.bounding_box(); q.mouse.move(box["x"]+box["width"]*.8,box["y"]+box["height"]*.3); q.wait_for_timeout(450)
-    pointerState=q.evaluate("""(()=>{
+    pointerState=q.evaluate("""(()=> {
       const glow=document.getElementById("cursorGlow");
       const card=document.querySelectorAll(".service-card")[2];
       return {
         finePointer:matchMedia("(any-hover:hover) and (any-pointer:fine)").matches,
         primaryPointer:matchMedia("(hover:hover) and (pointer:fine)").matches,
-        glowDisplay:getComputedStyle(glow).display,
-        glowOpacity:getComputedStyle(glow).opacity,
-        glowInlineOpacity:glow.style.opacity,
+        noCursorGlow:glow===null,
         cardTransform:card.style.transform,
+        cardShadow:getComputedStyle(card).boxShadow,
         cardHover:card.matches(":hover")
       };
     })()""")
-    ok("Cursor glow follows the pointer", float(pointerState["glowOpacity"])>0.5, str(pointerState))
-    ok("Service cards tilt in 3D on hover", "perspective" in pointerState["cardTransform"], str(pointerState))
-    q.mouse.move(5,5); q.wait_for_timeout(200)
-    ok("Tilt resets when the pointer leaves", q.evaluate("document.querySelectorAll('.service-card')[2].style.transform")=="")
+    ok("Ambient cursor glow has been removed", pointerState["noCursorGlow"], str(pointerState))
+    ok("Editorial service rows remain flat on hover", pointerState["cardTransform"]=="" and pointerState["cardShadow"]=="none" and pointerState["cardHover"], str(pointerState))
     ok("10 learner feature cards present and staff Monitor is separate",
        q.locator("#services .service-card").count()==10
        and q.locator("#services").get_by_text("Study Space Monitor").count()==0
