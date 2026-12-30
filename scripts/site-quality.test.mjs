@@ -382,3 +382,13 @@ test("public copy names the Study Space Tutor instead of using generic companion
   assert.match(html, /Study Space tutor/i);
   assert.doesNotMatch(html, /learning companion/i);
 });
+
+
+test("public website uses crisp surfaces and restrained, pointer-independent interactions", () => {
+  assert.match(css, /html body :where\(\*\)[\s\S]*?backdrop-filter:none!important/);
+  assert.match(css, /\.glass,\.glass-strong\{[\s\S]*?background:linear-gradient\(145deg,#F4F0EC 0%,#D9D9D9 100%\)!important/);
+  assert.match(css, /\.reveal,\.reveal\.is-visible\{[\s\S]*?opacity:1!important/);
+  assert.match(css, /img\.media-pending\{[\s\S]*?animation:none!important/);
+  assert.doesNotMatch(script, /pointermove|IntersectionObserver|\.classList\.add\("reveal"\)/);
+  assert.match(css, /prefers-reduced-motion:reduce/);
+});
