@@ -376,3 +376,9 @@ test("the public website uses no ambient radial glow or hero bloom", () => {
   assert.doesNotMatch(css, /radial-gradient|\.hero::before|\.splash-orbit\s*\{/);
   assert.match(css, /\.hero h1\{[\s\S]*?color:#0A1931/);
 });
+
+
+test("public copy names the Study Space Tutor instead of using generic companion language", () => {
+  assert.match(html, /Study Space tutor/i);
+  assert.doesNotMatch(html, /learning companion/i);
+});
