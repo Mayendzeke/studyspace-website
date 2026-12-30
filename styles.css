@@ -61,8 +61,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .skip-link:focus{top:16px}
 
 /* ---------- Ambient background ---------- */
-.aurora i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5}
-.aurora-b{width:38vw;height:38vw;right:-10vw;top:34vh;background:#0f7f74;opacity:.28}
+
+
 .scroll-progress{position:fixed;inset:0 auto auto 0;height:3px;width:0;z-index:90;background:linear-gradient(90deg,var(--violet),var(--mint));pointer-events:none}
 
 /* ---------- Glass surfaces ---------- */
@@ -542,7 +542,7 @@ a{color:#5d45c8}
 a:hover{color:#0A1931}
 :focus-visible{outline-color:#5d45c8}
 .skip-link{background:#0A1931;color:#D9D9D9}
-.aurora-a,.aurora-c{background:#5d45c8;opacity:.10}
+
 .scroll-progress{background:linear-gradient(90deg,#927df5,#5d45c8)}
 .glass,.glass-strong{border-color:var(--stroke);background:var(--glass-fill);box-shadow:var(--glass-edge),var(--glass-depth)}
 .glass-strong{background:var(--glass-fill-strong);border-color:var(--stroke-strong)}
@@ -690,7 +690,7 @@ a:hover{color:#0A1931}
 .skip-link{background:#0A1931;color:#F4F0EC}
 
 /* Layered ambient light replaces the flat grey field and heavy blurred blobs. */
-.aurora i{display:none}
+
 .scroll-progress{background:linear-gradient(90deg,#927DF5,#5D45C8)}
 /* Cursor glow remains enabled for fine pointers; coarse pointers are disabled below. */
 
@@ -1340,7 +1340,7 @@ body{
 }
 
 
-/* ---------- Study Space aurora gradient system: continuous colour across each section ---------- */
+/* ---------- Study Space continuous Platinum-to-Midnight background ---------- */
 :root{
   --ss-platinum:#D9D9D9;
   --ss-warm:#F4F0EC;
@@ -1368,27 +1368,11 @@ body{
 main>section{
   position:relative;
   isolation:isolate;
-  border-top:1px solid transparent;
-  border-image:linear-gradient(90deg,transparent,rgba(146,125,245,.18),rgba(217,217,217,.16),transparent) 1;
+  border:0;
+  border-image:none;
 }
-main>section::before{
-  content:"";
-  position:absolute;
-  z-index:-1;
-  inset:0;
-  pointer-events:none;
-  opacity:.8;
-  background:
-    radial-gradient(ellipse 64% 54% at 5% 8%,rgba(146,125,245,.115),transparent 72%),
-    radial-gradient(ellipse 52% 48% at 96% 76%,rgba(93,69,200,.075),transparent 73%);
-  background-size:130% 130%;
-  animation:ss-section-aurora 28s ease-in-out infinite alternate;
-}
+main>section::before{content:none}
 main>section .wrap{position:relative;z-index:1}
-@keyframes ss-section-aurora{
-  from{background-position:0% 0%,100% 100%}
-  to{background-position:22% 14%,74% 84%}
-}
 /* Light editorial surfaces carry the violet/platinum atmosphere without reducing contrast. */
 #platform,#services,#how,#mia-guide,#pathways,#audiences,#stories,
 #pricing,#get-started,#about,#faq,#contact,.site-footer{
@@ -1447,15 +1431,10 @@ main>section .wrap{position:relative;z-index:1}
   box-shadow:inset 1px 1px 0 rgba(255,255,255,.16),0 20px 46px rgba(0,0,0,.23);
 }
 @media(prefers-reduced-motion:reduce){
-  main>section::before{animation:none}
-  .service-card{transition:none}
-  .service-card:hover{transform:none}
-}
+  main>section::before{content:none}
 @media(max-width:760px){
   body{background-attachment:scroll}
-  main>section::before{opacity:.55}
-  .service-card:hover{transform:none}
-}
+  main>section::before{content:none}
 
 
 /* ---------- Seamless full-page Platinum-to-Midnight fog ---------- */
@@ -1508,10 +1487,6 @@ main>section#contact{
   background-image:none;
 }
 main>section::before{content:none}
-.site-footer{
-  background:transparent;
-  background-image:none;
-}
 
 /* Keep the top controls on the same softer Platinum surface. */
 .site-header .header-inner{
@@ -2188,11 +2163,6 @@ main>section{
   isolation:isolate;
 }
 main>section::before{content:none}
-main>section .wrap{position:relative;z-index:1}
-.section,.section-tint{
-  padding:clamp(64px,7vw,94px) 0;
-  background:transparent;
-}
 .section-head{
   max-width:54rem;
   margin-bottom:clamp(26px,4vw,42px);
