@@ -371,3 +371,8 @@ test("public navigation keeps staff access in the footer and avoids internal wor
   assert.doesNotMatch(mainContent, /Monitor\s*\(staff\)|internal workspace|in Monitor/);
   assert.match(html, /Monitor\s*\(staff\)/);
 });
+
+test("the public website uses no ambient radial glow or hero bloom", () => {
+  assert.doesNotMatch(css, /radial-gradient|\.hero::before|\.splash-orbit/);
+  assert.match(css, /\.hero h1\{[\s\S]*?color:#0A1931/);
+});
