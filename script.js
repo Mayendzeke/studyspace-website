@@ -156,75 +156,7 @@
   };
   updateNav();
 
-  /* ---------- Light scroll reveals (only for content below the fold) ---------- */
-  if (!reducedMotion && "IntersectionObserver" in window) {
-    const reveal = new IntersectionObserver(entries => entries.forEach(entry => {
-      if (entry.isIntersecting) { entry.target.classList.add("is-visible"); reveal.unobserve(entry.target); }
-    }), { threshold: .12, rootMargin: "0px 0px -6% 0px" });
-    doc.querySelectorAll(".section-head,.showcase,.service-card,.steps li,.chat,.mia-copy,.pathway,.audience,.testimonial,.review-invite,.price-card,.payment,.cta-card,.about-grid>*,.faq-list,.contact-links,.contact-form")
-      .forEach(el => {
-        if (el.getBoundingClientRect().top < window.innerHeight) return;
-        el.classList.add("reveal");
-        reveal.observe(el);
-        // Free the element for hover and tilt transforms once its entrance has played.
-        el.addEventListener("transitionend", event => {
-          if (event.propertyName === "transform") el.classList.remove("reveal", "is-visible");
-        });
-      });
-  }
-
-  /* Pointer tracking and card depth are throttled to one update per animation frame. */
-
-  /* ---------- Efficient pointer depth: one animation-frame update per visual layer ---------- */
-  if (!reducedMotion) {
-    const stage = doc.getElementById("heroStage");
-    if (stage && window.matchMedia("(min-width: 981px)").matches) {
-      let stageFrame = 0;
-      let stagePoint = null;
-      stage.addEventListener("pointermove", event => {
-        stagePoint = { x: event.clientX, y: event.clientY };
-        if (stageFrame) return;
-        stageFrame = requestAnimationFrame(() => {
-          stageFrame = 0;
-          if (!stagePoint) return;
-          const rect = stage.getBoundingClientRect();
-          const x = (stagePoint.x - rect.left) / rect.width - .5;
-          const y = (stagePoint.y - rect.top) / rect.height - .5;
-          stage.style.setProperty("--ry", (-7 + x * 5).toFixed(2) + "deg");
-          stage.style.setProperty("--rx", (3 - y * 4).toFixed(2) + "deg");
-        });
-      }, { passive: true });
-      stage.addEventListener("pointerleave", () => {
-        stagePoint = null;
-        stage.style.removeProperty("--ry");
-        stage.style.removeProperty("--rx");
-      });
-    }
-
-
-
-    doc.querySelectorAll(".price-card,.testimonial,.contact-link,.pathway").forEach(card => {
-      let frame = 0;
-      let point = null;
-      card.addEventListener("pointermove", event => {
-        if (event.pointerType === "touch") return;
-        point = { x: event.clientX, y: event.clientY };
-        if (frame) return;
-        frame = requestAnimationFrame(() => {
-          frame = 0;
-          if (!point) return;
-          const bounds = card.getBoundingClientRect();
-          const x = (point.x - bounds.left) / bounds.width - .5;
-          const y = (point.y - bounds.top) / bounds.height - .5;
-          card.style.transform = "perspective(950px) rotateX(" + (y * -3.5).toFixed(2) + "deg) rotateY(" + (x * 3.5).toFixed(2) + "deg) translateY(-2px)";
-        });
-      }, { passive: true });
-      card.addEventListener("pointerleave", () => {
-        point = null;
-        card.style.transform = "";
-      });
-    });
-  }
+  /* Content remains visible without scroll-triggered reveals or pointer-driven tilt. */
 
   /* ---------- Contact form: prepares an email or WhatsApp message, stores nothing ---------- */
   const form = doc.getElementById("contactForm");
