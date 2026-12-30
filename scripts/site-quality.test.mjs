@@ -226,8 +226,8 @@ test("pointer depth is limited to interactive cards without a cursor glow", () =
   assert.match(script, /requestAnimationFrame/);
   assert.match(script, /perspective\(950px\)/);
   assert.doesNotMatch(script, /cursorGlow|\.cursor-glow/);
-  assert.doesNotMatch(html, /id="cursorGlow"|class="cursor-glow"/);
-  assert.doesNotMatch(css, /\.cursor-glow/);
+  assert.doesNotMatch(html, /id="cursorGlow"|class="cursor-glow"|class="aurora"/);
+  assert.doesNotMatch(css, /\.cursor-glow|\.aurora|ss-section-aurora/);
 });
 
 
