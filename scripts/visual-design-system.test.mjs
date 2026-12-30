@@ -93,10 +93,16 @@ test("public website follows the shared 3D neumorphic material system", () => {
   assert.match(css, /\.field input[\s\S]*?box-shadow:var\(--ss-neo-inset\)/);
 });
 
-test("public website keeps a light glass touch on the header and selected panels", () => {
-  assert.match(css, /\.glass,\.glass-strong\{[\s\S]*?blur\(9px\)/);
-  assert.match(css, /\.site-header \.header-bar[\s\S]*?blur\(11px\)/);
-  assert.match(css, /\.mobile-nav[\s\S]*?blur\(10px\)/);
+test("public website content and navigation stay sharp without glass blur or logo glow", () => {
+  const clarityIndex = css.lastIndexOf("Study Space clarity pass — 30 December 2026");
+  const clarity = css.slice(clarityIndex);
+  assert.ok(clarityIndex > 0);
+  assert.match(clarity, /backdrop-filter:none!important/);
+  assert.match(clarity, /\.site-header \.header-bar/);
+  assert.match(clarity, /\.mobile-nav/);
+  assert.match(clarity, /\.brand-mark img[\s\S]*?box-shadow:none!important/);
+  assert.match(clarity, /\.studyspace-splash-logo[\s\S]*?filter:none!important/);
+  assert.match(clarity, /img\.media-pending[\s\S]*?animation:none!important/);
   assert.match(css, /prefers-reduced-transparency:reduce/);
   assert.match(css, /--night:#D9D9D9/);
   assert.match(css, /--violet:#5d45c8/);
