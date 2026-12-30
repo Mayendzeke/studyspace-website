@@ -365,3 +365,9 @@ test("the logo sits at the far left outside a content-sized navigation bar", () 
   assert.ok(html.includes("<b>Study Space</b>"));
   assert.ok(html.includes("Your study week, in one place."));
 });
+
+test("public navigation keeps staff access in the footer and avoids internal workspace jargon", () => {
+  const mainContent = html.slice(html.indexOf("<main"), html.indexOf("<footer"));
+  assert.doesNotMatch(mainContent, /Monitor\s*\(staff\)|internal workspace|in Monitor/);
+  assert.match(html, /Monitor\s*\(staff\)/);
+});
