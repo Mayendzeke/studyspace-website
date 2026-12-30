@@ -2970,3 +2970,82 @@ body.nav-open::after{
     touch-action:manipulation;
   }
 }
+
+
+/* --------------------------------------------------------------------------
+   Study Space clarity-first visual finish.
+   Keep the established editorial layout and 3D materials; remove effects that
+   compete with content or make routine interactions feel artificially animated.
+   -------------------------------------------------------------------------- */
+
+/* Content is always sharp. Depth comes from surface colour, border and shadow. */
+html body :where(*){
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+dialog::backdrop{
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+
+/* Opaque, calm Platinum surfaces instead of translucent stacked glass. */
+.glass,.glass-strong{
+  background:linear-gradient(145deg,#F4F0EC 0%,#D9D9D9 100%)!important;
+  border:1px solid rgba(10,25,49,.14)!important;
+  box-shadow:inset 1px 1px 2px rgba(255,255,255,.82),0 8px 18px rgba(10,25,49,.09)!important;
+}
+.site-header .header-bar,
+.site-header .header-inner,
+.site-header.is-scrolled .header-inner{
+  background:#D9D9D9!important;
+  border-color:rgba(10,25,49,.16)!important;
+  box-shadow:inset 1px 1px 2px rgba(255,255,255,.88),0 7px 17px rgba(10,25,49,.09)!important;
+}
+.mobile-nav{
+  background:#F4F0EC!important;
+  box-shadow:-12px 0 30px rgba(10,25,49,.12)!important;
+}
+.button-ghost{
+  background:#D9D9D9!important;
+  border-color:rgba(10,25,49,.18)!important;
+  box-shadow:inset 1px 1px 2px rgba(255,255,255,.88),0 4px 10px rgba(10,25,49,.07)!important;
+}
+
+/* Restrained control and card feedback. No cursor-driven tilt or hovering lift. */
+.button-primary{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 5px 12px rgba(93,69,200,.16)!important;
+}
+.button-primary:hover,.button-ghost:hover,
+.service-card:hover,.pathway:hover,.price-card:hover,.testimonial:hover,
+.contact-link:hover,.curricula li:hover,.float:hover,.device:hover{
+  transform:none!important;
+}
+.service-card,.pathway,.price-card,.testimonial,.contact-link{
+  transition:border-color 160ms ease,background-color 160ms ease,box-shadow 160ms ease!important;
+}
+.service-card:hover,.pathway:hover,.price-card:hover,.testimonial:hover,.contact-link:hover{
+  box-shadow:var(--ss-neo-raised-small)!important;
+  border-color:rgba(93,69,200,.24)!important;
+}
+
+/* Remove reveal delays so no content is hidden while scripts or observers run. */
+.reveal,.reveal.is-visible{
+  opacity:1!important;
+  transform:none!important;
+  transition:none!important;
+}
+
+/* Media placeholders remain neutral and static while images load. */
+img.media-pending{
+  animation:none!important;
+  background-image:linear-gradient(145deg,#E7E4E0,#D9D9D9)!important;
+  background-size:100% 100%!important;
+}
+
+/* Reduce the logo's shadow to a quiet edge. Preserve the agreed pencil drawing. */
+.splash-mark .studyspace-splash-logo{
+  filter:drop-shadow(0 8px 16px rgba(93,69,200,.16))!important;
+}
+.brand-mark img,.site-header .header-logo-only .brand-mark img{
+  box-shadow:0 4px 10px rgba(10,25,49,.08)!important;
+}
