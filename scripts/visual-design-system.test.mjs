@@ -42,10 +42,17 @@ test("public website has responsive 3D interaction and accessible focus states",
   assert.match(css, /max-width:\s*760px/);
 });
 
-test("website cards include glass treatment without removing the core style hooks", () => {
+test("website combines an editorial service list with restrained raised surfaces", () => {
   for (const selector of [".service-card", ".price-card", ".contact-link", ".contact-form", ".pathway", ".faq-item"]) {
     assert.ok(css.includes(selector), `Missing visual selector: ${selector}`);
   }
+  const serviceStart = css.indexOf("/* Study tools use an editorial list");
+  const serviceEnd = css.indexOf("/* Journey and learning companion. */", serviceStart);
+  const serviceStyles = css.slice(serviceStart, serviceEnd);
+  assert.match(serviceStyles, /grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
+  assert.match(serviceStyles, /background:transparent/);
+  assert.match(serviceStyles, /box-shadow:none/);
+  assert.doesNotMatch(serviceStyles, /backdrop-filter/);
 });
 
 test("legal pages and the 404 page use the same design system", () => {
