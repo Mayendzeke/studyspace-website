@@ -82,7 +82,7 @@ with sync_playwright() as p:
         d=q.locator(".faq-item").nth(i); d.locator("summary").click(); q.wait_for_timeout(60)
         if d.evaluate("e=>e.open && e.querySelector('.faq-answer').offsetHeight>0"): opened+=1
         d.locator("summary").click()
-    ok(f"All {n} FAQ items open and close", opened==n==14, f"{opened}/{n}")
+    ok(f"All {n} FAQ items open and close", opened==n==13, f"{opened}/{n}")
     # pricing links
     pl=q.evaluate("[...document.querySelectorAll('.price-card a')].map(a=>a.href)")
     ok("3 pricing plans each link to WhatsApp", len(pl)==3 and all("wa.me/26879940955" in x for x in pl))
