@@ -166,7 +166,7 @@ test("homepage explains the separate central assessment engine and the complete 
 });
 
 test("service features use an editorial two-column list that adapts to mobile", () => {
-  const serviceStyles = css.slice(css.lastIndexOf(".service-suite-grid{"));
+  const serviceStyles = css.slice(css.indexOf("/* Study tools use an editorial list"));
   assert.match(serviceStyles, /grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
   assert.match(serviceStyles, /\.service-card\{[\s\S]*?display:grid[\s\S]*?border-bottom:1px solid/);
   assert.match(serviceStyles, /\.service-card:hover\{[\s\S]*?transform:none[\s\S]*?box-shadow:none/);
