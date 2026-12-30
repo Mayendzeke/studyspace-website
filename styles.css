@@ -2978,3 +2978,20 @@ body.nav-open::after{
 @media(forced-colors:active){
   .header-bar,.service-card,.price-card,.contact-form,.contact-link,.faq-item,.pathway{border:1px solid CanvasText}
 }
+
+
+/* Keep the mobile menu control above the header's visual surface. */
+@media(max-width:1200px){
+  .site-header .menu-toggle{
+    display:grid!important;
+    place-items:center!important;
+    position:relative!important;
+    z-index:5!important;
+    flex:0 0 44px!important;
+    width:44px!important;
+    height:44px!important;
+    margin-left:auto!important;
+    pointer-events:auto!important;
+    touch-action:manipulation;
+  }
+}
