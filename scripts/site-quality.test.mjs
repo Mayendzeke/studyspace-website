@@ -235,34 +235,35 @@ test("the public website does not use cursor-driven tilt or scroll-reveal entran
 test("public privacy and terms pages are published, discoverable and describe the actual Study Space services", () => {
   const privacy = readFileSync("privacy-policy.html", "utf8");
   const terms = readFileSync("terms-of-service.html", "utf8");
-  assert.match(privacy, /Privacy Policy/);
-  assert.match(privacy, /drive\\.file/);
-  assert.match(privacy, /Supabase Vault/);
-  assert.match(privacy, /Cloudflare Workers AI/);
-  assert.match(privacy, /Student MIΛ/);
-  assert.match(privacy, /does not request permission to browse the learner’s entire Drive/);
-  assert.match(privacy, /formal business registration is pending/);
-  assert.match(privacy, /No optional analytics or advertising tags are currently active/);
-  assert.match(terms, /30 consecutive days \(720 hours\)/);
-  assert.match(terms, /E100 for 7 days/);
-  assert.match(terms, /E180 for 14 days/);
-  assert.match(terms, /E350 for 28 days/);
-  assert.match(terms, /parent or legal guardian/);
-  assert.match(terms, /Nothing in these terms removes a cancellation/);
-  assert.match(terms, /formal business registration is pending/);
+  assert.ok(privacy.includes("Privacy Policy"));
+  assert.ok(privacy.includes("https://www.googleapis.com/auth/drive.file"));
+  assert.ok(privacy.includes("Supabase Vault"));
+  assert.ok(privacy.includes("Cloudflare Workers AI"));
+  assert.ok(privacy.includes("Student MIΛ"));
+  assert.ok(privacy.includes("does not request permission to browse the learner’s entire Drive"));
+  assert.ok(privacy.includes("formal business registration is pending"));
+  assert.ok(privacy.includes("No optional analytics or advertising tags are currently active"));
+  assert.ok(terms.includes("30 consecutive days (720 hours)"));
+  assert.ok(terms.includes("E100 for 7 days"));
+  assert.ok(terms.includes("E180 for 14 days"));
+  assert.ok(terms.includes("E350 for 28 days"));
+  assert.ok(terms.includes("parent or legal guardian"));
+  assert.ok(terms.includes("Nothing in these terms removes a cancellation"));
+  assert.ok(terms.includes("2026-12-28-v10"));
+  assert.ok(terms.includes("formal business registration is pending"));
   for (const page of [privacy, terms]) {
-    assert.match(page, /favicon\\.svg/);
-    assert.match(page, /rel="canonical"/);
-    assert.match(page, /ayandaagustozwane@gmail\\.com/);
-    assert.match(page, /href="\\.\\/privacy-policy\\.html"/);
-    assert.match(page, /href="\\.\\/terms-of-service\\.html"/);
+    assert.ok(page.includes("favicon.svg"));
+    assert.ok(page.includes('rel="canonical"'));
+    assert.ok(page.includes("ayandaagustozwane@gmail.com"));
+    assert.ok(page.includes('href="./privacy-policy.html"'));
+    assert.ok(page.includes('href="./terms-of-service.html"'));
   }
-  assert.match(html, /href="\\.\\/privacy-policy\\.html"/);
-  assert.match(html, /href="\\.\\/terms-of-service\\.html"/);
+  assert.ok(html.includes('href="./privacy-policy.html"'));
+  assert.ok(html.includes('href="./terms-of-service.html"'));
   assert.match(html, /id="privacyChoices"/);
   assert.match(html, /id="privacySettingsLink"/);
   assert.match(script, /studyspace:privacy-choice-updated/);
-  assert.match(script, /localStorage\\.setItem\\(key/);
+  assert.match(script, /localStorage\.setItem\(key/);
 });
 
 
