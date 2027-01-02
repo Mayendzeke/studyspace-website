@@ -87,12 +87,14 @@ test("SEO metadata, Search Console verification, sitemap and robots are intact",
   assert.ok(html.includes(`${site}assets/og-study-space.png`));
   assert.match(robots, /Sitemap: https:\/\/mayendzeke\.github\.io\/studyspace-website\/sitemap\.xml/);
   assert.ok(sitemap.includes(`<loc>${site}</loc>`));
-  assert.doesNotMatch(sitemap, /privacy\.html|terms\.html/);
-  assert.equal(existsSync("privacy.html"), false, "unapproved privacy page must not be deployed");
-  assert.equal(existsSync("terms.html"), false, "unapproved terms page must not be deployed");
+  assert.ok(sitemap.includes(`${site}privacy-policy.html`));
+  assert.ok(sitemap.includes(`${site}terms-of-service.html`));
+  assert.ok(existsSync("privacy-policy.html"), "public privacy policy must be deployed");
+  assert.ok(existsSync("terms-of-service.html"), "public terms must be deployed");
+  assert.match(html, /href="\.\/privacy-policy\.html"/);
+  assert.match(html, /href="\.\/terms-of-service\.html"/);
   assert.match(html, /id="privacyChoices"/);
   assert.match(html, /No optional analytics or advertising tags are currently active/);
-  assert.doesNotMatch(html, /privacy\.html|terms\.html/);
 });
 
 test("structured data parses and the FAQ schema matches the visible FAQ", () => {
@@ -230,15 +232,37 @@ test("the public website does not use cursor-driven tilt or scroll-reveal entran
 });
 
 
-test("unapproved legal pages remain unpublished while privacy choices remain available", () => {
-  assert.equal(existsSync("privacy.html"), false);
-  assert.equal(existsSync("terms.html"), false);
-  assert.doesNotMatch(html, /privacy\.html|terms\.html|cookies\.html|refunds\.html|business\.html/);
+test("public privacy and terms pages are published, discoverable and describe the actual Study Space services", () => {
+  const privacy = readFileSync("privacy-policy.html", "utf8");
+  const terms = readFileSync("terms-of-service.html", "utf8");
+  assert.match(privacy, /Privacy Policy/);
+  assert.match(privacy, /drive\\.file/);
+  assert.match(privacy, /Supabase Vault/);
+  assert.match(privacy, /Cloudflare Workers AI/);
+  assert.match(privacy, /Student MIΛ/);
+  assert.match(privacy, /does not request permission to browse the learner’s entire Drive/);
+  assert.match(privacy, /formal business registration is pending/);
+  assert.match(privacy, /No optional analytics or advertising tags are currently active/);
+  assert.match(terms, /30 consecutive days \(720 hours\)/);
+  assert.match(terms, /E100 for 7 days/);
+  assert.match(terms, /E180 for 14 days/);
+  assert.match(terms, /E350 for 28 days/);
+  assert.match(terms, /parent or legal guardian/);
+  assert.match(terms, /Nothing in these terms removes a cancellation/);
+  assert.match(terms, /formal business registration is pending/);
+  for (const page of [privacy, terms]) {
+    assert.match(page, /favicon\\.svg/);
+    assert.match(page, /rel="canonical"/);
+    assert.match(page, /ayandaagustozwane@gmail\\.com/);
+    assert.match(page, /href="\\.\\/privacy-policy\\.html"/);
+    assert.match(page, /href="\\.\\/terms-of-service\\.html"/);
+  }
+  assert.match(html, /href="\\.\\/privacy-policy\\.html"/);
+  assert.match(html, /href="\\.\\/terms-of-service\\.html"/);
   assert.match(html, /id="privacyChoices"/);
   assert.match(html, /id="privacySettingsLink"/);
-  assert.match(html, /No optional analytics or advertising tags are currently active/);
   assert.match(script, /studyspace:privacy-choice-updated/);
-  assert.match(script, /localStorage\.setItem\(key/);
+  assert.match(script, /localStorage\\.setItem\\(key/);
 });
 
 
